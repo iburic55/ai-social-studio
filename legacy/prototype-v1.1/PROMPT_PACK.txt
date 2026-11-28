@@ -1,0 +1,38 @@
+AI SOCIAL STUDIO — REPRODUCIBLE PROMPT PACK
+Version 1.1 | GymBeam Hrvatska demo
+
+HOW TO USE
+1. Open index.html in Chrome, Edge, Firefox or Safari.
+2. Complete Briefing and add source URLs.
+3. Review Brand research; classify claims as verified / hypothesis / unknown.
+4. Open Creative studio, select a post and copy the generated prompt.
+5. In your chosen image/design AI tool, attach the official SKU packshot and brand assets.
+6. Generate the visual, then edit the caption and alt text in the app.
+7. Complete the QA checklist and export the handoff.
+
+PROMPT A — BRAND RESEARCH
+Act as a senior brand researcher. Analyze only the supplied official website, product URLs, Instagram examples and brand assets. Return:
+- Verified facts with exact source URL and date accessed.
+- Observable visual patterns, each tied to an actual example.
+- Tone-of-voice observations.
+- Assumptions and hypotheses requiring approval.
+- Unavailable sources.
+Never claim to have inspected Instagram if access was unavailable. Never infer brand-book colors or fonts from a logo alone.
+
+PROMPT B — CONTENT STRATEGY
+Create exactly three non-duplicative Instagram concepts for the supplied audience and objective. For each provide funnel role, audience insight, objective, format, headline, key message, CTA, caption, alt text and KPI hypothesis. Each factual statement must have a source. Do not invent prices, composition, certifications, customer testimonials or guaranteed health/performance outcomes.
+
+PROMPT C — VISUAL GENERATION
+Create one Instagram creative in the specified aspect ratio. Use the supplied official product packshot as an immutable reference layer. Preserve the exact logo, package, label, colors, product name and proportions. Do not synthesize legible packaging text. If no official packshot is provided, leave a neutral product-placement area. Keep copy editable where possible. Use the specified campaign art direction, Croatian language, high mobile readability, clear contrast and safe margins. Return visual, caption and alt text separately.
+
+PROMPT D — CLAIM & BRAND QA
+Audit every visible and caption claim against the supplied source URLs. For each claim return PASS / FAIL / NEEDS HUMAN REVIEW and cite the source. Check exact SKU match, label fidelity, spelling, prohibited claims, mobile readability, contrast, safe margins, image crop and CTA. Remove unsupported claims. Never approve a visual if the product pack differs from the reference.
+
+PROMPT E — EXPORT
+Package final images in sequence, captions, alt text, source register, prompt versions, model/tool names, settings, manual edits and known limitations. Mark speculative/unapproved concepts clearly.
+
+REPEATABILITY CONTRACT
+Stable: brief fields, audience, objectives, three content roles, claim restrictions, output format, QA criteria.
+Variable: generated image composition, model-specific rendering, exact copy variants, lighting and non-factual visual details.
+Human actions: select SKU, provide official packshot/logo, verify source claims, choose model/version, review and repair visual, approve before publication.
+Record the actual model name/version, generation settings, prompt version, source URLs and manual changes on every run.

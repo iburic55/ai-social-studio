@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #070808;
+  --color-base: #0b0c0c;
+  --color-panel: #111313;
+  --color-raised: #171a19;
+  --color-line: #222624;
+  --color-line-strong: #2e3330;
+  --color-fg: #f4f6f5;
+  --color-muted: #8d9490;
+  --color-subtle: #5f6662;
+  --color-lime: #c6f432;
+  --color-lime-dim: #9fc523;
+  --color-pass: #4ade80;
+  --color-fail: #f87171;
+  --color-review: #fbbf24;
+  --color-info: #7dd3fc;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --radius-xl: 14px;
+}
+
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  background: var(--color-base);
+  color: var(--color-fg);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-lime);
+  color: #0b0c0c;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e3330 transparent;
+}
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-lime/70 focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+}
+.grid-bg {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #151817 25%, #1d2120 50%, #151817 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
