@@ -30,7 +30,9 @@ export function PhonePreview({
   const touch = useRef<number | null>(null);
   const n = images.length;
   const go = (d: number) => onIndex((index + d + n) % n);
-  useEffect(() => setExpanded(false), [caption]);
+  useEffect(() => {
+    setExpanded(false);
+  }, [caption]);
   const name = handle.replace(/^@/, "") || "brand";
   const ratio = format === "story" ? "aspect-[9/16]" : format === "square" ? "aspect-square" : "aspect-[4/5]";
   const swipe = {

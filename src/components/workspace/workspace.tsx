@@ -1,5 +1,6 @@
 "use client";
 import { LiveProgress, fmt, type AutoPlan } from "./progress";
+import { CampaignActions } from "@/components/entity-actions";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronLeft, CircleDashed, Clock, Command, Compass, Lightbulb, Loader2, Palette, Play, Rocket, Search, ShieldCheck, Sparkles, XCircle } from "lucide-react";
@@ -153,6 +154,7 @@ function Inner() {
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="truncate font-display text-[17px] font-bold tracking-tight">{data.campaign.name}</h1>
               <StatusLabel status={data.campaign.status} />
+              <CampaignActions id={data.campaign.id} name={data.campaign.name} slides={data.slides.length} concepts={data.concepts.length} />
               {data.campaign.isDemo && <span title={data.campaign.demoDisclaimer}><Badge tone="info">Demo · nije odobreno</Badge></span>}
             </div>
             <div className="truncate text-[12px] text-muted">
@@ -273,7 +275,9 @@ function CommandPalette({ onClose, onGo, onAutopilot }: { onClose: () => void; o
     const t = q.trim().toLowerCase();
     return t ? base.filter((i) => i.label.toLowerCase().includes(t)) : base;
   }, [q, data, onGo, onAutopilot, onClose, run]);
-  useEffect(() => setSel(0), [q]);
+  useEffect(() => {
+    setSel(0);
+  }, [q]);
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/70 p-4 pt-[12vh] backdrop-blur-sm" onClick={onClose}>
       <div className="rise glass w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong shadow-2xl" onClick={(e) => e.stopPropagation()}>

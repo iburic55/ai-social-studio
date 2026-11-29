@@ -130,7 +130,9 @@ function SlideEditor({ slide, onPreview }: { slide: CarouselSlide; onPreview: (u
   const bgs = data.images.filter((i) => i.conceptId === slide.conceptId).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const checks = data.checks.filter((x) => x.slideId === slide.id && x.status !== "PASS");
 
-  useEffect(() => onPreview(preview), [preview, onPreview]);
+  useEffect(() => {
+    onPreview(preview);
+  }, [preview, onPreview]);
   useEffect(() => {
     if (!dirty) {
       setPreview(null);

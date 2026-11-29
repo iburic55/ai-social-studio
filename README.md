@@ -111,6 +111,12 @@ Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je de
 - **AI pomoć uz svako tekstualno polje** (Creative Studio i captioni): gumb „AI” nudi Kraće, Energičnije, Toplije, Jači hook, Profesionalnije, Ispravi pravopis ili vlastitu uputu. Prijedlog se prvo prikaže, a ti ga prihvatiš ili odbaciš. AI poštuje ton brenda i zabranjene izraze.
 - **Objave** (`/posts`): biblioteka svih objava iz svih kampanja, s pretragom, filtrom po brendu i formatu, statusom i QA oznakama te gumbima za kopiranje captiona i preuzimanje PNG-a ili ZIP-a.
 
+## Upravljanje kampanjama i brendovima
+
+- Izbornik **⋯** na karticama kampanja (početna stranica, zaglavlje radnog prostora) nudi radnje *Otvori*, *Preimenuj*, *Dupliciraj* i *Obriši*. Dupliciranje zadržava brief i proizvode, ali bez generiranog sadržaja, pa je spremno za novi autopilot.
+- Brend se briše iz izbornika **⋯** na popisu brendova ili iz *Opasne zone* na stranici brenda. Ako brend ima kampanje, traži se izričita potvrda da se brišu i one.
+- Svako brisanje traži upis točnog naziva. Briše se i povezano: objave, slajdovi, pozadine, QA, exporti (i datoteke na disku), proizvodi, asseti i izvori.
+
 ## Sigurnosni sloj (`src/proxy.ts`)
 
 - **DNS rebinding**: poslužuju se samo poznati hostovi (`localhost`, `127.0.0.1`; ostali preko `ALLOWED_HOSTS`).

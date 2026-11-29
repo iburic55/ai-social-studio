@@ -7,6 +7,7 @@ import { loadCampaignBundle } from "@/lib/services/bundle";
 import { evaluateGate } from "@/lib/qa/gate";
 import { providerStatus } from "@/lib/util/env";
 import { DemoButton } from "@/components/demo-button";
+import { CampaignActions } from "@/components/entity-actions";
 import { PageHeader, StatusLabel } from "@/components/page";
 
 export default async function Dashboard() {
@@ -86,6 +87,9 @@ export default async function Dashboard() {
                   ) : (
                     <div className="mb-6 text-sm text-subtle">Vizuali se pojavljuju nakon faze Kreiraj.</div>
                   )}
+                  <div className="absolute left-4 top-4 z-10">
+                    <CampaignActions id={c.id} name={c.name} slides={slides} concepts={concepts} />
+                  </div>
                   <div className="absolute right-4 top-4 flex gap-1.5">
                     <StatusLabel status={c.status} />
                     {c.isDemo && <span className="rounded border border-info/25 bg-info/10 px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-info">Demo</span>}

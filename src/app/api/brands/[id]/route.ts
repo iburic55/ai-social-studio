@@ -13,4 +13,4 @@ export const GET = route<{ id: string }>(async (ctx, _req, { id }) => {
   return { brand, products, assets: assets.map(({ storagePath: _s, ...a }) => a), sources, campaigns };
 });
 export const PATCH = route<{ id: string }>(async (ctx, req, { id }) => updateBrand(ctx, id, await readJson(req)));
-export const DELETE = route<{ id: string }>(async (ctx, _req, { id }) => deleteBrand(ctx, id));
+export const DELETE = route<{ id: string }>(async (ctx, req, { id }) => deleteBrand(ctx, id, { cascade: new URL(req.url).searchParams.get("cascade") === "1" }));

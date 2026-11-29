@@ -30,7 +30,10 @@ export function Assistant() {
   const end = useRef<HTMLDivElement>(null);
   const campaignId = /^\/campaigns\/([0-9a-f-]{36})/.exec(path ?? "")?.[1];
 
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [msgs, busy, open]);
+  useEffect(() => {
+    // block body: newer Chrome returns a Promise from scrollIntoView, which React would treat as a cleanup
+    end.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs, busy, open]);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "j") {
@@ -53,7 +56,10 @@ export function Assistant() {
         method: "POST",
         json: { messages: next.filter((m, i) => i > 0).map(({ role, content }) => ({ role, content })), campaignId, path },
       });
-      setMsgs((m) => [...m, { role: "assistant", content: r.reply, actions: r.actions, meta: `${r.provider} · ${r.model}`, done: {} }]);
+      // navigation changes nothing → do it right away; data-changing actions still wait for "Izvrši"
+      const nav = r.actions.length === 1 && r.actions[0].type === "navigate" ? r.actions[0] : null;
+      setMsgs((m) => [...m, { role: "assistant", content: r.reply, actions: r.actions, meta: `${r.provider} · ${r.model}`, done: nav ? { 0: "Otvoreno" } : {} }]);
+      if (nav) router.push(String(nav.path));
     } catch (e) {
       setMsgs((m) => [...m, { role: "assistant", content: `Greška: ${(e as Error).message}` }]);
     } finally {

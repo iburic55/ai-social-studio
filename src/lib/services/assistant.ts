@@ -82,7 +82,7 @@ export async function planAssistant(ctx: AppContext, raw: unknown) {
     .parse(raw);
   const context = await workspaceContext(ctx, input.campaignId);
   const history = input.messages.slice(-8).map((m) => `${m.role === "user" ? "KORISNIK" : "ASISTENT"}: ${m.content}`).join("\n");
-  const provider = resolveTextProvider();
+  const provider = resolveTextProvider({ fast: true });
   const { value } = await withRetry(
     () =>
       provider.generate({
@@ -143,7 +143,7 @@ export async function executeAction(ctx: AppContext, raw: unknown): Promise<{ me
       const b = await loadCampaignBundle(ctx, concept.campaignId);
       const cap = b.latestCaptions.get(concept.id);
       if (!cap) throw new AppError("Objava još nema caption.", 409);
-      const provider = resolveTextProvider();
+      const provider = resolveTextProvider({ fast: true });
       const { value } = await withRetry(
         () =>
           provider.generate({

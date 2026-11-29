@@ -67,10 +67,12 @@ export async function updateBrand(ctx: AppContext, brandId: string, raw: unknown
   return ctx.repo.update("brands", brandId, { ...patch, palette: patch.palette ? { ...brand.palette, ...patch.palette } : brand.palette, updatedAt: nowIso() });
 }
 
-export async function deleteBrand(ctx: AppContext, brandId: string) {
+/** Deletes a brand with its assets, products and sources. With cascade, also every campaign of the brand. */
+export async function deleteBrand(ctx: AppContext, brandId: string, opts: { cascade?: boolean } = {}) {
   await getBrandOwned(ctx, brandId);
   const campaigns = await ctx.repo.list("campaigns", { brandId });
-  if (campaigns.length) throw new AppError("Brend ima kampanje — najprije obriši kampanje.", 409);
+  if (campaigns.length && !opts.cascade) throw new AppError(`Brend ima ${campaigns.length} kampanj${campaigns.length === 1 ? "u" : "e"} — obriši ih ili odaberi „obriši i kampanje”.`, 409, "has_campaigns", { campaigns: campaigns.length });
+  for (const c of campaigns) await deleteCampaign(ctx, c.id);
   for (const a of await ctx.repo.list("brand_assets", { brandId })) await ctx.storage.remove(a.storagePath).catch(() => undefined);
   await ctx.repo.removeWhere("brand_assets", { brandId });
   await ctx.repo.removeWhere("products", { brandId });
@@ -165,10 +167,19 @@ export async function updateCampaign(ctx: AppContext, campaignId: string, raw: u
 
 export async function deleteCampaign(ctx: AppContext, campaignId: string) {
   await getCampaignOwned(ctx, campaignId);
+  // remove generated files too (backgrounds, export ZIPs), not only database rows
+  for (const i of await ctx.repo.list("generated_images", { campaignId })) await ctx.storage.remove(i.storagePath).catch(() => undefined);
+  for (const e of await ctx.repo.list("exports", { campaignId })) await ctx.storage.remove(`${ctx.user.id}/campaigns/${campaignId}/exports/${e.id}.zip`).catch(() => undefined);
   for (const t of ["carousel_slides", "captions", "content_concepts", "generated_images", "prompts", "quality_checks", "approvals", "stage_runs", "exports"] as const) {
     await ctx.repo.removeWhere(t, { campaignId } as never);
   }
   await ctx.repo.remove("campaigns", campaignId);
+}
+
+/** New campaign with the same brief and products, without any generated content. */
+export async function duplicateCampaign(ctx: AppContext, campaignId: string) {
+  const c = await getCampaignOwned(ctx, campaignId);
+  return createCampaign(ctx, { brandId: c.brandId, name: `${c.name} (kopija)`, brief: c.brief, productIds: c.productIds });
 }
 
 /* ───────────── Concepts ───────────── */

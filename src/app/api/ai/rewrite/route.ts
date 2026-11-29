@@ -43,7 +43,7 @@ export const POST = route(async (ctx, req) => {
   if (!task) throw new AppError("Odaberi akciju ili upiši uputu.", 422);
   const campaign = await getCampaignOwned(ctx, input.campaignId);
   const brand = await getBrandOwned(ctx, campaign.brandId);
-  const provider = resolveTextProvider();
+  const provider = resolveTextProvider({ fast: true });
   const system = [
     `Ti si senior hrvatski copywriter za brend ${brand.name}.`,
     `Ton brenda: ${brand.toneOfVoice || campaign.brief.tone || "jasan, prijateljski, stručan"}.`,

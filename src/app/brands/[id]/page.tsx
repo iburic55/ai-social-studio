@@ -3,6 +3,7 @@ import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { Brand, BrandAsset, Campaign, Product, Source } from "@/lib/domain/schemas";
 import { BrandForm } from "@/components/brand-form";
+import { BrandActions } from "@/components/entity-actions";
 import { AddProductForm, AssetGrid, AssetUploader, IntelligenceView, ProductCard, SourcesCard } from "@/components/brand-parts";
 import { PageHeader } from "@/components/page";
 import { api, Button, Card, CardHeader, Field, Input, Notice, cx, useToast } from "@/components/ui";
@@ -63,7 +64,10 @@ export default function BrandPage({ params }: { params: Promise<{ id: string }> 
               }}
             />
           </Card>
-          <PaletteCard brand={brand} onSaved={load} />
+          <div className="space-y-5">
+            <PaletteCard brand={brand} onSaved={load} />
+            <BrandActions variant="danger-zone" id={brand.id} name={brand.name} campaigns={data.campaigns.length} products={data.products.length} assets={data.assets.length} />
+          </div>
         </div>
       )}
       {tab === "Asseti" && (
