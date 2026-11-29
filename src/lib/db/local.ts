@@ -33,8 +33,20 @@ export class LocalJsonRepository implements Repository {
     this.file = path.resolve(dataDir, "db.json");
   }
 
+  private cacheMtime = -1;
+
   private async load(): Promise<DbShape> {
-    if (this.cache) return this.cache;
+    // Re-read when another module instance or process changed the file. Next.js
+    // dev keeps separate module instances for route handlers and pages, so an
+    // in-memory cache alone would serve stale data (e.g. a fresh campaign → 404).
+    let mtime = -1;
+    try {
+      mtime = (await fs.stat(this.file)).mtimeMs;
+    } catch (err: unknown) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    }
+    if (this.cache && mtime === this.cacheMtime) return this.cache;
+    this.cacheMtime = mtime;
     try {
       const raw = await fs.readFile(this.file, "utf8");
       const parsed = JSON.parse(raw) as DbShape;
@@ -53,6 +65,7 @@ export class LocalJsonRepository implements Repository {
     const tmp = `${this.file}.${process.pid}.${Date.now()}.tmp`;
     await fs.writeFile(tmp, JSON.stringify(db));
     await fs.rename(tmp, this.file);
+    this.cacheMtime = (await fs.stat(this.file)).mtimeMs;
   }
 
   private mutate<R>(fn: (db: DbShape) => R): Promise<R> {
