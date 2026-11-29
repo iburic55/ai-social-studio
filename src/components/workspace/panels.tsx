@@ -4,7 +4,7 @@ import { Check, RefreshCw, Sparkles, X } from "lucide-react";
 import type { ContentConcept } from "@/lib/domain/schemas";
 import { AddProductForm, IntelligenceView, ProductCard, SourcesCard } from "@/components/brand-parts";
 import { api, Badge, Button, Card, CardHeader, Empty, Field, Input, ModeBadge, Notice, Select, Textarea, cx, useReviewer, useToast } from "@/components/ui";
-import { useWS } from "./context";
+import { slideSrc, useWS } from "./context";
 
 /* ───────── 01 Brief ───────── */
 export function BriefPanel() {
@@ -122,7 +122,7 @@ export function StrategyPanel() {
 }
 
 function ConceptCard({ concept, instruction }: { concept: ContentConcept; instruction: string }) {
-  const { data, reload, run, running } = useWS();
+  const { data, reload, run, running, renderKey } = useWS();
   const [edit, setEdit] = useState(false);
   const [c, setC] = useState(concept);
   const [reviewer, setReviewer] = useReviewer();
@@ -173,6 +173,17 @@ function ConceptCard({ concept, instruction }: { concept: ContentConcept; instru
         </div>
         <span className="text-[11px] text-subtle">v{concept.version}</span>
       </div>
+      {(() => {
+        const covers = data.slides.filter((s) => s.conceptId === concept.id && s.format === (data.campaign.brief.formats[0] ?? "feed")).sort((a, b) => a.order - b.order);
+        return covers.length ? (
+          <div className="flex gap-2 overflow-x-auto border-b border-line bg-ink/30 px-5 py-3">
+            {covers.map((s) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={s.id} src={slideSrc(s.id, s.version, renderKey)} alt="" loading="lazy" className="aspect-[4/5] w-20 shrink-0 rounded-md object-cover ring-1 ring-line" />
+            ))}
+          </div>
+        ) : null;
+      })()}
       <div className="space-y-3 p-5">
         {field("marketingObjective", "Marketing objective", true)}
         {field("targetAudience", "Target audience", true)}

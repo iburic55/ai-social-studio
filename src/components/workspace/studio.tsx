@@ -4,6 +4,7 @@ import { Download, History, ImageIcon, Plus, RefreshCw, Save, Trash2 } from "luc
 import type { CarouselSlide, SlideContent } from "@/lib/domain/schemas";
 import { api, Badge, Button, Card, Empty, Field, Input, Notice, Select, Textarea, cx, useToast } from "@/components/ui";
 import { slideSrc, useWS } from "./context";
+import { PhonePreview } from "./ig-preview";
 
 const LAYOUTS: [SlideContent["layout"], string][] = [
   ["hero", "Hero (hook + packshot)"],
@@ -34,6 +35,8 @@ export function StudioPanel() {
     if (!slides.some((s) => s.id === slideId) && slides[0]) setSlideId(slides[0].id);
   }, [slides, slideId]);
   const slide = slides.find((s) => s.id === slideId);
+  const [preview, setPreview] = useState<string | null>(null);
+  const { renderKey } = useWS();
 
   if (!concepts.length) return <Empty title="Još nema slajdova">Pokreni fazu Carousel generation (potrebni su copy i pozadine).</Empty>;
   return (
@@ -53,7 +56,27 @@ export function StudioPanel() {
         </div>
       </div>
       <SlideStrip slides={slides} active={slideId} onSelect={setSlideId} conceptId={conceptId} format={format} />
-      {slide && <SlideEditor key={slide.id + ":" + slide.version} slide={slide} />}
+      {slide && (
+        <div className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
+          <div className="xl:sticky xl:top-48 xl:self-start">
+            <PhonePreview
+              images={slides.map((s) => (s.id === slide.id && preview ? preview : slideSrc(s.id, s.version, renderKey)))}
+              format={format}
+              handle={data.brand.instagramHandle}
+              caption={data.captions[conceptId]?.text}
+              index={Math.max(0, slides.findIndex((s) => s.id === slideId))}
+              onIndex={(i) => setSlideId(slides[i].id)}
+              demo={data.campaign.isDemo}
+            />
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[12px] text-subtle">
+              <a className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-raised px-3 text-[13px] text-fg hover:border-subtle" href={slideSrc(slide.id, slide.version, renderKey, "&format=png&download=1")}><Download className="size-3.5" /> PNG</a>
+              <a className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-raised px-3 text-[13px] text-fg hover:border-subtle" href={slideSrc(slide.id, slide.version, renderKey, "&format=jpg&download=1")}><Download className="size-3.5" /> JPG</a>
+              {format === "story" ? "1080×1920" : format === "square" ? "1080×1080" : "1080×1350"} · v{slide.version} · pregled kako ga vidi publika
+            </div>
+          </div>
+          <SlideEditor key={slide.id + ":" + slide.version} slide={slide} onPreview={setPreview} />
+        </div>
+      )}
     </div>
   );
 }
@@ -88,7 +111,7 @@ function SlideStrip({ slides, active, onSelect, conceptId, format }: { slides: C
   );
 }
 
-function SlideEditor({ slide }: { slide: CarouselSlide }) {
+function SlideEditor({ slide, onPreview }: { slide: CarouselSlide; onPreview: (u: string | null) => void }) {
   const { data, reload, run, running, renderKey } = useWS();
   const toast = useToast();
   const [c, setC] = useState<SlideContent>({ layout: slide.layout, kicker: slide.kicker, headline: slide.headline, body: slide.body, ctaText: slide.ctaText, productAssetId: slide.productAssetId, backgroundImageId: slide.backgroundImageId, style: slide.style, showDemoBadge: slide.showDemoBadge });
@@ -103,6 +126,7 @@ function SlideEditor({ slide }: { slide: CarouselSlide }) {
   const bgs = data.images.filter((i) => i.conceptId === slide.conceptId).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const checks = data.checks.filter((x) => x.slideId === slide.id && x.status !== "PASS");
 
+  useEffect(() => onPreview(preview), [preview, onPreview]);
   useEffect(() => {
     if (!dirty) {
       setPreview(null);
@@ -133,33 +157,14 @@ function SlideEditor({ slide }: { slide: CarouselSlide }) {
 
   const set = (k: keyof SlideContent) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setC({ ...c, [k]: e.target.value || (k === "productAssetId" || k === "backgroundImageId" ? null : "") });
   return (
-    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
-      <Card className="p-4">
-        <div className={cx("relative mx-auto overflow-hidden rounded-lg bg-ink", slide.format === "story" ? "max-w-[420px]" : "max-w-[620px]")}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview ?? slideSrc(slide.id, slide.version, renderKey)} alt={`Slajd ${slide.order + 1}`} className={cx("w-full", RATIO[slide.format])} />
-          {(previewing || dirty) && <span className="absolute right-2 top-2 rounded bg-ink/85 px-2 py-1 text-[11px] text-review">{previewing ? "Renderiram…" : "Nespremljene izmjene"}</span>}
+    <div className="space-y-3">
+      {(previewing || dirty) && <div className="text-[12px] text-review">{previewing ? "Renderiram pregled…" : "Nespremljene izmjene — pregled u mobitelu je uživo"}</div>}
+      {warnings.length > 0 && <Notice tone="warn">{warnings.join(" ")}</Notice>}
+      {checks.length > 0 && !dirty && (
+        <div className="space-y-1 rounded-xl border border-review/20 bg-review/5 p-3">
+          {checks.map((ch) => <div key={ch.id} className="text-[12px] text-review">{ch.status === "FAIL" ? "✕" : "◐"} {ch.label}: {ch.details}</div>)}
         </div>
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <a className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-raised px-3 text-[13px] hover:border-subtle" href={slideSrc(slide.id, slide.version, renderKey, "&format=png&download=1")}>
-            <Download className="size-3.5" /> PNG
-          </a>
-          <a className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-raised px-3 text-[13px] hover:border-subtle" href={slideSrc(slide.id, slide.version, renderKey, "&format=jpg&download=1")}>
-            <Download className="size-3.5" /> JPG
-          </a>
-          <span className="text-[12px] text-subtle">{slide.format === "story" ? "1080×1920" : slide.format === "square" ? "1080×1080" : "1080×1350"} · v{slide.version}</span>
-        </div>
-        {warnings.length > 0 && <Notice tone="warn" className="mt-3">{warnings.join(" ")}</Notice>}
-        {checks.length > 0 && !dirty && (
-          <div className="mt-3 space-y-1">
-            {checks.map((ch) => (
-              <div key={ch.id} className="text-[12px] text-review">
-                {ch.status === "FAIL" ? "✕" : "◐"} {ch.label}: {ch.details}
-              </div>
-            ))}
-          </div>
-        )}
-      </Card>
+      )}
       <Card className="h-fit">
         <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
           <div>
