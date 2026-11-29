@@ -1,7 +1,7 @@
 import "server-only";
 import type { AppContext } from "@/lib/context";
 import type { Product } from "@/lib/domain/schemas";
-import { researchProductFromHtml } from "@/lib/research/product";
+import { researchProductFromHtml, researchProductFromPlainHtml } from "@/lib/research/product";
 import { safeFetch } from "@/lib/sources/fetcher";
 import { serverEnv } from "@/lib/util/env";
 import { newId, nowIso } from "@/lib/util/ids";
@@ -37,10 +37,11 @@ export async function researchProduct(ctx: AppContext, p: Product, force = false
   const html = res.body.toString("utf8");
   const ex = excerptFromHtml(html);
   await ctx.repo.update("sources", source.id, { fetchStatus: "fetched", httpStatus: res.status, fetchedAt: res.fetchedAt, title: ex.title, excerpt: ex.excerpt, error: "", verification: "verified" });
-  const r = researchProductFromHtml(html, source.id, res.fetchedAt, p.selectedVariantSku || undefined);
+  // JSON-LD first (strongest), then plain-HTML fallback (Open Graph, nutrition table, ingredients)
+  const r = researchProductFromHtml(html, source.id, res.fetchedAt, p.selectedVariantSku || undefined) ?? researchProductFromPlainHtml(html, source.id, res.fetchedAt);
   if (!r) {
     await ctx.repo.update("products", p.id, { researchStatus: "failed", updatedAt: nowIso(), sourceIds: [...new Set([...p.sourceIds, source.id])] });
-    return { productId: p.id, status: "no_structured_data", facts: 0, conflicts: 0, warnings: [`"${p.name}": stranica nema strukturirane podatke o proizvodu (JSON-LD Product). Podaci se ne izmišljaju — unesi ih ručno uz izvor.`] };
+    return { productId: p.id, status: "no_structured_data", facts: 0, conflicts: 0, warnings: [`"${p.name}": na stranici nisu pronađeni podaci o proizvodu (ni JSON-LD ni naziv sa slikom). Je li to stranica proizvoda? Podaci se ne izmišljaju — upiši URL stranice proizvoda ili ih unesi ručno uz izvor.`] };
   }
   r.warnings.forEach((w) => warnings.push(`"${p.name}": ${w}`));
   r.conflicts.forEach((c) => warnings.push(`"${p.name}": konflikt podataka — ${c.label}: ${c.values.map((v) => v.value).join(" / ")}`));

@@ -31,7 +31,7 @@
 </head>
 <body>
 <h1>AI Social Studio 2.0: upute i osvrt</h1>
-<div class="sub">Od Instagram brenda do tri gotove objave · brend <b>GymBeam Hrvatska</b> (<a href="https://www.instagram.com/gymbeamhr/">@gymbeamhr</a>, <a href="https://gymbeam.hr/">gymbeam.hr</a>) · kod: <a href="https://github.com/iburic55/Isporuka-v1">github.com/iburic55/Isporuka-v1</a> → <code>ai-social-studio/</code></div>
+<div class="sub">Od Instagram brenda do tri gotove objave · brend <b>GymBeam Hrvatska</b> (<a href="https://www.instagram.com/gymbeamhr/">@gymbeamhr</a>, <a href="https://gymbeam.hr/">gymbeam.hr</a>) · kod: <a href="https://github.com/iburic55/ai-social-studio">github.com/iburic55/ai-social-studio</a></div>
 
 <div class="box"><b>Predaje se:</b> web-aplikacija (Next.js + TypeScript) i recept koji jednom naredbom ponavlja cijeli postupak. Uz to idu tri gotove objave (PNG slajdovi, caption, hashtagovi, alt tekst) u <code>deliverables/gymbeam/</code>, međurezultati svake faze u <code>faze/</code> te ZIP s PDF izvještajem kampanje. <b>Ključevi nisu potrebni</b>: tekst i slike idu preko besplatnog Pollinations API-ja, a Gemini, Groq, Claude i OpenAI su opcionalni (šifrirani trezor u Adminu).</div>
 
@@ -40,7 +40,8 @@
 <h2>1. Izbor brenda</h2>
 <p>GymBeam Hrvatska ima aktivan profil, a webshop za svaki proizvod objavljuje strukturirane podatke (JSON-LD: SKU, EAN, varijante, sastav, nutritivna tablica). Zato se svaka tvrdnja u objavi može <b>strojno provjeriti prema službenom izvoru</b>. Proizvodi u kampanji: <i>Just Whey Grass-Fed Protein</i> (Gourmet Vanilla 1000 g, SKU 115111) i <i>100% Kreatin monohidrat</i> (1000 g, SKU 110722).</p>
 <h2>2. Pokretanje</h2>
-<pre>cd ai-social-studio &amp;&amp; npm install
+<pre>git clone https://github.com/iburic55/ai-social-studio
+cd ai-social-studio &amp;&amp; npm install
 cp .env.example .env.local    # bez ključeva
 npm run dev                   # localhost:3000
 npm run recipe -- recipe/gymbeam.json</pre>

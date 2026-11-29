@@ -1,5 +1,5 @@
 import type { NutritionRow, Product, ProductConflict, ProductFact } from "@/lib/domain/schemas";
-import { extractFaq, extractProducts, parseNum, parseNutritionValue, type ExtractedFaq, type ExtractedProduct } from "@/lib/sources/extract";
+import { clean, extractFaq, extractMeta, extractProducts, parseNum, parseNutritionValue, type ExtractedFaq, type ExtractedProduct } from "@/lib/sources/extract";
 
 /** Property names we promote to first-class product fields (GymBeam-style JSON-LD; generic fallbacks included). */
 const FIELD_MAP: Record<string, string[]> = {
@@ -124,4 +124,88 @@ export function detectConflicts(p: ExtractedProduct, faq: ExtractedFaq[], nutrit
     }
   }
   return out;
+}
+
+/* ───────── fallback for shops without JSON-LD (e.g. ProcessWire / WordPress sites) ───────── */
+
+const NUTRIENT = /energ|masti|zasićen|zasicen|ugljikohidrat|šećer|secer|vlakn|bjelančevin|bjelancevin|protein|sol\b|natrij|vitamin|kalcij|željez|magnez|kalij|fat|carbohydrate|sugar|fibre|fiber|salt/i;
+
+const stripTags = (s: string) => clean(s);
+
+/** Section text by class/id keyword, e.g. "sastojci" → the block that follows it (up to the next tab/section). */
+function sectionText(html: string, keys: RegExp) {
+  const re = new RegExp(`<(div|section|p|li)[^>]+(?:class|id)=["'][^"']*(?:${keys.source})[^"']*["'][^>]*>([\\s\\S]{0,3000}?)</(?:div|section)>`, "i");
+  const t = clean(html.match(re)?.[2] ?? "");
+  return t.length > 3 ? t.slice(0, 1200) : "";
+}
+
+/** First element whose class/id/itemprop mentions price/cijena and holds an amount, e.g. "3.58 €". */
+function priceFromHtml(html: string): { amount: number; currency: string } | null {
+  const item = html.match(/itemprop=["']price["'][^>]*content=["']([\d.,]+)["']/i)?.[1];
+  if (item) return { amount: Number(item.replace(",", ".")), currency: "EUR" };
+  for (const m of html.matchAll(/<[a-z]+[^>]+(?:class|id)=["'][^"']*(?:price|cijena)[^"']*["'][^>]*>([\s\S]{0,120}?)</gi)) {
+    const v = clean(m[1]).match(/(\d{1,5}(?:[.,]\d{2}))\s*(€|EUR|kn|HRK)/i);
+    if (v) return { amount: Number(v[1].replace(",", ".")), currency: /kn|hrk/i.test(v[2]) ? "HRK" : "EUR" };
+  }
+  return null;
+}
+
+/**
+ * Deterministic research from plain HTML: Open Graph / meta / h1 for the name, description and official image,
+ * the first table whose rows are nutrients for the nutrition declaration, and a "Sastojci / Ingredients" block.
+ * Weaker than JSON-LD (no SKU/EAN/variants), so it is flagged for human review.
+ */
+export function researchProductFromPlainHtml(html: string, sourceId: string, fetchedAt: string): ProductResearch | null {
+  const meta = extractMeta(html);
+  const h1 = clean(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
+  const siteSuffix = /\s*[|\-–—]\s*[^|\-–—]{2,40}$/;
+  const name = (meta.ogTitle || meta.title).replace(siteSuffix, "").trim() || h1;
+  if (!name || !meta.ogImage) return null;
+
+  // nutrition: first <table> with ≥3 two-cell rows that look like nutrients
+  const nutrition: NutritionRow[] = [];
+  let scope = "";
+  for (const t of html.matchAll(/<table[\s\S]*?<\/table>/gi)) {
+    const rows = [...t[0].matchAll(/<tr[\s\S]*?<\/tr>/gi)].map((r) => [...r[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => clean(c[1])));
+    const nut = rows.filter((r) => r.length >= 2 && NUTRIENT.test(r[0]) && /\d/.test(r[1]));
+    if (nut.length >= 3) {
+      const before = clean(html.slice(Math.max(0, (t.index ?? 0) - 400), t.index ?? 0)).slice(-120);
+      scope = /100\s*(g|ml)/i.test(before) ? before.match(/[^.]*100\s*(g|ml)[^.]*/i)?.[0]?.trim() ?? "100 g" : before;
+      nut.forEach((r) => nutrition.push({ nutrient: r[0], per100g: r[1], perServing: r[2] ?? "", perDailyDose: "", rdi: r[3] ?? "" }));
+      break;
+    }
+  }
+  const composition = sectionText(html, /sastojci|sastav|ingredients/);
+  const description = meta.description || meta.ogDescription;
+  const price = priceFromHtml(html);
+
+  const facts: ProductFact[] = [
+    { key: "name", label: "Naziv", value: name, sourceId, locator: meta.ogTitle ? "HTML meta og:title" : "HTML <h1>" },
+  ];
+  if (h1 && h1 !== name) facts.push({ key: "page_heading", label: "Naslov na stranici", value: h1, sourceId, locator: "HTML <h1>" });
+  if (description) facts.push({ key: "description", label: "Opis", value: description, sourceId, locator: "HTML meta description" });
+  if (composition) facts.push({ key: "composition", label: "Sastojci", value: composition, sourceId, locator: "HTML odjeljak „Sastojci”" });
+  if (price) facts.push({ key: "price", label: "Cijena", value: `${price.amount} ${price.currency}`, sourceId, locator: "HTML element cijene" });
+  nutrition.forEach((n) => facts.push({ key: `nutrition_${slug(n.nutrient)}`, label: `${n.nutrient} (${scope || "tablica"})`, value: n.per100g, sourceId, locator: "HTML tablica hranjivih vrijednosti" }));
+
+  return {
+    name,
+    sku: "",
+    selectedVariantSku: "",
+    selectedVariantName: "",
+    ean: "",
+    description,
+    composition,
+    usage: "",
+    servingSize: "",
+    nutrition,
+    nutritionScope: nutrition.length ? `Iz HTML tablice na stranici proizvoda (${scope || "jedinica nije navedena"}). Provjeri prema etiketi.` : "",
+    variants: [],
+    price: price ? { amount: price.amount, currency: price.currency, checkedAt: fetchedAt, sourceId } : null,
+    officialImageUrls: [meta.ogImage],
+    facts,
+    conflicts: [],
+    faq: [],
+    warnings: ["Stranica nema strukturirane podatke (JSON-LD), pa su naziv, opis, slika, sastojci i hranjive vrijednosti izvučeni iz HTML-a. Provjeri ih prema etiketi prije objave."],
+  };
 }

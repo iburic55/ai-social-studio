@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { CaptionTools } from "./caption-tools";
+import { ProductDiscovery } from "../product-discovery";
 import { IfFeature } from "../features";
 import { Check, RefreshCw, Sparkles, X } from "lucide-react";
 import type { ContentConcept } from "@/lib/domain/schemas";
@@ -95,10 +96,56 @@ export function ProductsPanel() {
   const { data, reload } = useWS();
   return (
     <div className="space-y-4">
-      <Notice tone="info">Činjenice o proizvodu izvlače se deterministički iz strukturiranih podataka službene stranice (JSON-LD), s izvorom i lokacijom za svaku vrijednost. AI ne generira nutritivne vrijednosti ni svojstva proizvoda.</Notice>
-      {data.products.length === 0 && <Empty title="Kampanja nema proizvoda">Dodaj proizvod brendu, zatim ga uključi u brief.</Empty>}
+      <Notice tone="info">Činjenice o proizvodu izvlače se deterministički sa službene stranice: najprije iz strukturiranih podataka (JSON-LD), a ako ih nema, iz HTML-a (naziv, slika, sastojci, tablica hranjivih vrijednosti). Svaka vrijednost ima izvor i lokaciju. AI ne generira nutritivne vrijednosti ni svojstva proizvoda.</Notice>
+      <CampaignProductPicker />
       {data.products.map((p) => <ProductCard key={p.id} product={p} assets={data.assets} sources={data.sources} onChange={reload} />)}
+      <ProductDiscovery
+        brandId={data.brand.id}
+        website={data.brand.website}
+        compact
+        onAdded={async (ids) => {
+          if (!ids.length) return;
+          await api(`/api/campaigns/${data.campaign.id}`, { method: "PATCH", json: { productIds: [...new Set([...data.campaign.productIds, ...ids])] } });
+          await reload();
+        }}
+      />
       <Card className="p-5"><AddProductForm brandId={data.brand.id} onDone={reload} /></Card>
+    </div>
+  );
+}
+
+/** Products of the brand that are not in this campaign yet — one click adds them (the stage needs at least one). */
+function CampaignProductPicker() {
+  const { data, reload } = useWS();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const missing = data.allProducts.filter((p) => !data.campaign.productIds.includes(p.id));
+  if (!missing.length) return data.products.length ? null : <Empty title="Kampanja nema proizvoda">Pronađi proizvode na stranici brenda ispod; dodani proizvodi odmah ulaze u kampanju.</Empty>;
+  const addIds = async (ids: string[]) => {
+    setBusy(true);
+    try {
+      await api(`/api/campaigns/${data.campaign.id}`, { method: "PATCH", json: { productIds: [...new Set([...data.campaign.productIds, ...ids])] } });
+      toast(`${ids.length} proizvod${ids.length === 1 ? "" : "a"} dodano u kampanju — pokreni fazu ponovno.`);
+      await reload();
+    } catch (e) {
+      toast((e as Error).message, "err");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className={cx("rounded-2xl border p-4", data.products.length ? "border-line bg-panel" : "border-review/40 bg-review/[0.06]")}>
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <span className="text-[13.5px] font-medium">{data.products.length ? "Brend ima još proizvoda koji nisu u kampanji" : "Kampanja nema odabranih proizvoda — odaberi ih iz brenda"}</span>
+        <Button size="sm" variant="primary" className="ml-auto" loading={busy} onClick={() => addIds(missing.map((p) => p.id))}>Dodaj sve ({missing.length})</Button>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {missing.map((p) => (
+          <button key={p.id} type="button" disabled={busy} onClick={() => addIds([p.id])} className="rounded-lg border border-line-strong px-2.5 py-1 text-[12.5px] text-muted hover:border-lime/50 hover:text-lime">
+            + {p.name}{!p.url ? " · bez URL-a" : ""}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

@@ -129,7 +129,7 @@ export const brandResearchStage: StageHandler = async ({ ctx, bundle, providers,
 /* ───────────── 3. Product research ───────────── */
 
 export const productResearchStage: StageHandler = async ({ ctx, bundle, opts, warn }) => {
-  if (!bundle.products.length) throw new AppError("Kampanja nema odabranih proizvoda.", 422);
+  if (!bundle.products.length) throw new AppError("Kampanja nema odabranih proizvoda. Ispod klikni „Dodaj sve” (proizvodi brenda) ili „Pronađi proizvode na stranici”, pa pokreni fazu ponovno.", 422);
   const results = [];
   for (const p of bundle.products) {
     const r = await researchProduct(ctx, p, opts.force);

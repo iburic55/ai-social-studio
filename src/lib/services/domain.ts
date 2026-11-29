@@ -88,10 +88,18 @@ const ProductInput = z.object({
   selectedVariantSku: z.string().default(""),
 });
 
+/** A product URL must be the product's own page — not an image/file and not the site's homepage. */
+export function assertProductPageUrl(raw: string) {
+  const u = validateUrl(raw);
+  if (!u) throw new AppError("URL proizvoda nije valjan", 422);
+  if (/\.(png|jpe?g|webp|gif|svg|pdf|zip)(\?|$)/i.test(u.pathname)) throw new AppError("To je poveznica na sliku ili datoteku, a ne na stranicu proizvoda. Otvori proizvod na webu i kopiraj adresu iz preglednika, ili koristi „Pronađi proizvode na stranici”.", 422);
+  if (u.pathname.replace(/\/+$/, "").replace(/^\/(hr|en|de)$/i, "") === "") throw new AppError("To je naslovnica web-stranice, a ne stranica proizvoda. Koristi „Pronađi proizvode na stranici” ili zalijepi adresu stranice proizvoda.", 422);
+}
+
 export async function createProduct(ctx: AppContext, brandId: string, raw: unknown): Promise<Product> {
   await getBrandOwned(ctx, brandId);
   const input = ProductInput.parse(raw);
-  if (input.url && !validateUrl(input.url)) throw new AppError("URL proizvoda nije valjan", 422);
+  if (input.url) assertProductPageUrl(input.url);
   const now = nowIso();
   return ctx.repo.insert("products", {
     id: newId(), brandId, name: input.name, url: input.url, sku: "", selectedVariantSku: input.selectedVariantSku, selectedVariantName: "", ean: "", description: "", composition: "", usage: "", servingSize: "",
@@ -104,6 +112,7 @@ export async function updateProduct(ctx: AppContext, productId: string, raw: unk
   if (!p) throw notFound("Proizvod");
   await getBrandOwned(ctx, p.brandId);
   const patch = ProductInput.partial().parse(raw);
+  if (patch.url) assertProductPageUrl(patch.url);
   const variant = patch.selectedVariantSku ? p.variants.find((v) => v.sku === patch.selectedVariantSku) : undefined;
   return ctx.repo.update("products", productId, {
     ...patch,

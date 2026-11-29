@@ -5,6 +5,7 @@ import type { Brand, BrandAsset, Campaign, Product, Source } from "@/lib/domain/
 import { BrandForm } from "@/components/brand-form";
 import { BrandActions } from "@/components/entity-actions";
 import { AddProductForm, AssetGrid, AssetUploader, IntelligenceView, ProductCard, SourcesCard } from "@/components/brand-parts";
+import { ProductDiscovery } from "@/components/product-discovery";
 import { PageHeader } from "@/components/page";
 import { api, Button, Card, CardHeader, Field, Input, Notice, cx, useToast } from "@/components/ui";
 
@@ -81,6 +82,7 @@ export default function BrandPage({ params }: { params: Promise<{ id: string }> 
       )}
       {tab === "Proizvodi" && (
         <div className="space-y-4">
+          <ProductDiscovery brandId={id} website={brand.website} onAdded={load} />
           <Card className="p-5">
             <AddProductForm brandId={id} onDone={load} />
           </Card>

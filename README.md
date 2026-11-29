@@ -107,6 +107,15 @@ Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šif
 
 Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
 
+## Proizvodi: pronađi ih na stranici brenda
+
+Na stranici brenda (kartica **Proizvodi**) i u fazi **Proizvodi** kampanje nalazi se **„Pronađi proizvode na stranici”**. Upiši riječ (npr. „protein”, „džem”) ili ostavi prazno, označi proizvode i klikni **Dodaj odabrane**. Svaki proizvod se odmah istraži sa službene stranice, a po želji se uveze i službena slika kao packshot. Proizvodi dodani iz radnog prostora odmah ulaze u kampanju.
+
+- **Kako ih pronalazi (bez AI-ja):** (1) Shopify katalog `/products.json`, (2) `sitemap.xml` (WooCommerce, Magento, Shopify…), (3) naslovnica → stranice s popisom proizvoda → dublje poveznice. Svaka stranica se otvori i zadržava se samo ako je jedan proizvod: JSON-LD Product, `og:type=product`, ili službena slika i naslov bez popisa podstranica. Stranice kategorija se odbacuju.
+- **Stranice bez JSON-LD-a** (npr. didaboza.hr): naziv, opis, službena slika, sastojci, cijena i tablica hranjivih vrijednosti izvlače se iz HTML-a, uz lokaciju svake vrijednosti i oznaku „provjeri prema etiketi”.
+- **Provjera URL-a:** poveznica na sliku ili datoteku i naslovnica stranice odbijaju se uz objašnjenje.
+- **Kampanja bez proizvoda:** faza Proizvodi prikazuje proizvode brenda koji nisu u kampanji, s gumbom **Dodaj sve**.
+
 ## Postavke: što je dio zadatka, a što dodatak (`/settings`)
 
 Stranica **Postavke** (isti panel postoji i u Adminu) dijeli funkcije u dvije skupine:
