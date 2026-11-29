@@ -1,4 +1,5 @@
 import "server-only";
+import { getVaultSecret } from "@/lib/secrets/vault";
 
 export type TextProviderName = "anthropic" | "gemini" | "groq" | "pollinations" | "mock";
 export type ImageProviderName = "openai" | "pollinations" | "mock";
@@ -7,10 +8,10 @@ export type ImageProviderName = "openai" | "pollinations" | "mock";
 export function serverEnv() {
   const e = process.env;
   const isTest = e.NODE_ENV === "test" || Boolean(e.VITEST);
-  const anthropicKey = e.ANTHROPIC_API_KEY || "";
-  const geminiKey = e.GEMINI_API_KEY || "";
-  const groqKey = e.GROQ_API_KEY || "";
-  const openaiKey = e.OPENAI_API_KEY || "";
+  const anthropicKey = e.ANTHROPIC_API_KEY || getVaultSecret("ANTHROPIC_API_KEY");
+  const geminiKey = e.GEMINI_API_KEY || getVaultSecret("GEMINI_API_KEY");
+  const groqKey = e.GROQ_API_KEY || getVaultSecret("GROQ_API_KEY");
+  const openaiKey = e.OPENAI_API_KEY || getVaultSecret("OPENAI_API_KEY");
 
   // TEXT_PROVIDER: auto (default) | anthropic | gemini | groq | pollinations | mock
   // auto → first configured paid/free key, otherwise the free no-key Pollinations tier.
@@ -42,7 +43,7 @@ export function serverEnv() {
     groqKey,
     groqModel: e.GROQ_MODEL || "openai/gpt-oss-120b",
     pollinationsModel: e.POLLINATIONS_TEXT_MODEL || "openai",
-    pollinationsKey: e.POLLINATIONS_API_KEY || "",
+    pollinationsKey: e.POLLINATIONS_API_KEY || getVaultSecret("POLLINATIONS_API_KEY"),
     imageProvider,
     imageMisconfigured: wantImage === "openai" && !openaiKey,
     openaiKey,

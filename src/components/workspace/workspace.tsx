@@ -1,4 +1,5 @@
 "use client";
+import { LiveProgress, fmt, type AutoPlan } from "./progress";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronLeft, CircleDashed, Clock, Command, Compass, Lightbulb, Loader2, Palette, Play, Rocket, Search, ShieldCheck, Sparkles, XCircle } from "lucide-react";
@@ -86,6 +87,7 @@ function Inner() {
   const [active, setActive] = useState<StageKey | "history">(() => (data.slides.length ? "carousel" : ((data.stages.find((s) => !isDone(s.state.status))?.key as StageKey) ?? "briefing")));
   const [palette, setPalette] = useState(false);
   const [auto, setAuto] = useState(false);
+  const [plan, setPlan] = useState<AutoPlan | null>(null);
   const toast = useToast();
   const done = data.stages.filter((s) => isDone(s.state.status)).length;
   const readiness = data.gate.counts.total ? Math.round((data.gate.counts.PASS / data.gate.counts.total) * 100) : 0;
@@ -94,20 +96,24 @@ function Inner() {
 
   const autopilot = useCallback(async () => {
     setAuto(true);
+    // runs every remaining stage in dependency order; stops at the first failure
+    const todo = data.stages.map((x) => x.key as StageKey).filter((k) => k !== "export" && !isDone(data.stages.find((x) => x.key === k)!.state.status));
+    const p: AutoPlan = { stages: todo, startedAt: Date.now(), log: [] };
+    setPlan({ ...p });
     try {
-      // runs every remaining stage in dependency order; stops at the first failure
-      for (const s of data.stages.map((x) => x.key as StageKey)) {
-        if (s === "export") break;
-        const fresh = data.stages.find((x) => x.key === s)!;
-        if (isDone(fresh.state.status)) continue;
+      for (const s of todo) {
         setActive(s);
+        const t = Date.now();
         const ok = await run(s, s === "brand_research" || s === "product_research" ? { force: true } : {});
+        p.log.push({ stage: s, ms: Date.now() - t, ok });
+        setPlan({ ...p, log: [...p.log] });
         if (!ok) return;
       }
-      toast("Autopilot je završio. Pregledaj vizuale i riješi odluke u QA-u.");
+      toast(`Autopilot je završio za ${fmt(Date.now() - p.startedAt)}. Pregledaj vizuale i riješi odluke u QA-u.`);
       setActive("carousel");
     } finally {
       setAuto(false);
+      setTimeout(() => setPlan(null), 4000);
     }
   }, [data.stages, run, toast]);
 
@@ -182,6 +188,8 @@ function Inner() {
 
       <div className="mx-auto max-w-[1400px] space-y-5 px-5 py-6 lg:px-8">
         {/* next best action */}
+        <LiveProgress data={data} running={running} plan={plan} />
+
         <div className="rise flex flex-col gap-3 rounded-2xl border border-line bg-gradient-to-r from-lime/[0.07] via-panel to-panel p-4 md:flex-row md:items-center">
           <span className="pulse grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-ink">
             <Sparkles className="size-5" />

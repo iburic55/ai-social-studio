@@ -64,7 +64,17 @@ export class LocalJsonRepository implements Repository {
     await fs.mkdir(path.dirname(this.file), { recursive: true });
     const tmp = `${this.file}.${process.pid}.${Date.now()}.tmp`;
     await fs.writeFile(tmp, JSON.stringify(db));
-    await fs.rename(tmp, this.file);
+    // Windows: rename fails with EPERM/EBUSY/EACCES while another process has the file open → retry briefly
+    for (let i = 0; ; i++) {
+      try {
+        await fs.rename(tmp, this.file);
+        break;
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException).code;
+        if (i >= 12 || !["EPERM", "EBUSY", "EACCES"].includes(code ?? "")) throw err;
+        await new Promise((r) => setTimeout(r, 25 * (i + 1)));
+      }
+    }
     this.cacheMtime = (await fs.stat(this.file)).mtimeMs;
   }
 

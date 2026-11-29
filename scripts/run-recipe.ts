@@ -38,7 +38,7 @@ for (const f of [".env.local", ".env"]) {
 
 type Recipe = {
   out: string;
-  brand: { name?: string; website: string; instagramHandle: string; instagramNotes?: string; extraNotes?: string };
+  brand: { name?: string; website: string; instagramHandle: string; instagramNotes?: string; extraNotes?: string; paletteOverride?: Record<string, string> };
   products: { name: string; url: string; selectedVariantSku?: string; packshotUrl?: string; packshotNote?: string }[];
   campaign: { name: string; brief: Record<string, unknown> };
 };
@@ -85,7 +85,11 @@ async function main() {
   await phase("01_brand_ai", async () => {
     const r = await autofillBrand(ctx, recipe.brand);
     write(path.join(phases, "01_brand_analiza.json"), r);
-    const brand = await createBrand(ctx, { ...r.suggestion, name: recipe.brand.name || r.suggestion.name });
+    // human refinement (documented in the recipe JSON): optional palette override on top of the AI suggestion
+    const { $comment: _c, ...override } = recipe.brand.paletteOverride ?? {};
+    const palette = { ...r.suggestion.palette, ...override, confirmedBySource: Boolean(override.accent && override.accent.toLowerCase() === r.suggestion.palette.accent.toLowerCase()) || r.suggestion.palette.confirmedBySource };
+    if (Object.keys(override).length) log(`   ✎ ljudska dorada palete: AI ${r.suggestion.palette.background}/${r.suggestion.palette.accent} → ${palette.background}/${palette.accent}`);
+    const brand = await createBrand(ctx, { ...r.suggestion, palette, name: recipe.brand.name || r.suggestion.name });
     state.brandId = brand.id;
   });
 

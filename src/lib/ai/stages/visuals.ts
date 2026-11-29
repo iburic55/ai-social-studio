@@ -31,9 +31,9 @@ export async function generateBackground(s: StageContext, concept: ContentConcep
     conceptId: concept.id,
     slideId: opts.slideId ?? null,
     kind: "background",
-    provider: providers.image.name,
+    provider: img.provider ?? providers.image.name,
     model: img.model,
-    mode: providers.image.mode,
+    mode: img.mode ?? providers.image.mode,
     promptId,
     storagePath,
     mimeType: img.mimeType,
@@ -62,14 +62,22 @@ export const imageGenerationStage: StageHandler = async (s) => {
   if (!targets.length) throw new AppError("Nema koncepata za generiranje vizuala.", 422);
   const ids: string[] = [];
   let model = providers.image.model;
+  let fallbacks = 0;
   for (const c of targets) {
     const img = await generateBackground(s, c, { style, format });
     model = img.model;
+    if (img.mode === "mock" && providers.image.mode === "live") fallbacks++;
     ids.push(img.id);
     // point existing slides of this concept to the new background
     for (const sl of bundle.slides.filter((x) => x.conceptId === c.id && x.backgroundImageId)) await ctx.repo.update("carousel_slides", sl.id, { backgroundImageId: img.id, updatedAt: nowIso() });
   }
-  return { output: { images: ids, note: providers.image.mode === "mock" ? "MOCK: proceduralne pozadine (bez AI-ja)." : "AI pozadine bez proizvoda i teksta; ambalaža se dodaje iz službenog packshota." }, mode: providers.image.mode, provider: providers.image.name, model };
+  const note =
+    providers.image.mode === "mock"
+      ? "MOCK: proceduralne pozadine (bez AI-ja)."
+      : fallbacks
+        ? `AI pozadine bez proizvoda i teksta; ${fallbacks}/${ids.length} proceduralno jer je besplatni servis bio preopterećen — ponovi fazu ili pojedini slajd.`
+        : "AI pozadine bez proizvoda i teksta; ambalaža se dodaje iz službenog packshota.";
+  return { output: { images: ids, note, fallbacks }, mode: fallbacks === ids.length ? "mock" : providers.image.mode, provider: providers.image.name, model };
 };
 
 /* ───────────── 7. Carousel ───────────── */

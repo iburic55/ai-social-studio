@@ -4,16 +4,17 @@
   "private": true,
   "description": "AI Social Studio 2.0 — od brand briefa do provjerenih Instagram objava.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "seed:demo": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/seed-demo.ts",
     "snapshot:gymbeam": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/snapshot-gymbeam.ts",
-    "recipe": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/run-recipe.ts"
+    "recipe": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/run-recipe.ts",
+    "dev:lan": "next dev"
   },
   "engines": {
     "node": ">=20.9"

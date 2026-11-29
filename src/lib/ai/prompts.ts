@@ -4,7 +4,7 @@
  */
 import type { Brand, Campaign, ContentConcept, Product, Source } from "@/lib/domain/schemas";
 
-export const TEMPLATE_VERSION = "2.0.0";
+export const TEMPLATE_VERSION = "2.1.0";
 
 const GUARDRAILS = `NON-NEGOTIABLE RULES
 - Use ONLY the information supplied in this message. Do not use prior knowledge about the brand or its products as fact.
@@ -24,6 +24,9 @@ export function sourceBlock(sources: Source[]) {
     .join("\n");
 }
 
+/** "100% Kreatin - GymBeam" → "100% Kreatin": copy names the product, the brand is already on every slide. */
+export const displayName = (name: string) => name.replace(/\s*[–—|-]\s*GymBeam\b.*$/i, "").replace(/\s*\|.*$/, "").trim() || name;
+
 export function productBlock(products: Product[]) {
   return products
     .map((p) => {
@@ -34,7 +37,7 @@ export function productBlock(products: Product[]) {
         .join("\n");
       const nutrition = p.nutrition.map((n) => `  - ${n.nutrient}: 100 g ${n.per100g || "–"} | porcija ${n.perServing || "–"} | dnevna doza ${n.perDailyDose || "–"}`).join("\n");
       const conflicts = p.conflicts.map((c) => `  - CONFLICT ${c.label}: ${c.values.map((v) => `${v.value} (${v.locator})`).join(" vs ")} → do NOT state this number`).join("\n");
-      return `<product id="${p.id}" name="${p.name}" variant="${p.selectedVariantName}" sku="${p.selectedVariantSku}" sources="${p.sourceIds.join(",")}">
+      return `<product id="${p.id}" name="${displayName(p.name)}" variant="${p.selectedVariantName}" sku="${p.selectedVariantSku}" sources="${p.sourceIds.join(",")}">
 Serving size: ${p.servingSize || "unknown"}
 Usage: ${p.usage || "unknown"}
 Composition: ${p.composition || "unknown"}
@@ -114,12 +117,14 @@ For each concept: title, marketingObjective, targetAudience, funnelStage, creati
   };
 }
 
+export const COPY_RULES = `PRAVILA ZA JAVNI TEKST (caption, slajdovi, alt): piši kao brend publici. NIKAD ne spominji izvore, ID-eve, ograničenja zadatka, što 'nije navedeno' ili 'nije potvrđeno' — ako podatak nemaš, jednostavno ga ne spominji. Koristi točan naziv proizvoda kako ga piše službena stranica.`;
+
 export function copyPrompt(brand: Brand, campaign: Campaign, concept: ContentConcept, products: Product[]) {
   const used = products.filter((p) => concept.productIds.includes(p.id));
   return {
     templateId: "copywriting",
     templateVersion: TEMPLATE_VERSION,
-    system: `You are a senior Croatian social-media copywriter for a sports-nutrition brand. Your copy is clear, confident, human, never hype.\n${GUARDRAILS}`,
+    system: `You are a senior Croatian social-media copywriter for a sports-nutrition brand. Your copy is clear, confident, human, never hype.\n${GUARDRAILS}\n${COPY_RULES}`,
     user: `${briefBlock(brand, campaign)}
 
 CONCEPT
@@ -175,9 +180,9 @@ export function imagePrompt(brand: Brand, campaign: Campaign, concept: ContentCo
     system: "",
     user: `Photorealistic background scene for an Instagram ${format} post for ${brand.name}.
 Scene: ${concept.visualConcept || concept.creativeConcept}
-Art direction: ${styleText[style] ?? styleText["editorial-dark"]}. Authentic Croatian gym / urban context, real people only if natural, no faces in focus.
+Art direction: ${styleText[style] ?? styleText["editorial-dark"]}. Authentic Croatian gym / training / kitchen context that fits the scene. NO people, no faces, no hands, no bodies (keeps identity consistent across posts).
 Composition: leave the lower 45% calm and uncluttered for typography, and a clear empty area in the upper right for a product layer.
-STRICT: no products, no packaging, no bottles, no tubs, no supplement containers, no logos, no brand marks, no text, no letters, no numbers, no watermarks.`,
+STRICT: no people, no faces, no products, no packaging, no bottles, no tubs, no supplement containers, no logos, no brand marks, no text, no letters, no numbers, no watermarks.`,
   };
 }
 

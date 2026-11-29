@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pickLimitHeaders, recordUsage } from "@/lib/usage";
 import { ProviderError, type TextProvider, type TextRequest, type TextResult } from "./types";
 
 /**
@@ -167,6 +168,25 @@ export class OpenAICompatTextProvider implements TextProvider {
   }
 
   private async callOnce(messages: ChatMessage[], maxTokens: number): Promise<{ content: string; model: string; usage?: { inputTokens: number; outputTokens: number } }> {
+    const t0 = Date.now();
+    const promptChars = messages.reduce((n, m) => n + m.content.length, 0);
+    try {
+      const out = await this.callHttp(messages, maxTokens);
+      recordUsage({ provider: this.name, kind: "text", ok: true, ms: Date.now() - t0, model: out.model, status: 200, promptChars, tokensIn: out.usage?.inputTokens, tokensOut: out.usage?.outputTokens, limits: this.lastLimits });
+      return out;
+    } catch (err) {
+      const pe = err instanceof ProviderError ? err : null;
+      recordUsage({ provider: this.name, kind: "text", ok: false, ms: Date.now() - t0, model: this.model, status: this.lastStatus, promptChars, rateLimited: pe?.kind === "rate_limit", error: (err as Error).message, limits: this.lastLimits });
+      throw err;
+    }
+  }
+
+  private lastStatus: number | undefined;
+  private lastLimits: Record<string, string> | undefined;
+
+  private async callHttp(messages: ChatMessage[], maxTokens: number): Promise<{ content: string; model: string; usage?: { inputTokens: number; outputTokens: number } }> {
+    this.lastStatus = undefined;
+    this.lastLimits = undefined;
     let res: Response;
     try {
       res = await fetch(`${this.cfg.baseUrl.replace(/\/$/, "")}/chat/completions`, {
@@ -184,6 +204,8 @@ export class OpenAICompatTextProvider implements TextProvider {
     } catch (err) {
       throw new ProviderError(`Nema veze s ${this.name} API-jem: ${(err as Error).message}`, true, "network");
     }
+    this.lastStatus = res.status;
+    this.lastLimits = pickLimitHeaders(res.headers);
     if (!res.ok) {
       const text = (await res.text().catch(() => "")).slice(0, 300);
       const limited = res.status === 429 || (res.status === 402 && /limit/i.test(text));

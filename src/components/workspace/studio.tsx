@@ -55,7 +55,7 @@ export function StudioPanel() {
           ))}
         </div>
       </div>
-      <SlideStrip slides={slides} active={slideId} onSelect={setSlideId} conceptId={conceptId} format={format} />
+      <SlideStrip slides={slides} active={slideId} onSelect={setSlideId} conceptId={conceptId} format={format} livePreview={preview} />
       {slide && (
         <div className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
           <div className="xl:sticky xl:top-48 xl:self-start">
@@ -81,7 +81,7 @@ export function StudioPanel() {
   );
 }
 
-function SlideStrip({ slides, active, onSelect, conceptId, format }: { slides: CarouselSlide[]; active: string; onSelect: (id: string) => void; conceptId: string; format: string }) {
+function SlideStrip({ slides, active, onSelect, conceptId, format, livePreview }: { slides: CarouselSlide[]; active: string; onSelect: (id: string) => void; conceptId: string; format: string; livePreview?: string | null }) {
   const { renderKey, reload } = useWS();
   const toast = useToast();
   return (
@@ -89,7 +89,8 @@ function SlideStrip({ slides, active, onSelect, conceptId, format }: { slides: C
       {slides.map((s) => (
         <button key={s.id} onClick={() => onSelect(s.id)} className={cx("relative shrink-0 overflow-hidden rounded-lg border-2 transition", s.id === active ? "border-lime" : "border-transparent opacity-75 hover:opacity-100")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={slideSrc(s.id, s.version, renderKey)} alt={`Slajd ${s.order + 1}`} loading="lazy" className={cx("w-28 bg-panel object-cover", RATIO[format])} />
+          <img src={s.id === active && livePreview ? livePreview : slideSrc(s.id, s.version, renderKey)} alt={`Slajd ${s.order + 1}`} loading="lazy" className={cx("w-28 bg-panel object-cover", RATIO[format])} />
+          {s.id === active && livePreview && <span className="absolute bottom-1.5 right-1.5 rounded bg-lime px-1 py-0.5 text-[9px] font-bold uppercase text-ink">uživo</span>}
           <span className="absolute left-1.5 top-1.5 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] font-semibold">{s.order + 1}</span>
         </button>
       ))}
@@ -121,6 +122,8 @@ function SlideEditor({ slide, onPreview }: { slide: CarouselSlide; onPreview: (u
   const [saving, setSaving] = useState(false);
   const dirty = JSON.stringify(c) !== JSON.stringify({ layout: slide.layout, kicker: slide.kicker, headline: slide.headline, body: slide.body, ctaText: slide.ctaText, productAssetId: slide.productAssetId, backgroundImageId: slide.backgroundImageId, style: slide.style, showDemoBadge: slide.showDemoBadge });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inflight = useRef<AbortController | null>(null);
+  const [renderMs, setRenderMs] = useState(0);
   const packshots = data.assets.filter((a) => a.kind === "packshot");
   const concept = data.concepts.find((x) => x.id === slide.conceptId)!;
   const bgs = data.images.filter((i) => i.conceptId === slide.conceptId).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -134,31 +137,47 @@ function SlideEditor({ slide, onPreview }: { slide: CarouselSlide; onPreview: (u
     }
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(async () => {
+      inflight.current?.abort();
+      const ac = new AbortController();
+      inflight.current = ac;
       setPreviewing(true);
+      const t0 = performance.now();
       try {
-        const res = await fetch(`/api/slides/${slide.id}/preview`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(c) });
+        const res = await fetch(`/api/slides/${slide.id}/preview`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(c), signal: ac.signal });
         if (!res.ok) throw new Error((await res.json()).error);
         setWarnings(JSON.parse(decodeURIComponent(res.headers.get("x-layout-warnings") ?? "%5B%5D")));
-        const url = URL.createObjectURL(await res.blob());
+        const blob = await res.blob();
+        if (ac.signal.aborted) return;
+        setRenderMs(Math.round(performance.now() - t0));
+        const url = URL.createObjectURL(blob);
         setPreview((old) => {
           if (old) URL.revokeObjectURL(old);
           return url;
         });
       } catch (e) {
-        toast((e as Error).message, "err");
+        if ((e as Error).name !== "AbortError") toast((e as Error).message, "err");
       } finally {
-        setPreviewing(false);
+        if (inflight.current === ac) setPreviewing(false);
       }
-    }, 550);
+    }, 250);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
   }, [c, dirty, slide.id, toast]);
 
+  const saveVersion = async () => {
+    setSaving(true);
+    try { await api(`/api/slides/${slide.id}`, { method: "PATCH", json: c }); toast(`Spremljeno kao v${slide.version + 1}`); reload(); } catch (e) { toast((e as Error).message, "err"); } finally { setSaving(false); }
+  };
   const set = (k: keyof SlideContent) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setC({ ...c, [k]: e.target.value || (k === "productAssetId" || k === "backgroundImageId" ? null : "") });
   return (
-    <div className="space-y-3">
-      {(previewing || dirty) && <div className="text-[12px] text-review">{previewing ? "Renderiram pregled…" : "Nespremljene izmjene — pregled u mobitelu je uživo"}</div>}
+    <div className="space-y-3" onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (dirty && !saving) saveVersion(); } }}>
+      {(previewing || dirty) && (
+        <div className="flex items-center gap-2 text-[12px] text-review">
+          <span className={cx("size-1.5 rounded-full bg-lime", previewing && "animate-pulse")} />
+          {previewing ? "Renderiram uživo…" : `Uživo u pregledu${renderMs ? ` · render ${renderMs} ms` : ""} · nespremljeno (Ctrl+S sprema verziju)`}
+        </div>
+      )}
       {warnings.length > 0 && <Notice tone="warn">{warnings.join(" ")}</Notice>}
       {checks.length > 0 && !dirty && (
         <div className="space-y-1 rounded-xl border border-review/20 bg-review/5 p-3">
@@ -197,10 +216,7 @@ function SlideEditor({ slide, onPreview }: { slide: CarouselSlide; onPreview: (u
           </Field>
           {data.campaign.isDemo && <label className="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" className="accent-lime" checked={c.showDemoBadge} onChange={(e) => setC({ ...c, showDemoBadge: e.target.checked })} /> Prikaži oznaku „Demo · nije odobreno”</label>}
           <div className="flex flex-wrap gap-2 pt-1">
-            <Button variant="primary" disabled={!dirty} loading={saving} icon={<Save className="size-4" />} onClick={async () => {
-              setSaving(true);
-              try { await api(`/api/slides/${slide.id}`, { method: "PATCH", json: c }); toast(`Spremljeno kao v${slide.version + 1}`); reload(); } catch (e) { toast((e as Error).message, "err"); } finally { setSaving(false); }
-            }}>Spremi verziju</Button>
+            <Button variant="primary" disabled={!dirty} loading={saving} icon={<Save className="size-4" />} onClick={saveVersion}>Spremi verziju</Button>
             {dirty && <Button variant="ghost" onClick={() => setC({ layout: slide.layout, kicker: slide.kicker, headline: slide.headline, body: slide.body, ctaText: slide.ctaText, productAssetId: slide.productAssetId, backgroundImageId: slide.backgroundImageId, style: slide.style, showDemoBadge: slide.showDemoBadge })}>Poništi</Button>}
             <Button loading={running.has(`image_generation::${slide.id}`)} icon={<RefreshCw className="size-4" />} onClick={() => run("image_generation", { slideId: slide.id })}>
               Nova pozadina za slajd

@@ -22,7 +22,18 @@ export interface TextProvider {
 }
 
 export type ImageRequest = { prompt: string; width: number; height: number; seed: string; palette: { bg: string; accent: string } };
-export type ImageResult = { data: Buffer; mimeType: string; width: number; height: number; model: string; revisedPrompt?: string };
+export type ImageResult = {
+  data: Buffer;
+  mimeType: string;
+  width: number;
+  height: number;
+  model: string;
+  revisedPrompt?: string;
+  /** set when a live provider had to fall back (e.g. free tier overloaded) — stored honestly with the image */
+  mode?: "live" | "mock";
+  provider?: string;
+  warning?: string;
+};
 
 export interface ImageProvider {
   readonly name: "openai" | "pollinations" | "mock";

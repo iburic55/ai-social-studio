@@ -124,6 +124,43 @@ function sanitizeClaims(claims: AIConcept["claims"], s: StageContext): Claim[] {
   });
 }
 
+/* ───────────── deterministic post-processing of AI copy ───────────── */
+
+const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+/** Sentences where the model narrates its own constraints instead of writing copy. */
+const META = /(to je uputa za pripremu|nisu navedeni|nije navedeno|nisu navedene|nije potvrđen|nisu potvrđen|ne dodajemo napamet|u dostavljenim izvorima|u izvorima nije|prema izvorima|bez nagađanja|ne izmišljamo|nije prikazan|nisu prikazani|ograničenj)/i;
+
+/** Remove source IDs and meta-commentary from public-facing copy (keeps sentence flow). */
+export function cleanCopy(text: string): string {
+  if (!text) return text;
+  let t = text.replace(/\s*\((?:[^()]*?\b[0-9a-f]{8}-[0-9a-f]{4}-[^()]*?)\)/gi, "").replace(new RegExp(`\\s*\\[?${UUID.source}\\]?`, "gi"), "");
+  t = t
+    .split(/\n/)
+    .map((line) =>
+      line
+        .split(/(?<=[.!?])\s+/)
+        .filter((sent) => !META.test(sent))
+        .join(" "),
+    )
+    .join("\n");
+  return t.replace(/[ \t]+([.,;:!?])/g, "$1").replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim();
+}
+
+/** Product names → distinctive keywords, so concepts get the products they actually talk about. */
+export function matchProducts(text: string, products: { id: string; name: string }[]) {
+  const words = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+  const common = new Set(["gymbeam", "protein", "proteini", "1000", "okusa", "100"]);
+  const lists = products.map((p) => ({ id: p.id, kw: new Set(words(p.name).filter((w) => !common.has(w))) }));
+  // keep only keywords unique to one product
+  const counts = new Map<string, number>();
+  lists.forEach((l) => l.kw.forEach((w) => counts.set(w, (counts.get(w) ?? 0) + 1)));
+  const alias: Record<string, string[]> = { kreatin: ["creatine", "kreatina", "kreatinom", "kreatinu"], whey: ["sirutke", "sirutka"] };
+  const hay = ` ${words(text).join(" ")} `;
+  return lists
+    .filter((l) => [...l.kw].some((w) => counts.get(w) === 1 && [w, ...(alias[w] ?? [])].some((a) => hay.includes(` ${a} `) || hay.includes(` ${a}`))))
+    .map((l) => l.id);
+}
+
 export const strategyStage: StageHandler = async (s) => {
   const { ctx, bundle, providers, opts, recordPrompt } = s;
   const target = opts.conceptId ? bundle.concepts.find((c) => c.id === opts.conceptId) : null;
@@ -140,7 +177,14 @@ export const strategyStage: StageHandler = async (s) => {
   const now = nowIso();
   const rows: ContentConcept[] = concepts.map((c, i) => ({
     ...c,
-    productIds: c.productIds.filter((id) => validProducts.has(id)),
+    // trust the text over the model's id list: a concept about creatine must carry the creatine packshot
+    productIds: (() => {
+      const byText = matchProducts([c.title, c.hook, c.keyMessage, c.creativeConcept, c.visualConcept].join(" "), bundle.products);
+      const byAi = c.productIds.filter((id) => validProducts.has(id));
+      if (byText.length && byText.join() !== byAi.join()) s.warn(`Koncept „${c.title}”: proizvodi usklađeni s tekstom koncepta.`);
+      return byText.length ? byText : byAi;
+    })(),
+    keyMessage: cleanCopy(c.keyMessage),
     claims: sanitizeClaims(c.claims, s),
     id: target?.id ?? newId(),
     campaignId: bundle.campaign.id,
@@ -190,16 +234,24 @@ export const copywritingStage: StageHandler = async (s) => {
       conceptId: concept.id,
       campaignId: bundle.campaign.id,
       version: prev + 1,
-      text: copy.caption,
-      hashtags: copy.hashtags,
-      altText: copy.altText,
+      text: cleanCopy(copy.caption),
+      hashtags: copy.hashtags.map((h) => (h.startsWith("#") ? h : `#${h}`).replace(/\s+/g, "")),
+      altText: cleanCopy(copy.altText),
       origin: providers.text.mode,
       createdBy: providers.text.name,
       createdAt: nowIso(),
     });
     const claims = sanitizeClaims(copy.claims, s);
     await ctx.repo.update("content_concepts", concept.id, { claims, hashtags: copy.hashtags.length ? copy.hashtags : concept.hashtags, updatedAt: nowIso() });
-    out[concept.id] = { captionId: caption.id, slides: copy.slides, claims, promptId };
+    const slides = copy.slides.map((sl, i) => ({
+      ...sl,
+      kicker: cleanCopy(sl.kicker ?? ""),
+      headline: cleanCopy(sl.headline ?? ""),
+      body: cleanCopy(sl.body ?? ""),
+      // the cover and product frames always carry the official packshot when the concept has a product
+      useProduct: sl.useProduct || ((i === 0 || sl.layout === "product") && concept.productIds.length > 0),
+    }));
+    out[concept.id] = { captionId: caption.id, slides, claims, promptId };
   }
   return { output: { concepts: out }, mode: providers.text.mode, provider: providers.text.name, model };
 };

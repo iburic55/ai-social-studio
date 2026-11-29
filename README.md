@@ -81,11 +81,43 @@ Svaki rezultat u bazi nosi oznaku načina rada (`live`, `mock`, `demo`, `determi
 
 ---
 
+## Admin: limiti, potrošnja i ključevi (`/admin`)
+
+- **Potrošnja i limiti po provideru**: današnji pozivi, uspješnost, prosječno trajanje i čekanja na limit. Gdje provider to javlja, prikazuje se i preostali broj poziva (Groq x-ratelimit zaglavlja ili procjena dnevnog limita). Prsten odbrojava do sljedećeg besplatnog odgovora (Pollinations: 1 u 45 s).
+- **Status servisa uživo** (Pollinations tekst i slike, AI Horde s ETA reda čekanja), graf poziva u zadnja 24 h, zadnji pozivi (bez sadržaja promptova), pohrana i ograničenja aplikacije. Stranica se osvježava svakih 5 s.
+- Svaki AI poziv bilježi se u `data/usage.jsonl` (provider, model, trajanje, status, limit zaglavlja). Ključevi i promptovi se ne bilježe.
+
+### Šifrirani trezor API ključeva
+
+Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šifrirani trezor*), bez restarta:
+
+| Kontrola | Implementacija (`src/lib/secrets/vault.ts`, `src/app/api/admin/secrets/route.ts`) |
+|---|---|
+| Šifriranje u mirovanju | AES-256-GCM, nasumični 96-bitni IV po zapisu, 128-bitni auth tag. AAD veže šifrat uz naziv ključa, pa se izmijenjeni ili podmetnuti zapis odbija. |
+| Hijerarhija ključeva | 256-bitni master ključ iz `SECRETS_MASTER_KEY` (env) ili jednom generiran u `~/.ai-social-studio/master.key`, izvan projekta i izvan `data/`, s pravima samo za vlasnika. HKDF-SHA256 iz njega izvodi zasebne ključeve za šifriranje i potpis sesija. Key-check vrijednost otkriva promjenu master ključa. |
+| Samo upis | Vrijednost ključa nikad se ne vraća u preglednik, ne logira i ne izvozi. UI prikazuje samo „postavljen”, otisak (prvih 8 znakova SHA-256) i vrijeme. |
+| Pristup | Admin lozinka: scrypt N=2¹⁵, r=8, p=1, 16-bajtni salt, usporedba u konstantnom vremenu, politika jakosti. Nakon 5 pogrešnih pokušaja slijedi eksponencijalno zaključavanje (do 15 min). |
+| Sesija | HttpOnly, SameSite=Strict kolačić s HMAC-SHA256 potpisom, 15 min, ograničen na `/api/admin/secrets`. Secure flag uključuje se na HTTPS-u. |
+| CSRF / web | Provjera `Origin` i `Sec-Fetch-Site`, odgovori `no-store`, `nosniff`, `no-referrer`. Tijelo zahtjeva nikad se ne vraća u greškama. |
+| Validacija | Format po provideru (npr. `sk-ant-`, `gsk_`), bez razmaka, ograničena duljina. Gumb „Testiraj” šalje najjeftiniji autentificirani poziv (popis modela, bez troška). |
+| Mreža | `npm run dev` i `npm start` vežu se samo na `127.0.0.1`. Za LAN postoji `npm run dev:lan`, ali tada obavezno koristi jaku admin lozinku. |
+| Prioritet | Ključ iz `.env.local` ima prednost pred trezorom. Trezor (`data/secrets.vault.json`) i master ključ su izvan gita. |
+
+Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
+
+## Praćenje napretka i uređivanje uživo
+
+- **AI istraživanje brenda** prikazuje korake (čitanje stranice, AI analiza, popunjavanje), postotak, proteklo vrijeme i procjenu do kraja.
+- **Faze i autopilot**: panel napretka prati stvarne podkorake s poslužitelja (npr. „caption 2/3”, „pozadina 1/3”, preko `/api/campaigns/:id/progress`). Prikazuje postotak, proteklo vrijeme i ETA, koji se računa iz prosjeka prethodnih izvođenja ili tipičnog trajanja aktivnog providera. Autopilot uz to prikazuje ukupan napredak i trajanje svake faze.
+- **Creative Studio**: svaka promjena teksta, layouta, stila, packshota ili pozadine renderira se na poslužitelju (pravi PNG, ~250 ms nakon tipkanja). Pregled se vidi u mobitelu i u sličici slajda (oznaka „uživo”), a zastarjeli renderi se prekidaju. `Ctrl+S` sprema novu verziju.
+- **Copywriting**: uz svaki caption nalazi se Instagram pregled u mobitelu koji se mijenja dok tipkaš, uz brojač znakova. `Ctrl+S` sprema verziju.
+
 ## API ključevi (`.env.local`), svi opcionalni
 
 | Varijabla | Svrha |
 |---|---|
 | `TEXT_PROVIDER` / `IMAGE_PROVIDER` | `auto` (zadano) ili eksplicitni provider (vidi `.env.example`) |
+| `SECRETS_MASTER_KEY` | Opcionalni 32-bajtni master ključ trezora (64 hex znaka ili base64). Bez njega se generira `~/.ai-social-studio/master.key`. |
 | `GEMINI_API_KEY` / `GROQ_API_KEY` | Besplatni ključevi za brži tekstualni AI |
 | `ANTHROPIC_API_KEY` | Claude (`ANTHROPIC_MODEL`, zadano `claude-opus-5-5`; `ANTHROPIC_EFFORT`, zadano `high`), uz server-side fallback |
 | `OPENAI_API_KEY` | `gpt-image-1` za pozadine. Prompt zabranjuje proizvode, ambalažu, logotipe i tekst. |

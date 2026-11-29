@@ -5,6 +5,7 @@ import type { ContentConcept } from "@/lib/domain/schemas";
 import { AddProductForm, IntelligenceView, ProductCard, SourcesCard } from "@/components/brand-parts";
 import { api, Badge, Button, Card, CardHeader, Empty, Field, Input, ModeBadge, Notice, Select, Textarea, cx, useReviewer, useToast } from "@/components/ui";
 import { slideSrc, useWS } from "./context";
+import { PhonePreview } from "./ig-preview";
 
 /* ───────── 01 Brief ───────── */
 export function BriefPanel() {
@@ -248,7 +249,7 @@ export function CopyPanel() {
   const { data } = useWS();
   const active = data.concepts.filter((c) => c.status !== "rejected");
   if (!active.length) return <Empty title="Nema koncepata">Najprije dovrši Content strategy.</Empty>;
-  return <div className="grid gap-4 xl:grid-cols-2">{active.map((c) => <CaptionEditor key={c.id} concept={c} />)}</div>;
+  return <div className="grid gap-4">{active.map((c) => <CaptionEditor key={c.id} concept={c} />)}</div>;
 }
 
 function CaptionEditor({ concept }: { concept: ContentConcept }) {
@@ -260,16 +261,27 @@ function CaptionEditor({ concept }: { concept: ContentConcept }) {
   const [alt, setAlt] = useState(cap?.altText ?? "");
   const [saving, setSaving] = useState(false);
   const toast = useToast();
+  const { renderKey } = useWS();
+  const fmt = data.campaign.brief.formats[0] ?? "feed";
+  const cover = data.slides.filter((s) => s.conceptId === concept.id && s.format === fmt).sort((a, b) => a.order - b.order);
+  const [idx, setIdx] = useState(0);
+  const dirty = text !== (cap?.text ?? "") || tags !== (cap?.hashtags.join(" ") ?? concept.hashtags.join(" ")) || alt !== (cap?.altText ?? "");
+  const save = async () => {
+    setSaving(true);
+    try { await api(`/api/concepts/${concept.id}/caption`, { method: "POST", json: { text, hashtags: tags.split(/\s+/).filter(Boolean), altText: alt } }); toast("Spremljeno kao nova verzija"); reload(); } catch (e) { toast((e as Error).message, "err"); } finally { setSaving(false); }
+  };
   return (
-    <Card>
+    <Card onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (dirty) save(); } }}>
       <CardHeader
         eyebrow={`0${concept.order + 1} · ${concept.format}`}
         title={concept.title}
         subtitle={cap ? <span className="inline-flex items-center gap-2">v{cap.version} · <ModeBadge mode={cap.origin} /> · {text.length} znakova</span> : "Caption još nije generiran"}
         actions={<Button size="sm" loading={running.has(`copywriting:${concept.id}:`)} icon={<Sparkles className="size-3.5" />} onClick={() => run("copywriting", { conceptId: concept.id })}>Regeneriraj copy</Button>}
       />
-      <div className="space-y-3 p-5">
-        <Field label="Caption"><Textarea className="min-h-56" value={text} onChange={(e) => setText(e.target.value)} /></Field>
+      <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="space-y-3">
+        {dirty && <div className="flex items-center gap-2 text-[12px] text-review"><span className="size-1.5 animate-pulse rounded-full bg-lime" /> Uživo u pregledu · nespremljeno (Ctrl+S sprema)</div>}
+        <Field label="Caption" hint={`${text.length} / 2200 znakova · Instagram prikazuje ~125 znakova prije „više”`}><Textarea className="min-h-56" value={text} onChange={(e) => setText(e.target.value)} /></Field>
         <Field label="Hashtagovi"><Input value={tags} onChange={(e) => setTags(e.target.value)} /></Field>
         <Field label="Alt tekst (pristupačnost)"><Textarea value={alt} onChange={(e) => setAlt(e.target.value)} /></Field>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -280,11 +292,24 @@ function CaptionEditor({ concept }: { concept: ContentConcept }) {
             <option value="">Povijest verzija ({history.length})…</option>
             {history.map((h) => <option key={h.id} value={h.id}>v{h.version} · {h.origin} · {new Date(h.createdAt).toLocaleString("hr-HR")}</option>)}
           </Select>
-          <Button size="sm" variant="primary" loading={saving} onClick={async () => {
-            setSaving(true);
-            try { await api(`/api/concepts/${concept.id}/caption`, { method: "POST", json: { text, hashtags: tags.split(/\s+/).filter(Boolean), altText: alt } }); toast("Spremljeno kao nova verzija"); reload(); } catch (e) { toast((e as Error).message, "err"); } finally { setSaving(false); }
-          }}>Spremi verziju</Button>
+          <Button size="sm" variant="primary" disabled={!dirty} loading={saving} onClick={save}>Spremi verziju</Button>
         </div>
+      </div>
+      <div>
+        {cover.length ? (
+          <PhonePreview
+            images={cover.map((s) => slideSrc(s.id, s.version, renderKey))}
+            format={fmt}
+            handle={data.brand.instagramHandle}
+            caption={[text, tags].filter(Boolean).join("\n\n")}
+            index={Math.min(idx, cover.length - 1)}
+            onIndex={setIdx}
+            demo={data.campaign.isDemo}
+          />
+        ) : (
+          <div className="grid h-full min-h-40 place-items-center rounded-xl border border-dashed border-line-strong p-4 text-center text-[12.5px] text-subtle">Pregled u mobitelu pojavit će se nakon faze Carousel generation.</div>
+        )}
+      </div>
       </div>
     </Card>
   );

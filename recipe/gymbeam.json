@@ -6,6 +6,14 @@
     "website": "https://gymbeam.hr/",
     "instagramHandle": "@gymbeamhr",
     "instagramNotes": "",
+    "paletteOverride": {
+      "$comment": "Ljudska dorada AI prijedloga: AI je predložio bijelu podlogu (#FFFFFF). Bijela ambalaža GymBeam proizvoda gubi se na bijelom, pa je podloga tamna; akcent ostaje službeni theme-color #ff8c32.",
+      "background": "#111213",
+      "surface": "#1B1D1F",
+      "accent": "#FF8C32",
+      "text": "#FFFFFF",
+      "muted": "#A7ADB0"
+    },
     "extraNotes": "Cilj kampanje: tri Instagram objave — (1) edukacija o proteinu (spremanja), (2) engagement oko rutine i kreatina (komentari), (3) predstavljanje proizvoda / interes za kupnju. Publika: rekreativci i ljudi koji treniraju 2–5× tjedno, 20–40 godina, Hrvatska. Ton: izravan, energičan, bez pretjeranih zdravstvenih obećanja. Proizvodi: Just Whey Grass-Fed Protein i 100% Kreatin monohidrat."
   },
   "products": [

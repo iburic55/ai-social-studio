@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>AI Social Studio 2.0 — Upute i osvrt</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #16191a; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 1mm; letter-spacing: -0.02em; }
+  .sub { color: #5b6360; margin-bottom: 4mm; font-size: 9.2pt; }
+  h2 { font-size: 11.2pt; margin: 4.2mm 0 1.4mm; color: #c2570c; letter-spacing: -0.01em; }
+  p { margin: 0 0 1.6mm; }
+  ul { margin: 0 0 1.6mm; padding-left: 4.5mm; }
+  li { margin: 0 0 0.6mm; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f2f3f2; padding: 0 1mm; border-radius: 1mm; }
+  pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #f2f3f2; padding: 2mm 3mm; border-radius: 1.5mm; margin: 0 0 2mm; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; font-size: 8.6pt; }
+  th, td { text-align: left; vertical-align: top; padding: 1.1mm 1.6mm; border-bottom: 0.25mm solid #e3e5e4; }
+  th { background: #fff3e9; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .box { border: 0.3mm solid #f0c9a6; background: #fffaf5; border-radius: 2mm; padding: 2.2mm 3mm; margin: 0 0 2mm; }
+  .muted { color: #5b6360; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+<h1>AI Social Studio 2.0 — upute i osvrt</h1>
+<div class="sub">Od Instagram brenda do tri gotove objave · brend: <b>GymBeam Hrvatska</b> (<a href="https://www.instagram.com/gymbeamhr/">instagram.com/gymbeamhr</a>, <a href="https://gymbeam.hr/">gymbeam.hr</a>) · kod: <a href="https://github.com/iburic55/Isporuka-v1/tree/ccr-3b0432af-nmy1zc/ai-social-studio">github.com/iburic55/Isporuka-v1 → ai-social-studio</a></div>
+
+<div class="box"><b>Što se predaje:</b> web-aplikacija (Next.js + TypeScript) i recept koji jednom naredbom ponavlja cijeli postupak. Uz to idu tri gotove objave (PNG slajdovi + caption, hashtagovi, alt tekst) u <code>deliverables/gymbeam/</code>, svi međurezultati po fazama u <code>deliverables/gymbeam/faze/</code> te PDF izvještaj kampanje iz exporta. <b>Ključevi nisu potrebni</b>: tekst i slike generiraju se preko besplatnog Pollinations API-ja. Claude, Gemini, Groq i OpenAI su opcionalni.</div>
+
+<h2>1. Izbor brenda</h2>
+<p>GymBeam Hrvatska je preporučeni brend s aktivnim profilom @gymbeamhr. Presudan razlog: webshop za svaki proizvod objavljuje strukturirane podatke (JSON-LD: SKU, EAN, varijante, sastav, nutritivna tablica). Zato se svaka tvrdnja u objavi može strojno provjeriti prema službenom izvoru, a recept ne mora vjerovati modelu. Proizvodi u kampanji: <i>Just Whey Grass-Fed Protein</i> (varijanta Gourmet Vanilla 1000 g, SKU 115111) i <i>100% Kreatin monohidrat</i> (1000 g, SKU 110722).</p>
+
+<h2>2. Pokretanje</h2>
+<pre>cd ai-social-studio
+npm install
+cp .env.example .env.local            # radi bez ključeva
+npm run dev                           # aplikacija: http://localhost:3000
+npm run recipe -- recipe/gymbeam.json # recept od brenda do objava (nastavlja od spremljene faze)</pre>
+<p><b>U aplikaciji:</b> Brendovi → Novi brend → upiši web i Instagram → <i>„Istraži i popuni s AI”</i> → Spremi. Zatim dodaj proizvode i packshot (URL službene stranice → <i>Istraži službenu stranicu</i>) → Nova kampanja → <i>„Autopilot: sve preostalo”</i>. Svaku fazu možeš urediti, ponoviti ili odobriti. Export daje ZIP, PDF, PNG/JPG, captione, promptove i QA izvještaj. <b>Postavke</b> (<code>.env.local</code>): <code>TEXT_PROVIDER</code>, <code>IMAGE_PROVIDER</code> (zadano <code>auto</code>) i opcionalni ključevi. Za brži rad dovoljan je besplatni <code>GEMINI_API_KEY</code> ili <code>GROQ_API_KEY</code>.</p>
+
+<h2>3. Faze recepta (ulaz → što radi → izlaz)</h2>
+<table>
+<tr><th>#</th><th>Faza</th><th>Ulaz</th><th>Što radi</th><th>Izlaz (deliverables/gymbeam/faze)</th></tr>
+<tr><td>0</td><td>Brief i ulazi</td><td><code>recipe/gymbeam.json</code></td><td>Web, Instagram, ciljevi, publika, ton, proizvodi, odabrani packshotovi</td><td><code>00_ulazi.json</code></td></tr>
+<tr><td>1</td><td>AI istraživanje brenda</td><td>web, Instagram (zalijepljeni bio i opisi)</td><td>Čita naslovnicu i „O nama”, meta, theme-color i najčešće boje. AI popunjava profil: publika, ton, cilj, hashtagovi, zabranjeni izrazi, paleta. Činjenice označava kao provjereno, zapažanje ili pretpostavka, s URL-om izvora.</td><td><code>01_brand_analiza.json</code></td></tr>
+<tr><td>2</td><td>Proizvodi</td><td>URL-ovi proizvoda, packshot</td><td>Deterministička ekstrakcija iz JSON-LD-a (bez AI-ja). Detekcija konflikata. Uvoz službenog packshota (hash, dimenzije).</td><td><code>02_proizvodi.json</code></td></tr>
+<tr><td>3–5</td><td>Kampanja, briefing, brand research</td><td>brief + izvori</td><td>Validacija briefa. Dohvat izvora (SSRF zaštita, hash, vrijeme). AI analiza brenda uz citiranje izvora.</td><td><code>04_briefing</code>, <code>05_brand_research</code></td></tr>
+<tr><td>6–7</td><td>Product research, strategija</td><td>analiza + proizvodi</td><td>3 koncepta: cilj, funnel, hook, CTA, KPI, vizualni koncept, tvrdnje s izvorima</td><td><code>07_strategy.json</code></td></tr>
+<tr><td>8</td><td>Copywriting</td><td>koncept</td><td>Caption, hashtagovi, alt tekst, copy po slajdu</td><td><code>08_copywriting.json</code></td></tr>
+<tr><td>9–10</td><td>Slike, karusel</td><td>vizualni koncept, paleta</td><td>AI pozadine bez proizvoda i teksta. Kompozicija 1080×1350 / 1080×1920. Službeni packshot kao nepromijenjen sloj.</td><td><code>09_…</code>, <code>10_carousel.json</code></td></tr>
+<tr><td>11–12</td><td>Brand consistency, QA</td><td>slajdovi, caption</td><td>Paleta, hashtagovi, zabranjeni izrazi, kontrast (WCAG na pikselima), margine, pravopis (hunspell hr_HR), tvrdnje prema izvorima. AI pregled smije samo prijaviti problem.</td><td><code>11_…</code>, <code>12_qa.json</code></td></tr>
+<tr><td>13–14</td><td>Export i isporuka</td><td>sve</td><td>ZIP: PNG slajdovi, captioni, promptovi, QA, PDF, JSON. Raspakirano po objavama.</td><td><code>paket/</code>, <code>OBJAVE.md</code></td></tr>
+</table>
+<p class="muted">Stanje se sprema nakon svake faze (<code>recipe-state.json</code> i baza). Prekinut recept nastavlja se istom naredbom od zadnje uspješne faze, a u aplikaciji se svaka faza može ponoviti zasebno, pri čemu se zavisne faze označe kao zastarjele.</p>
+
+<h2>4. Alati, modeli i ljudske radnje</h2>
+<ul>
+<li><b>Tekst:</b> {{TEXT_MODEL}}. Prompt predlošci s ID-em i verzijom spremaju se uz svaki rezultat (<code>src/lib/ai/prompts.ts</code>, <code>brand-autofill@1.0.0</code>). Temperatura je 0,7. Odgovor se validira Zod shemom, uz automatski popravak JSON-a i jednu rundu ispravka.</li>
+<li><b>Slike:</b> {{IMAGE_MODEL}}, samo za pozadine. Prompt zabranjuje proizvode, ambalažu, logotipe i tekst. Boja akcenta dolazi iz palete brenda.</li>
+<li><b>Ljudske radnje:</b> (1) odabir službenog packshota za točnu varijantu, (2) po želji lijepljenje Instagram bia i opisa objava jer Instagram ne dopušta dohvat bez prijave, (3) pregled QA stavki označenih kao HUMAN REVIEW i završno odobrenje. Recept ne ovisi o razgovoru ni o neopisanim ručnim doradama.</li>
+</ul>
+
+<h2 class="pb">5. Tri objave</h2>
+{{POSTS}}
+
+<h2>6. Ključne odluke i provjera rezultata</h2>
+<ul>
+<li><b>Ambalaža se nikad ne generira.</b> Packshot je nepromijenjen službeni sloj, pa logo, etiketa i pakiranje ostaju točni u svakom kadru.</li>
+<li><b>Činjenice o proizvodu dolaze iz koda, ne iz modela.</b> Ekstrakcija iz JSON-LD-a je deterministička. Kad izvori proturječe (npr. 22 / 22,5 / 22,8 g proteina po porciji na istoj stranici), broj se ne smije pojaviti u copyju.</li>
+<li><b>QA prije isporuke:</b> {{QA}}</li>
+<li><b>Gate „Ready to Publish”</b> blokira objavu dok postoje FAIL stavke, neodobreni koncepti ili zastarjeli QA. Zabranjena tvrdnja ne može se ručno odobriti.</li>
+</ul>
+
+<h2>7. Primjer vlastite dorade AI prijedloga</h2>
+<p>{{REFINEMENT}}</p>
+
+<h2>8. Ograničenja i što može varirati</h2>
+<ul>
+<li>Instagram feed se ne dohvaća automatski (prijava ili Meta Graph API). Analiza feeda temelji se na zalijepljenom biu i opisima, a bez njih recept to navodi kao ograničenje.</li>
+<li>Besplatni tekstualni tier: ~1 odgovor u 45 s i ≤ 16 000 znakova po promptu. Predugi prompti skraćuju se tako da ostanu početak i kraj. Kvaliteta je niža od Claudea, pa je ljudski pregled obavezan.</li>
+<li>Pri ponavljanju variraju formulacije, kompozicija i svjetlo pozadina (seed i model). Stabilni su brief, uloge triju objava, paleta, packshot, provjerene činjenice i QA pravila. Za ponavljanje treba: Node 20+, internet, <code>recipe/gymbeam.json</code> i ništa drugo.</li>
+</ul>
+
+<h2>9. Utrošeno vrijeme</h2>
+<p>{{TIME}}</p>
+
+<h2>10. Prijedlog unapređenja: recept koji uči iz komentara, odobrenja i rezultata</h2>
+<ul>
+<li><b>Podaci:</b> svaka ručna izmjena captiona i slajda (verzije se već spremaju, pa razlika AI → objavljeno pokazuje što ljudi mijenjaju), odbijeni koncepti s obrazloženjem, QA override odluke, komentari klijenta te nakon objave Instagram Insights preko Meta Graph API-ja (doseg, spremanja, dijeljenja, komentari, klikovi, sve normalizirano po broju pratitelja i formatu).</li>
+<li><b>Što se mijenja:</b> (1) banka odobrenih objava kao few-shot primjeri po brendu i cilju, (2) pravila brenda rastu iz odbijanja (novi zabranjeni izrazi, preferirani hookovi i duljine), (3) strategija dobiva prioritete formata i tema prema stvarnim KPI-jima, npr. karusel-edukacija → spremanja.</li>
+<li><b>Kako dokazati da je nova verzija bolja:</b> verzija prompt predloška već se sprema uz svaki rezultat. Nova verzija prvo prolazi offline evaluaciju na fiksnom skupu briefova: postotak koncepata odobrenih iz prvog puta, broj QA FAIL i HUMAN REVIEW stavki te opseg ljudske izmjene (edit distance) mora biti bolji. Zatim ide u A/B na stvarnim objavama, s usporedbom spremanja i dosega po pratitelju. Uvodi se tek uz statistički značajno poboljšanje, uz mogućnost vraćanja na prethodnu verziju.</li>
+</ul>
+</body>
+</html>

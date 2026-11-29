@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { AtSign, CheckCircle2, ExternalLink, Globe, Sparkles, XCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AtSign, CheckCircle2, Clock, ExternalLink, Globe, Loader2, Sparkles, Timer, XCircle } from "lucide-react";
 import { api, Badge, Button, Card, Field, Input, Notice, Textarea, useToast } from "./ui";
 
 export type Palette = { background: string; surface: string; accent: string; text: string; muted: string; confirmedBySource?: boolean };
@@ -53,15 +53,71 @@ const KIND: Record<Fact["kind"], [string, "pass" | "info" | "review" | "lime"]> 
 
 const lines = (s: string) => s.split(/\n|,(?=\s*\S)/).map((x) => x.trim()).filter(Boolean);
 
+const fmtS = (ms: number) => {
+  const s = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+/** Client-side progress for the autofill request: phases + elapsed + ETA (expected time depends on the active provider). */
+function AutofillProgress({ startedAt, expectedMs, hasWebsite }: { startedAt: number; expectedMs: number; hasWebsite: boolean }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const h = setInterval(() => setNow(Date.now()), 300);
+    return () => clearInterval(h);
+  }, []);
+  const elapsed = now - startedAt;
+  const frac = Math.min(0.96, elapsed / expectedMs);
+  const crawlMs = hasWebsite ? 4000 : 0;
+  const steps = [
+    ...(hasWebsite ? [{ label: "Čitam web-stranicu i „O nama”", until: crawlMs }] : []),
+    { label: "AI analizira brend", until: expectedMs * 0.85 },
+    { label: "Popunjavam profil i paletu", until: Infinity },
+  ];
+  const cur = steps.findIndex((st) => elapsed < st.until);
+  return (
+    <div className="mt-4 rounded-xl border border-info/30 bg-info/[0.05] p-3.5">
+      <div className="flex flex-wrap items-center gap-3">
+        <Loader2 className="size-4 animate-spin text-info" />
+        <span className="flex-1 text-[13.5px] font-medium">{steps[cur === -1 ? steps.length - 1 : cur].label}…</span>
+        <span className="flex items-center gap-1 text-[12px] tabular-nums text-muted"><Timer className="size-3.5" /> {fmtS(elapsed)}</span>
+        <span className="flex items-center gap-1 text-[12px] tabular-nums text-muted"><Clock className="size-3.5" /> {elapsed < expectedMs ? `~${fmtS(expectedMs - elapsed)}` : "još malo…"}</span>
+        <span className="font-display text-[17px] font-semibold tabular-nums">{Math.round(frac * 100)}%</span>
+      </div>
+      <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-raised">
+        <div className="h-full rounded-full bg-gradient-to-r from-lime/70 to-lime transition-[width] duration-300" style={{ width: `${Math.max(3, frac * 100)}%` }} />
+      </div>
+      <div className="mt-2.5 flex flex-wrap gap-1.5">
+        {steps.map((st, i) => (
+          <span key={st.label} className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11.5px] ${i < cur || cur === -1 ? "border-pass/30 bg-pass/10 text-pass" : i === cur ? "border-info/40 bg-info/10 text-info" : "border-line text-subtle"}`}>
+            {i < cur ? <CheckCircle2 className="size-3" /> : i === cur ? <Loader2 className="size-3 animate-spin" /> : i + 1} {st.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function AutofillPanel({ initial, onApply }: { initial: Pick<BrandFormValue, "name" | "website" | "instagramHandle">; onApply: (r: AutofillResponse) => void }) {
   const toast = useToast();
   const [q, setQ] = useState({ name: initial.name, website: initial.website, instagramHandle: initial.instagramHandle, instagramNotes: "", extraNotes: "" });
   const [busy, setBusy] = useState(false);
+  const [startedAt, setStartedAt] = useState(0);
+  const [expectedMs, setExpectedMs] = useState(20_000);
   const [res, setRes] = useState<AutofillResponse | null>(null);
+  useEffect(() => {
+    fetch("/api/system/status")
+      .then((r) => r.json())
+      .then((st: { text?: { provider?: string } }) => {
+        const p = st.text?.provider ?? "";
+        setExpectedMs(({ pollinations: 30_000, gemini: 14_000, groq: 9_000, anthropic: 50_000, mock: 4_000 } as Record<string, number>)[p] ?? 20_000);
+      })
+      .catch(() => undefined);
+  }, []);
   const [open, setOpen] = useState(false);
 
   const run = async () => {
     setBusy(true);
+    setStartedAt(Date.now());
     try {
       const r = await api<AutofillResponse>("/api/brands/autofill", { method: "POST", json: q });
       setRes(r);
@@ -141,7 +197,9 @@ function AutofillPanel({ initial, onApply }: { initial: Pick<BrandFormValue, "na
         )}
       </div>
 
-      {res && (
+      {busy && <AutofillProgress startedAt={startedAt} expectedMs={expectedMs} hasWebsite={Boolean(q.website)} />}
+
+      {res && !busy && (
         <div className="mt-5 space-y-4 border-t border-line pt-5">
           <div className="grid gap-4 lg:grid-cols-2">
             <div>
