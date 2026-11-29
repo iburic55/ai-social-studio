@@ -14,3 +14,7 @@ CLAUDE.md
 
 .vercel
 .env*
+
+# predaja: velike ZIP datoteke se ne commitaju
+predaja/*.zip
+predaja/*.pdf
