@@ -17,7 +17,15 @@ const dev = process.env.NODE_ENV !== "production";
 
 function hostAllowed(host: string | null) {
   if (!host) return false;
-  const extra = (process.env.ALLOWED_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+  const extra = [
+    ...(process.env.ALLOWED_HOSTS ?? "").split(","),
+    // Vercel sets these for every deployment (production domain, branch and deployment URLs)
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "",
+    process.env.VERCEL_BRANCH_URL ?? "",
+    process.env.VERCEL_URL ?? "",
+  ]
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
   const h = host.toLowerCase();
   const name = h.startsWith("[") ? h.slice(0, h.indexOf("]") + 1) : h.split(":")[0];
   if (LOCAL.has(name) || extra.includes(h) || extra.includes(name)) return true;
@@ -32,7 +40,7 @@ function csp() {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    `connect-src 'self'${dev ? " ws: wss:" : ""}`,
+    `connect-src 'self'${process.env.NEXT_PUBLIC_SUPABASE_URL ? ` ${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin}` : ""}${dev ? " ws: wss:" : ""}`,
     "media-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
@@ -53,7 +61,36 @@ function secure(res: NextResponse) {
 
 const deny = (status: number, error: string, code: string) => secure(NextResponse.json({ error, code }, { status }));
 
-export function proxy(req: NextRequest) {
+/** Pages reachable without a session in hosted (Supabase) mode. */
+const PUBLIC = /^\/(login|offline\.html|sw\.js|manifest\.webmanifest|icons\/|_next\/|favicon)/;
+
+/**
+ * Hosted mode: refresh the Supabase session cookie on every request and send signed-out visitors to /login
+ * (API routes answer 401 themselves). Local mode: no-op.
+ */
+async function supabaseGate(req: NextRequest, res: NextResponse): Promise<NextResponse> {
+  if (process.env.DATA_BACKEND !== "supabase" || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return res;
+  const { createServerClient } = await import("@supabase/ssr");
+  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    cookies: {
+      getAll: () => req.cookies.getAll(),
+      setAll: (list) => list.forEach(({ name, value, options }) => res.cookies.set(name, value, options)),
+    },
+  });
+  const { data } = await supabase.auth.getUser();
+  const { pathname } = req.nextUrl;
+  if (!data.user && !pathname.startsWith("/api/") && !PUBLIC.test(pathname)) {
+    const to = req.nextUrl.clone();
+    to.pathname = "/login";
+    to.search = "";
+    const redirect = NextResponse.redirect(to);
+    res.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+    return redirect;
+  }
+  return res;
+}
+
+export async function proxy(req: NextRequest) {
   if (!hostAllowed(req.headers.get("host"))) {
     return deny(421, "Nepoznat host. Dodaj ga u ALLOWED_HOSTS ako je ovo tvoj server.", "host_not_allowed");
   }
@@ -86,7 +123,7 @@ export function proxy(req: NextRequest) {
       return deny(415, "Podržani su samo JSON i multipart zahtjevi.", "unsupported_media_type");
     }
   }
-  return secure(NextResponse.next());
+  return secure(await supabaseGate(req, NextResponse.next({ request: req })));
 }
 
 export const config = {

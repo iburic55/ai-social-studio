@@ -153,7 +153,7 @@ function HourChart({ hours }: { hours: Data["hours"] }) {
   );
 }
 
-export function AdminDashboard({ initial }: { initial: Data | null }) {
+export function AdminDashboard({ initial, hosted = false }: { initial: Data | null; hosted?: boolean }) {
   const [data, setData] = useState<Data | null>(initial);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
@@ -356,7 +356,13 @@ POLLINATIONS_API_KEY=...`}</pre>
           <p className="mt-2 text-[11.5px] text-subtle">Ključevi se nikad ne prikazuju niti šalju u preglednik — ovdje se vidi samo jesu li postavljeni.</p>
         </Card>
       </div>
-      <SecretsPanel />
+      {hosted ? (
+        <div className="rounded-2xl border border-info/25 bg-info/5 p-4 text-[13px] text-info">
+          <b>API ključevi na hostingu</b> postavljaju se u Vercel → Project → Settings → Environment Variables (npr. <code>GEMINI_API_KEY</code>, <code>GROQ_API_KEY</code>). Vercel ih čuva šifrirane; aplikacija ih samo čita, a lokalni šifrirani trezor ovdje nije potreban.
+        </div>
+      ) : (
+        <SecretsPanel />
+      )}
 
       <p className="text-center text-[11.5px] text-subtle">Ažurirano {new Date(data.generatedAt).toLocaleTimeString("hr-HR")} · podaci iz data/usage.jsonl (zadnjih 7 dana)</p>
     </div>

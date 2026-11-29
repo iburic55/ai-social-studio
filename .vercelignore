@@ -1,0 +1,8 @@
+# never upload local data, secrets or generated deliverables to Vercel
+data/
+.env
+.env.local
+deliverables/
+tests/
+scripts/_*
+*.log

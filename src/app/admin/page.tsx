@@ -23,8 +23,8 @@ export default async function AdminPage() {
   return (
     <div className="ambient min-h-screen">
       <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
-        <AdminSessionBar remainingMs={gate.remainingMs} />
-        <AdminDashboard initial={{ ...snap, health: [] }} />
+        {!gate.hosted && <AdminSessionBar remainingMs={gate.remainingMs} />}
+        <AdminDashboard initial={{ ...snap, health: [] }} hosted={gate.hosted} />
         <section className="mt-8">
           <h2 className="mb-3 font-display text-[18px] font-semibold">Funkcije aplikacije</h2>
           <FeatureToggles />

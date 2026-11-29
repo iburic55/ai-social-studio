@@ -5,7 +5,7 @@ import { STAGES } from "@/lib/domain/schemas";
 import { listBrands, listCampaigns } from "@/lib/services/domain";
 import { loadCampaignBundle } from "@/lib/services/bundle";
 import { evaluateGate } from "@/lib/qa/gate";
-import { getFeatures } from "@/lib/services/feature-settings";
+import { loadFeatures } from "@/lib/services/feature-settings";
 import { DemoButton } from "@/components/demo-button";
 import { CampaignActions } from "@/components/entity-actions";
 import { StatusLabel } from "@/components/page";
@@ -25,7 +25,7 @@ export default async function Dashboard() {
       return { c, gate, done, stale, failed, slides: b.slides.length, concepts: b.concepts.length, covers };
     }),
   );
-  const features = getFeatures();
+  const features = await loadFeatures();
   const posts = rows.reduce((n, r) => n + r.concepts, 0);
   const withVisuals = rows.filter((r) => r.slides > 0).length;
   const ready = rows.filter((r) => r.gate.canPublish).length;

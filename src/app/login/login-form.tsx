@@ -29,9 +29,12 @@ export function LoginForm({ url, anonKey }: { url: string; anonKey: string }) {
       <Field label="Lozinka"><Input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <Button type="submit" variant="primary" className="w-full" loading={busy}>{mode === "in" ? "Prijavi se" : "Registriraj se"}</Button>
-      <button type="button" className="w-full text-center text-[13px] text-muted hover:text-lime" onClick={() => setMode(mode === "in" ? "up" : "in")}>
-        {mode === "in" ? "Nemaš račun? Registracija" : "Imaš račun? Prijava"}
-      </button>
+      {/* sign-up only when explicitly allowed (hosted demo = owner account only) */}
+      {process.env.NEXT_PUBLIC_ALLOW_SIGNUP === "1" && (
+        <button type="button" className="w-full text-center text-[13px] text-muted hover:text-lime" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+          {mode === "in" ? "Nemaš račun? Registracija" : "Imaš račun? Prijava"}
+        </button>
+      )}
     </form>
   );
 }

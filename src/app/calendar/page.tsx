@@ -3,13 +3,13 @@ import { listCalendarPosts } from "@/lib/services/calendar";
 import { PageHeader } from "@/components/page";
 import { ContentCalendar } from "@/components/content-calendar";
 import { FeatureOff } from "@/components/feature-off";
-import { getFeatures } from "@/lib/services/feature-settings";
+import { loadFeatures } from "@/lib/services/feature-settings";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Kalendar" };
 
 export default async function CalendarPage() {
-  if (!getFeatures().calendar) return <FeatureOff k="calendar" />;
+  if (!(await loadFeatures()).calendar) return <FeatureOff k="calendar" />;
   const ctx = await requireContext();
   const posts = await listCalendarPosts(ctx);
   return (

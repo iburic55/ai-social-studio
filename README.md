@@ -107,6 +107,25 @@ Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šif
 
 Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
 
+## Deploy: Vercel + Supabase
+
+Javna verzija: **https://ai-social-studio-cyan.vercel.app**. Pristup je moguć samo uz prijavu: račun vlasnika, a registracija je isključena.
+
+Na Vercelu disk nije trajan, pa hosting radi u načinu `DATA_BACKEND=supabase`:
+- **Supabase** drži bazu (sve tablice uz RLS: svaki korisnik vidi samo svoje), datoteke (bucket `brand-assets`, prefiks po korisniku) i prijavu.
+- **Postavke funkcija** spremaju se u korisnički profil (auth metadata), pa nije potrebna dodatna tablica.
+- **API ključevi** su u Vercel → Settings → Environment Variables (šifrirano). Lokalni trezor i admin lozinka se na hostingu ne koriste, jer Admin štiti Supabase prijava.
+- **Zapis AI poziva** ide u `/tmp` (`DATA_DIR=/tmp/ass-data`), pa vrijedi od zadnjeg pokretanja funkcije.
+- **Proxy** osvježava Supabase sesiju, preusmjerava neprijavljene na `/login`, automatski dopušta Vercel domene (`VERCEL_URL`, `VERCEL_PROJECT_PRODUCTION_URL`) i u CSP-u dopušta spajanje na Supabase.
+
+Koraci za vlastiti deploy:
+1. Supabase projekt (npr. regija Frankfurt), zatim **SQL Editor** → zalijepi `supabase/setup.sql` (migracije 0001–0003) → Run.
+2. **Authentication → Users → Add user** (Auto Confirm), zatim **Email provider → isključi „Allow new users to sign up”**.
+3. Vercel varijable: `DATA_BACKEND=supabase`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (javan po dizajnu, tip *config*), `SUPABASE_STORAGE_BUCKET=brand-assets`, `DATA_DIR=/tmp/ass-data`, `TEXT_PROVIDER=auto`, `IMAGE_PROVIDER=auto` i opcionalno `GEMINI_API_KEY` / `GROQ_API_KEY` (tip *secret*).
+4. `npx vercel link` i `npx vercel deploy --prod`. Provjera sheme: `npx tsx --conditions=react-server scripts/check-supabase-schema.ts`.
+
+Ograničenje plana Hobby: funkcija traje najviše 300 s. Faze inače traju 4–120 s, a najdulje traje generiranje slika.
+
 ## Instagram analiza (faza 1b)
 
 Instagram.com se ne dohvaća automatski (traži prijavu). Recept zato analizira materijal koji brend sam javno objavljuje: `recipe/gymbeam.json → brand.instagramNotes`. To su objave s javne link-in-bio stranice (https://linkin.bio/gymbeamhr/, 24 objave s captionom i poveznicom), poveznice iz bia i kratka **ljudska vizualna zapažanja** sa snimke mreže objava, jasno označena kao ljudski unos. Faza `01b_instagram_analiza` izrađuje ton, publiku, teme, stil, boje, prikaz proizvoda i osoba, formate, obrasce captiona i hashtagova. Daje i primjere s brojem objave i poveznicom, činjenice označene kao provjereno, zapažanje ili pretpostavka, iskrenu usporedbu s našim objavama i popis nedostupnih podataka. Pokreće se automatski u receptu ili naredbom `npm run docs -- recipe/gymbeam.json --ig`.

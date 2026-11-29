@@ -8,7 +8,7 @@ import { Tour } from "@/components/tour";
 import { PwaRegister } from "@/components/pwa";
 import { ToastProvider } from "@/components/ui";
 import { FeaturesProvider, IfFeature } from "@/components/features";
-import { getFeatures } from "@/lib/services/feature-settings";
+import { loadFeatures } from "@/lib/services/feature-settings";
 import { providerStatus } from "@/lib/util/env";
 import { THEME_INIT } from "@/lib/theme-init";
 
@@ -49,9 +49,9 @@ export const viewport: Viewport = {
 
 export const dynamic = "force-dynamic";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const status = providerStatus();
-  const features = getFeatures();
+  const features = await loadFeatures();
   return (
     // data-theme is set by THEME_INIT before paint, so the attribute legitimately differs from the SSR value
     <html lang="hr" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${grotesk.variable}`}>

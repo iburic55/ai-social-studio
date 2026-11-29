@@ -32,10 +32,23 @@ export async function getContext(): Promise<AppContext> {
   if (!env.supabaseUrl || !env.supabaseAnonKey) {
     throw new AppError("DATA_BACKEND=supabase, ali NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY nisu postavljeni", 500, "misconfigured");
   }
+  const client = await supabaseServerClient();
+  const { data, error } = await client.auth.getUser();
+  if (error || !data.user) throw new AppError("Prijava je potrebna", 401, "unauthorized");
+  return {
+    user: { id: data.user.id, email: data.user.email ?? "", name: (data.user.user_metadata?.name as string) ?? "" },
+    repo: new SupabaseRepository(client),
+    storage: new SupabaseFileStorage(client, env.supabaseBucket),
+  };
+}
+
+/** Cookie-bound Supabase client for server components and route handlers (RLS applies as the signed-in user). */
+export async function supabaseServerClient() {
+  const env = serverEnv();
   const { createServerClient } = await import("@supabase/ssr");
   const { cookies } = await import("next/headers");
   const store = await cookies();
-  const client = createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
+  return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {
@@ -47,13 +60,6 @@ export async function getContext(): Promise<AppContext> {
       },
     },
   });
-  const { data, error } = await client.auth.getUser();
-  if (error || !data.user) throw new AppError("Prijava je potrebna", 401, "unauthorized");
-  return {
-    user: { id: data.user.id, email: data.user.email ?? "", name: (data.user.user_metadata?.name as string) ?? "" },
-    repo: new SupabaseRepository(client),
-    storage: new SupabaseFileStorage(client, env.supabaseBucket),
-  };
 }
 
 /** For server components: redirect to /login when a Supabase session is missing. */

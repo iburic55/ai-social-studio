@@ -113,6 +113,7 @@ async function testKey(name: SecretName, key: string): Promise<{ ok: boolean; st
 export async function POST(req: Request) {
   try {
     assertSameOrigin(req);
+    if (process.env.DATA_BACKEND === "supabase") throw new AppError("Na hostingu se ključevi postavljaju u Vercel → Settings → Environment Variables.", 403, "hosted");
     const body = Body.parse(await req.json().catch(() => ({})));
     const secure = isHttps(req);
     const authed = verifySession(readCookie(req, SESSION_COOKIE));
