@@ -31,6 +31,24 @@ export function WorkspaceProvider({ id, initial, children }: { id: string; initi
     }
   }, [id]);
 
+  // returning to this tab (e.g. after adding products on the brand page) refreshes the campaign quietly;
+  // slide images are not re-rendered and unsaved editor text is kept (editors hold their own state)
+  const busy = running.size > 0;
+  useEffect(() => {
+    const onBack = () => {
+      if (document.visibilityState !== "visible" || busy) return;
+      api<WS>(`/api/campaigns/${id}`)
+        .then((d) => mounted.current && setData(d))
+        .catch(() => undefined);
+    };
+    window.addEventListener("focus", onBack);
+    document.addEventListener("visibilitychange", onBack);
+    return () => {
+      window.removeEventListener("focus", onBack);
+      document.removeEventListener("visibilitychange", onBack);
+    };
+  }, [id, busy]);
+
   const run = useCallback(
     async (stage: StageKey, opts: Record<string, unknown> = {}) => {
       if (stage === "carousel") {

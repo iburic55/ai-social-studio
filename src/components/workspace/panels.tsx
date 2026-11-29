@@ -120,6 +120,10 @@ function CampaignProductPicker() {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const missing = data.allProducts.filter((p) => !data.campaign.productIds.includes(p.id));
+  // a product without a page URL, or whose page could not be researched, gives the stage nothing to work with
+  const isBroken = (p: (typeof missing)[number]) => !p.url || p.researchStatus === "failed" || /\.(png|jpe?g|webp|gif|pdf)(\?|$)/i.test(p.url);
+  const good = missing.filter((p) => !isBroken(p));
+  const broken = missing.filter(isBroken);
   if (!missing.length) return data.products.length ? null : <Empty title="Kampanja nema proizvoda">Pronađi proizvode na stranici brenda ispod; dodani proizvodi odmah ulaze u kampanju.</Empty>;
   const addIds = async (ids: string[]) => {
     setBusy(true);
@@ -137,15 +141,27 @@ function CampaignProductPicker() {
     <div className={cx("rounded-2xl border p-4", data.products.length ? "border-line bg-panel" : "border-review/40 bg-review/[0.06]")}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="text-[13.5px] font-medium">{data.products.length ? "Brend ima još proizvoda koji nisu u kampanji" : "Kampanja nema odabranih proizvoda — odaberi ih iz brenda"}</span>
-        <Button size="sm" variant="primary" className="ml-auto" loading={busy} onClick={() => addIds(missing.map((p) => p.id))}>Dodaj sve ({missing.length})</Button>
+        {good.length > 0 && <Button size="sm" variant="primary" className="ml-auto" loading={busy} onClick={() => addIds(good.map((p) => p.id))}>Dodaj sve ispravne ({good.length})</Button>}
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {missing.map((p) => (
+        {good.map((p) => (
           <button key={p.id} type="button" disabled={busy} onClick={() => addIds([p.id])} className="rounded-lg border border-line-strong px-2.5 py-1 text-[12.5px] text-muted hover:border-lime/50 hover:text-lime">
-            + {p.name}{!p.url ? " · bez URL-a" : ""}
+            + {p.name}
           </button>
         ))}
       </div>
+      {broken.length > 0 && (
+        <div className="mt-3 rounded-xl border border-fail/25 bg-fail/[0.05] p-2.5 text-[12.5px]">
+          <div className="mb-1.5 text-fail">Neispravni proizvodi (nema stranice proizvoda ili je istraživanje palo). Ukloni ih na stranici brenda ili im upiši URL stranice proizvoda:</div>
+          <div className="flex flex-wrap gap-1.5">
+            {broken.map((p) => (
+              <a key={p.id} href={`/brands/${data.brand.id}`} className="rounded-lg border border-fail/30 px-2.5 py-1 text-muted hover:text-fail">
+                {p.name} · {!p.url ? "bez URL-a" : /\.(png|jpe?g|webp|gif|pdf)/i.test(p.url) ? "URL je slika" : "stranica bez podataka"}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
