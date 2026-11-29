@@ -11,7 +11,18 @@ import { pathToFileURL } from "node:url";
 const out = path.resolve(process.argv[2] ?? "deliverables/gymbeam");
 const activeWork = process.argv[3] ?? "";
 const state = JSON.parse(readFileSync(path.join(out, "recipe-state.json"), "utf8"));
-const db = JSON.parse(readFileSync(path.resolve(process.env.DATA_DIR || "data", "db.json"), "utf8"));
+// local app DB if present, otherwise the exported campaign (paket/<name>/project.json) + brand-fit rationale from faze/07b
+const dbPath = path.resolve(process.env.DATA_DIR || "data", "db.json");
+const loadDb = () => {
+  if (existsSync(dbPath)) return JSON.parse(readFileSync(dbPath, "utf8"));
+  const pk = path.join(out, "paket");
+  const p = JSON.parse(readFileSync(path.join(pk, readdirSync(pk)[0], "project.json"), "utf8"));
+  const fitPath = path.join(out, "faze", "07b_obrazlozenje.json");
+  const fit = existsSync(fitPath) ? JSON.parse(readFileSync(fitPath, "utf8")) : [];
+  const concepts = p.concepts.map((c) => ({ ...c, brandFit: c.brandFit ?? fit.find((f) => f.conceptId === c.id)?.brandFit }));
+  return { campaigns: [p.campaign], content_concepts: concepts, captions: p.captions, stage_runs: p.stageRuns, quality_checks: p.qualityChecks, generated_images: p.generatedImages, prompts: p.prompts };
+};
+const db = loadDb();
 const inputs = JSON.parse(readFileSync(path.join(out, "faze", "00_ulazi.json"), "utf8"));
 const analysis = JSON.parse(readFileSync(path.join(out, "faze", "01_brand_analiza.json"), "utf8"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -94,7 +105,7 @@ const igj = existsSync(igPath) ? JSON.parse(readFileSync(igPath, "utf8")) : null
 const ig = igj?.analysis;
 const cut = (t, n) => (t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, "")}…` : t);
 const instagram = ig
-  ? `<div class="box" style="font-size:7.8pt"><b>Izvor:</b> <a href="${esc(igj.source)}">${esc(igj.source)}</a>, javna link-in-bio stranica brenda (24 objave s captionom i poveznicom), te ljudska vizualna zapažanja sa snimke (<code>faze/01b_instagram_linkinbio.jpg</code>). ${esc(ig.summary)} <b>Boje:</b> ${esc(ig.colors.join(", "))}. <b>Primjeri:</b> ${ig.examples.slice(0, 3).map((e) => `objava ${e.post}: ${esc(cut(e.observation, 60))}`).join("; ")}.<br><b>Naše objave u odnosu na profil:</b> ${esc(cut(ig.fitWithPlannedPosts, 330))}</div>`
+  ? `<div class="box" style="font-size:7.1pt"><b>Izvor:</b> <a href="${esc(igj.source)}">${esc(igj.source)}</a>, javna link-in-bio stranica brenda (24 objave s captionom i poveznicom), te ljudska vizualna zapažanja sa snimke (<code>faze/01b_instagram_linkinbio.jpg</code>). ${esc(ig.summary)} <b>Boje:</b> ${esc(ig.colors.join(", "))}. <b>Primjeri:</b> ${ig.examples.slice(0, 3).map((e) => `objava ${e.post}: ${esc(cut(e.observation, 60))}`).join("; ")}.<br><b>Naše objave u odnosu na profil:</b> ${esc(cut(ig.fitWithPlannedPosts, 330))}</div>`
   : `<p class="muted">Instagram analiza nije provedena (nema materijala u receptu).</p>`;
 let html = readFileSync(path.resolve("docs/upute-i-osvrt.html"), "utf8")
   .replace("{{TEXT_MODEL}}", `po fazi (iz zapisa izvođenja): ${byStageText}. Bez ključa radi Pollinations. Lanac rezervi je Gemini Flash → Flash-Lite → Groq → Pollinations, a opcionalno je i Claude.`)
@@ -107,7 +118,7 @@ let html = readFileSync(path.resolve("docs/upute-i-osvrt.html"), "utf8")
 const htmlPath = path.join(out, "Upute_i_osvrt.html");
 writeFileSync(htmlPath, html);
 
-const browsers = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"];
+const browsers = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium", "/opt/pw-browsers/chromium/chrome-linux/chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"];
 const exe = browsers.find((b) => existsSync(b));
 if (!exe) {
   console.log(`HTML spreman: ${htmlPath} (Chrome/Edge nije pronađen za PDF)`);
