@@ -41,6 +41,7 @@ type AutofillResponse = {
     limitations: string[];
   };
   sources: { url: string; ok: boolean; status: number | null; title: string; error?: string }[];
+  siteWarnings?: string[];
   run: { provider: string; model: string; mode: string; attempts: number; ms: number; template: string };
 };
 
@@ -246,6 +247,12 @@ function AutofillPanel({ initial, onApply }: { initial: Pick<BrandFormValue, "na
                   </li>
                 ))}
               </ul>
+              {res.siteWarnings && res.siteWarnings.length > 0 && (
+                <div className="mt-3 rounded-lg border border-review/30 bg-review/10 p-2.5 text-[12px] leading-snug text-review">
+                  <b>Primijećeno na web-stranici:</b>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4">{res.siteWarnings.map((w) => <li key={w}>{w}</li>)}</ul>
+                </div>
+              )}
             </div>
           </div>
           {res.analysis.facts.length > 0 && (

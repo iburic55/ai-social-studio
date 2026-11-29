@@ -25,6 +25,8 @@ export type CompatConfig = {
   maxPromptChars?: number;
   /** minimum gap between requests (Pollinations anonymous tier: 1 reply / 45 s per IP) */
   minIntervalMs?: number;
+  /** In a fallback chain: give up on a rate limit instead of waiting longer than this (next provider takes over). */
+  maxRateLimitWaitMs?: number;
 };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -42,6 +44,9 @@ async function paced(key: string, gapMs: number) {
   g.chain = turn.catch(() => undefined);
   await turn;
 }
+
+/** provider+model → time until which it is known to be out of quota (daily/minute limit hit) */
+const cooldown = new Map<string, number>();
 
 type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
@@ -151,7 +156,11 @@ export class OpenAICompatTextProvider implements TextProvider {
   }
 
   private async call(messages: ChatMessage[], maxTokens: number): Promise<{ content: string; model: string; usage?: { inputTokens: number; outputTokens: number } }> {
+    const key = `${this.name}:${this.model}`;
+    const maxWait = this.cfg.maxRateLimitWaitMs ?? Infinity;
     for (let attempt = 0; ; attempt++) {
+      // known to be out of quota and a fallback exists → skip without a request
+      if (Number.isFinite(maxWait) && (cooldown.get(key) ?? 0) > Date.now()) throw new ProviderError(`${key}: kvota iscrpljena, preskačem na rezervni model`, false, "rate_limit");
       await paced(this.name, this.cfg.minIntervalMs ?? 0);
       try {
         return await this.callOnce(messages, maxTokens);
@@ -160,6 +169,11 @@ export class OpenAICompatTextProvider implements TextProvider {
         const m = err instanceof ProviderError && err.kind === "rate_limit" ? /retry after (\d+)\s*s/i.exec(err.message) : null;
         if (!(err instanceof ProviderError && err.kind === "rate_limit") || attempt >= 5) throw err;
         const waitMs = (m ? Number(m[1]) + 2 : 20 * (attempt + 1)) * 1000;
+        if (waitMs > maxWait) {
+          // quota exhausted ("exceeded your current quota") lasts longer than a minute: remember it for 10 min
+          cooldown.set(key, Date.now() + (/quota|per day|daily/i.test(err.message) ? 10 * 60_000 : waitMs));
+          throw err;
+        }
         const g = gates.get(this.name);
         if (g) g.next = Math.max(g.next, Date.now() + waitMs);
         else await sleep(waitMs);

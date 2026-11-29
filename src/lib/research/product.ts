@@ -160,7 +160,9 @@ export function researchProductFromPlainHtml(html: string, sourceId: string, fet
   const h1 = clean(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
   const siteSuffix = /\s*[|\-–—]\s*[^|\-–—]{2,40}$/;
   const name = (meta.ogTitle || meta.title).replace(siteSuffix, "").trim() || h1;
-  if (!name || !meta.ogImage) return null;
+  // localhost images (site built from a dev machine) are unusable; a service page may have no image at all
+  const image = /^https?:\/\/(localhost|127\.|0\.0\.0\.0)/i.test(meta.ogImage) ? "" : meta.ogImage;
+  if (!name || !(image || meta.description || meta.ogDescription)) return null;
 
   // nutrition: first <table> with ≥3 two-cell rows that look like nutrients
   const nutrition: NutritionRow[] = [];
@@ -202,7 +204,7 @@ export function researchProductFromPlainHtml(html: string, sourceId: string, fet
     nutritionScope: nutrition.length ? `Iz HTML tablice na stranici proizvoda (${scope || "jedinica nije navedena"}). Provjeri prema etiketi.` : "",
     variants: [],
     price: price ? { amount: price.amount, currency: price.currency, checkedAt: fetchedAt, sourceId } : null,
-    officialImageUrls: [meta.ogImage],
+    officialImageUrls: image ? [image] : [],
     facts,
     conflicts: [],
     faq: [],

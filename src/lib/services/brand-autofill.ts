@@ -95,6 +95,8 @@ async function crawlWebsite(website: string) {
   let themeColor = "";
   let colors: string[] = [];
   let siteName = "";
+  let instagram = "";
+  const siteWarnings: string[] = [];
   const opts = { userAgent: env.fetchUserAgent, timeoutMs: env.fetchTimeoutMs, allowPrivate: env.allowPrivateFetch, accept: "text/html,application/xhtml+xml" };
 
   const fetchPage = async (url: string) => {
@@ -123,6 +125,10 @@ async function crawlWebsite(website: string) {
     );
     themeColor ||= m.themeColor;
     siteName ||= m.siteName;
+    // the brand's own Instagram link (header/footer) — used when the user did not type a handle
+    instagram ||= html.match(/instagram\.com\/([A-Za-z0-9._]{2,30})(?=[/?"'#])/i)?.[1]?.replace(/^(p|reel|explore|accounts)$/i, "") ?? "";
+    const local = [...new Set([...html.matchAll(/(?:href|content|src)=["'](https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?[^"']*)/gi)].map((x) => x[1]))];
+    if (local.length) siteWarnings.push(`${r.finalUrl}: ${local.length} poveznica/oznaka pokazuje na lokalni razvojni server (npr. ${local[0]}). Posjetiteljima i društvenim mrežama to ne radi — vjerojatno og:url/og:image ili poveznice iz razvojne verzije stranice.`);
     if (!colors.length) colors = topHexColors(html);
     return { html, finalUrl: r.finalUrl };
   };
@@ -131,7 +137,7 @@ async function crawlWebsite(website: string) {
   if (home) {
     for (const link of aboutLinks(home.html, new URL(home.finalUrl))) await fetchPage(link);
   }
-  return { pages, excerpts, themeColor, colors, siteName };
+  return { pages, excerpts, themeColor, colors, siteName, instagram, siteWarnings: [...new Set(siteWarnings)] };
 }
 
 function autofillPrompt(input: AutofillInput, crawl: Awaited<ReturnType<typeof crawlWebsite>> | null) {
@@ -218,9 +224,10 @@ export async function autofillBrand(_ctx: AppContext, raw: unknown) {
   let website = input.website;
   if (website && !/^https?:\/\//i.test(website)) website = `https://${website}`;
   if (website && !validateUrl(website)) throw new AppError("Web-stranica mora biti valjan http(s) URL", 422);
-  const instagramHandle = input.instagramHandle ? `@${input.instagramHandle.replace(/^@|https?:\/\/(www\.)?instagram\.com\//gi, "").replace(/\/.*$/, "")}` : "";
+  const typed = input.instagramHandle ? `@${input.instagramHandle.replace(/^@|https?:\/\/(www\.)?instagram\.com\//gi, "").replace(/\/.*$/, "")}` : "";
 
   const crawl = website ? await crawlWebsite(website) : null;
+  const instagramHandle = typed || (crawl?.instagram ? `@${crawl.instagram}` : "");
   const provider = resolveTextProvider();
   const prompt = autofillPrompt({ ...input, website, instagramHandle }, crawl);
   const started = Date.now();
@@ -258,6 +265,8 @@ export async function autofillBrand(_ctx: AppContext, raw: unknown) {
     },
     analysis: out,
     sources: crawl?.pages ?? [],
+    /** problems found on the brand's own site (shown to the user; not used as facts) */
+    siteWarnings: crawl?.siteWarnings ?? [],
     run: { provider: provider.name, model: result.model, mode, attempts, ms: Date.now() - started, template: `${AUTOFILL_TEMPLATE.id}@${AUTOFILL_TEMPLATE.version}`, prompt },
   };
 }

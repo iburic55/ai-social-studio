@@ -28,10 +28,14 @@ export type DiscoveredProduct = {
 };
 
 const PRODUCTISH = /(proizvod|products?|shop|webshop|trgovina|katalog|kategorij|collections?|asortiman|ponuda|artikl|item)/i;
-const SKIP = /(kosarica|košarica|cart|checkout|login|prijava|registracija|register|zaporku|password|account|racun|račun|wishlist|kontakt|contact|blog|novosti|aktualno|gdje-kupiti|cjenik|o-nama|about|uvjeti|privatnost|privacy|cookies|kolacici|politika|faq|search|pretraga|\?|#)/i;
+/** service businesses (photographers, salons, agencies…) list offers instead of products */
+const SERVICEISH = /(usluge|usluga|services?|paketi|paket|packages?|cjenik|pricing|prices|cijene|tretmani|treatments|menu|jelovnik|offer)/i;
+const SKIP = /(kosarica|košarica|cart|checkout|login|prijava|registracija|register|zaporku|password|account|racun|račun|wishlist|kontakt|contact|blog|novosti|aktualno|gdje-kupiti|o-nama|about|uvjeti|privatnost|privacy|cookies|kolacici|politika|faq|search|pretraga|\?|#)/i;
 const ASSET = /\.(png|jpe?g|webp|gif|svg|pdf|zip|css|js|xml|ico|mp4)(\?|$)/i;
 
 const segs = (u: URL) => u.pathname.split("/").filter(Boolean);
+/** images that point at a developer machine (localhost) are useless to everyone else */
+const publicUrl = (x: string | undefined) => (x && !/^https?:\/\/(localhost|127\.|0\.0\.0\.0|\[::1\])/i.test(x) ? x : "");
 
 function linksOf(html: string, base: URL): URL[] {
   const out = new Map<string, URL>();
@@ -112,10 +116,12 @@ export async function discoverProducts(ctx: AppContext, brandId: string, opts: {
   }
 
   // 3 — crawl listing pages
+  let serviceLinks: URL[] = [];
   if (candidates.size < 5) {
     const home = await get(start.href);
     if (!home.ok) throw new AppError(`Web-stranica nije dostupna (${home.error}).`, 502);
     const homeLinks = linksOf(home.body.toString("utf8"), start);
+    serviceLinks = homeLinks.filter((u) => SERVICEISH.test(u.pathname) && !SKIP.test(u.pathname + u.search) && segs(u).length <= 2).slice(0, 6);
     const listings = homeLinks.filter((u) => PRODUCTISH.test(u.pathname) && !SKIP.test(u.pathname + u.search) && segs(u).length <= 3).slice(0, 8);
     steps.push(`naslovnica: ${homeLinks.length} poveznica, ${listings.length} stranica s popisom proizvoda`);
     const pages = await pool(listings, 4, async (l) => ({ l, r: await get(l.href) }));
@@ -165,7 +171,7 @@ export async function discoverProducts(ctx: AppContext, brandId: string, opts: {
     return mark({
       url: u.href,
       name,
-      image: ld?.images?.[0] || meta.ogImage,
+      image: publicUrl(ld?.images?.[0] || meta.ogImage),
       description: (ld?.description || meta.description || meta.ogDescription).slice(0, 220),
       price: offer?.price != null ? `${offer.price} ${offer.currency === "EUR" ? "€" : offer.currency}` : priceHtml,
       structured: Boolean(ld),
@@ -174,5 +180,24 @@ export async function discoverProducts(ctx: AppContext, brandId: string, opts: {
   });
   const products = checked.filter((p): p is DiscoveredProduct => Boolean(p)).slice(0, limit);
   steps.push(`provjereno ${list.length} stranica → ${products.length} proizvoda`);
+
+  // service businesses: no product pages, but pages that describe the offer (usluge / paketi / cjenik)
+  if (!products.length && serviceLinks.length && !words.length) {
+    const offers = await pool(serviceLinks, 4, async (u): Promise<DiscoveredProduct | null> => {
+      const r = await get(u.href);
+      if (!r.ok || !/html/i.test(r.contentType)) return null;
+      const html = r.body.toString("utf8");
+      const meta = extractMeta(html);
+      const h1 = clean(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
+      const name = (h1 || meta.ogTitle || meta.title).split(/\s+[|–—]\s+/)[0].trim();
+      if (!name) return null;
+      return mark({ url: u.href, name, image: publicUrl(meta.ogImage), description: (meta.description || meta.ogDescription).slice(0, 220), price: "", structured: false, category: "usluga" });
+    });
+    const found = offers.filter((p): p is DiscoveredProduct => Boolean(p));
+    if (found.length) {
+      steps.push(`nema stranica proizvoda → ${found.length} stranica usluga (dodaje se kao „proizvod” kampanje)`);
+      products.push(...found);
+    }
+  }
   return { method: candidates.size && steps[0]?.startsWith("sitemap") ? "sitemap" : "crawl", steps, scanned: all.size, products };
 }

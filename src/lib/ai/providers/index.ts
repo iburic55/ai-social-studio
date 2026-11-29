@@ -85,11 +85,11 @@ export function resolveTextProvider(opts: { fast?: boolean } = {}): TextProvider
       return trackText(new AnthropicTextProvider(env.anthropicKey, env.anthropicModel, env.anthropicEffort));
     case "gemini":
       {
-        const main = new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: env.geminiModel, timeoutMs: 30_000 });
-        const lite = new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: "gemini-flash-lite-latest", timeoutMs: opts.fast ? 20_000 : 60_000 });
+        const main = new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: env.geminiModel, timeoutMs: 30_000, maxRateLimitWaitMs: 8_000 });
+        const lite = new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: "gemini-flash-lite-latest", timeoutMs: opts.fast ? 20_000 : 60_000, maxRateLimitWaitMs: 8_000 });
         return new ChainTextProvider([
         ...(opts.fast ? [lite, main] : [main, lite]),
-        ...(env.groqKey ? [new OpenAICompatTextProvider({ name: "groq", baseUrl: "https://api.groq.com/openai/v1", apiKey: env.groqKey, model: env.groqModel, timeoutMs: 60_000 })] : []),
+        ...(env.groqKey ? [new OpenAICompatTextProvider({ name: "groq", baseUrl: "https://api.groq.com/openai/v1", apiKey: env.groqKey, model: env.groqModel, timeoutMs: 60_000, maxRateLimitWaitMs: 8_000 })] : []),
         pollinationsText(env),
         ]);
       }
