@@ -29,6 +29,12 @@ export function useTheme() {
       return "dark";
     }
   });
+  // keep every toggle in sync (sidebar, Ctrl+K palette, mobile header)
+  useEffect(() => {
+    const h = (e: Event) => setPref((e as CustomEvent<ThemePref>).detail);
+    window.addEventListener("theme:change", h);
+    return () => window.removeEventListener("theme:change", h);
+  }, []);
   useEffect(() => {
     if (pref !== "system") return;
     const mq = window.matchMedia("(prefers-color-scheme: light)");
@@ -44,6 +50,7 @@ export function useTheme() {
       /* private mode */
     }
     apply(p, true);
+    window.dispatchEvent(new CustomEvent("theme:change", { detail: p }));
   };
   return [pref, set] as const;
 }

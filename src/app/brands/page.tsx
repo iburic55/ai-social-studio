@@ -16,7 +16,7 @@ export default async function BrandsPage() {
       <PageHeader
         eyebrow="Brand onboarding"
         title="Brendovi"
-        subtitle="Profil brenda, službeni asseti, proizvodi i izvori. Arhitektura je višebrendovska — GymBeam je samo demo klijent."
+        subtitle="Profil, paleta, službeni asseti, proizvodi i izvori."
         actions={
           <Link href="/brands/new" className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg bg-lime px-4 text-sm font-medium text-on-accent hover:bg-lime-hover">
             <Plus className="size-4" /> Novi brend

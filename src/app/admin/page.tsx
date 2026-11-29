@@ -4,6 +4,7 @@ import { adminGate } from "@/lib/secrets/admin-session";
 import { loginLockedFor } from "@/lib/secrets/vault";
 import { AdminDashboard } from "@/components/admin-dashboard";
 import { AdminGate, AdminSessionBar } from "@/components/admin-gate";
+import { FeatureToggles } from "@/components/features";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin" };
@@ -24,6 +25,10 @@ export default async function AdminPage() {
       <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
         <AdminSessionBar remainingMs={gate.remainingMs} />
         <AdminDashboard initial={{ ...snap, health: [] }} />
+        <section className="mt-8">
+          <h2 className="mb-3 font-display text-[18px] font-semibold">Funkcije aplikacije</h2>
+          <FeatureToggles />
+        </section>
       </div>
     </div>
   );

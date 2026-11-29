@@ -14,6 +14,7 @@
     "seed:demo": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/seed-demo.ts",
     "snapshot:gymbeam": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/snapshot-gymbeam.ts",
     "recipe": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/run-recipe.ts",
+    "docs": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/refresh-docs.ts",
     "dev:lan": "next dev"
   },
   "engines": {

@@ -1,4 +1,5 @@
 "use client";
+import { useFeature } from "../features";
 import { LiveProgress, fmt, type AutoPlan } from "./progress";
 import { CampaignActions } from "@/components/entity-actions";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -145,7 +146,7 @@ function Inner() {
   return (
     <div className="ambient min-h-screen">
       {/* sticky command bar */}
-      <header className="glass sticky top-0 z-30 border-b border-line">
+      <header className="glass relative z-20 border-b border-line lg:sticky lg:top-0 lg:z-30">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-3 lg:px-8">
           <Link href="/" className="grid size-8 place-items-center rounded-lg border border-line-strong text-muted hover:text-fg" aria-label="Natrag na kampanje">
             <ChevronLeft className="size-4" />
@@ -259,6 +260,7 @@ function Inner() {
 /* ───────── ⌘K command palette ───────── */
 function CommandPalette({ onClose, onGo, onAutopilot }: { onClose: () => void; onGo: (s: StageKey | "history") => void; onAutopilot: () => void }) {
   const { data, run } = useWS();
+  const searchOn = useFeature("search");
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const items = useMemo(() => {
@@ -271,10 +273,11 @@ function CommandPalette({ onClose, onGo, onAutopilot }: { onClose: () => void; o
       ...data.stages.map((s) => ({ label: `Idi na: ${s.label}`, hint: "Faza", act: () => onGo(s.key as StageKey) })),
       ...data.stages.filter((s) => s.key !== "export").map((s) => ({ label: `Pokreni ponovno: ${s.label}`, hint: "Pokreni", act: () => { onGo(s.key as StageKey); run(s.key as StageKey); } })),
       { label: "Povijest izvođenja", hint: "Idi", act: () => onGo("history") },
+      ...(searchOn ? [{ label: "Traži u cijeloj aplikaciji (kampanje, objave, brendovi)…", hint: "Pretraga", act: () => { onClose(); window.dispatchEvent(new Event("search:open")); } }] : []),
     ];
     const t = q.trim().toLowerCase();
     return t ? base.filter((i) => i.label.toLowerCase().includes(t)) : base;
-  }, [q, data, onGo, onAutopilot, onClose, run]);
+  }, [q, data, onGo, onAutopilot, onClose, run, searchOn]);
   useEffect(() => {
     setSel(0);
   }, [q]);

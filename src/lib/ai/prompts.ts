@@ -4,7 +4,7 @@
  */
 import type { Brand, Campaign, ContentConcept, Product, Source } from "@/lib/domain/schemas";
 
-export const TEMPLATE_VERSION = "2.1.0";
+export const TEMPLATE_VERSION = "2.2.0";
 
 const GUARDRAILS = `NON-NEGOTIABLE RULES
 - Use ONLY the information supplied in this message. Do not use prior knowledge about the brand or its products as fact.
@@ -113,7 +113,7 @@ ${sources.map((s) => `- ${s.id}: ${s.kind} ${s.url} (${s.fetchStatus})`).join("\
 TASK
 Create exactly ${opts.count} distinct Instagram content concept(s). Each must have a different funnel role and creative idea.
 ${opts.avoid?.length ? `Must be clearly different from these existing concepts: ${opts.avoid.map((c) => `"${c.title}" (${c.funnelStage})`).join(", ")}.` : ""}
-For each concept: title, marketingObjective, targetAudience, funnelStage, creativeConcept, hook (max ~8 words, on-image headline), keyMessage, format (single|carousel|story), cta, hashtags (include brand hashtags), kpi (a measurable metric, framed as a hypothesis, no invented benchmarks), visualConcept (art direction; product packaging is composited from the official packshot, never redrawn), productIds (from PRODUCTS), claims (every factual statement used, with sourceIds; nutrition claims only from non-conflicting values).`,
+For each concept: title, marketingObjective, targetAudience, funnelStage, creativeConcept, brandFit (1–2 sentences in Croatian: why this approach fits THIS brand — refer to its tone, content pillars, audience and Instagram style from the analysis), hook (max ~8 words, on-image headline), keyMessage, format (single|carousel|story), cta, hashtags (include brand hashtags), kpi (a measurable metric, framed as a hypothesis, no invented benchmarks), visualConcept (art direction; product packaging is composited from the official packshot, never redrawn), productIds (from PRODUCTS), claims (every factual statement used, with sourceIds; nutrition claims only from non-conflicting values).`,
   };
 }
 

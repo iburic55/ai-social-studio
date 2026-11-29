@@ -53,7 +53,7 @@ function NewCampaign() {
   const set = (k: keyof typeof brief) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setBrief({ ...brief, [k]: e.target.value });
   return (
     <div className="mx-auto max-w-4xl px-5 py-8 lg:px-10 lg:py-10">
-      <PageHeader eyebrow="Faza 01 · Brand briefing" title="Nova kampanja" subtitle="Brief je ulaz za sve AI faze. Možeš ga kasnije mijenjati — zavisne faze bit će označene kao zastarjele." />
+      <PageHeader eyebrow="Faza 01 · Brand briefing" title="Nova kampanja" subtitle="Brief je ulaz za sve AI faze; promjena kasnije označi zavisne faze kao zastarjele." />
       <Card className="p-6">
         <form
           className="space-y-5"

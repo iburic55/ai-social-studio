@@ -44,30 +44,32 @@ const posts = concepts
     const feed = slideFiles(i, fmt);
     const story = slideFiles(i, "story");
     const thumbs = (files, w) => files.map((f) => `<img src="${pathToFileURL(f).href}" style="width:${w}mm;border-radius:1.2mm;margin:0 1.2mm 1.2mm 0;vertical-align:top">`).join("");
-    return `<div style="break-inside:avoid;margin-bottom:3mm;border:0.3mm solid #e3e5e4;border-radius:2mm;padding:2.5mm 3mm">
-  <div style="font-weight:700;font-size:10.5pt">Objava ${i + 1}: ${esc(c.title)}</div>
-  <div class="muted" style="font-size:8.6pt;margin-bottom:1.5mm">Format: <b>${esc(FORMAT[c.format] ?? c.format)}</b> (${feed.length} ${fmt === "feed" ? "feed 1080×1350" : fmt} + ${story.length} story 1080×1920) · Funnel: ${esc(FUNNEL[c.funnelStage] ?? c.funnelStage)} · Cilj: ${esc(c.marketingObjective)}</div>
-  <div style="font-size:8.6pt;margin-bottom:1.5mm"><b>Obrazloženje:</b> ${esc(c.creativeConcept)} <b>Hook:</b> ${esc(c.hook)} · <b>CTA:</b> ${esc(c.cta)} · <b>KPI:</b> ${esc(c.kpi)}</div>
-  <div>${thumbs(feed, 27)}${thumbs(story, 15.2)}</div>
-  <div style="font-size:8.4pt;white-space:pre-wrap;background:#f7f7f6;border-radius:1.2mm;padding:1.6mm 2.2mm;margin-top:0.8mm">${esc(cap?.text)}\n<span style="color:#c2570c">${esc((cap?.hashtags ?? []).join(" "))}</span></div>
-  <div class="muted" style="font-size:8pt;margin-top:1mm">Alt tekst: ${esc(cap?.altText)}</div>
+    const short = (t, n) => (t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, "")}…` : t);
+    return `<div class="post">
+  <b class="t">${i + 1}. ${esc(c.title)}</b>
+  <div class="muted"><b>${esc(FORMAT[c.format] ?? c.format)}</b> · ${feed.length} feed + ${story.length} story · funnel: ${esc(FUNNEL[c.funnelStage] ?? c.funnelStage)}</div>
+  <div style="margin:0.8mm 0"><b>Cilj:</b> ${esc(short(c.marketingObjective, 120))}</div>
+  <div><b>Koncept:</b> ${esc(short(c.creativeConcept, 110))}</div>
+  <div style="margin-top:0.6mm"><b>Zašto za brend:</b> ${esc(short(c.brandFit || "", 170))}</div>
+  <div style="margin-top:1mm">${thumbs(feed.slice(0, 3), 16)}${thumbs(story.slice(0, 1), 9)}</div>
+  <div class="cap">${esc(short(cap?.text ?? "", 230))}
+<span style="color:#c2570c">${esc((cap?.hashtags ?? []).slice(0, 6).join(" "))}</span></div>
 </div>`;
   })
   .join("\n");
 
 const cnt = (s) => checks.filter((q) => q.status === s).length;
 const failed = checks.filter((q) => q.status === "FAIL").slice(0, 3).map((q) => esc(q.label)).join("; ");
-const qa = `${checks.length} automatskih provjera: <b>${cnt("PASS")} PASS</b>, ${cnt("HUMAN_REVIEW")} HUMAN REVIEW, ${cnt("FAIL")} FAIL${failed ? ` (npr. ${failed})` : ""}. Provjere obuhvaćaju dimenzije, safe zone, kontrast (WCAG na stvarnim pikselima), pravopis (hunspell hr_HR), tvrdnje i deklaracije prema izvorima, zabranjene izraze, hashtagove i CTA, uz AI pregled koji smije samo prijaviti problem. HUMAN REVIEW i FAIL stavke odlučuje čovjek u fazi QA, a „Ready to Publish” ostaje blokiran dok se ne riješe.`;
+const qa = `${checks.length} automatskih provjera: <b>${cnt("PASS")} PASS</b>, ${cnt("HUMAN_REVIEW")} HUMAN REVIEW, ${cnt("FAIL")} FAIL${failed ? ` (npr. ${failed})` : ""}. Provjeravaju se dimenzije, safe zone, kontrast, pravopis, tvrdnje prema izvorima, zabranjeni izrazi, hashtagovi i CTA. AI pregled smije samo prijaviti problem, a HUMAN REVIEW odlučuje čovjek.`;
 
 const aiPal = analysis.suggestion.palette;
 const human = inputs.recipe.brand.paletteOverride ?? {};
-const refinement = `<b>(1) Paleta.</b> AI istraživanje je točno pronašlo službeni <code>theme-color #ff8c32</code>, ali je predložilo bijelu podlogu (<code>${esc(aiPal.background)}</code> / tekst <code>${esc(aiPal.text)}</code>). U prvom pokretanju bijela ambalaža Just Wheya i Kreatina gubila se na bijelom, a slajdovi su djelovali isprano. Ručno sam postavio tamnu podlogu <code>${esc(human.background)}</code>, a akcent je ostao službeni <code>${esc(human.accent)}</code>. Odluka je zapisana u <code>recipe/gymbeam.json → paletteOverride</code> pa se ponavlja automatski.
-<b>(2) Copy.</b> U prvom pokretanju besplatni model je u caption ubacio ID-jeve izvora i meta-rečenice („sastojci za recept nisu navedeni pa ih ne dodajemo napamet”), konceptu o kreatinu dodijelio Just Whey, a naslovni slajdovi nisu imali packshot. Dodao sam pravila u prompt (<code>COPY_RULES</code>, predložak v2.1.0) i determinističku doradu: uklanjanje ID-jeva i meta-rečenica, dodjelu proizvoda prema tekstu koncepta i packshot na naslovnom kadru. Jednu AI pozadinu s licem osobe u fokusu zamijenio sam pravilom „bez ljudi”, jer zadatak traži dosljedan identitet osoba kroz kadrove.
-<b>(3) Ljudski pregled završnih objava.</b> QA (hunspell i AI pregled) je u objavi 2 označio ćiriličnu riječ „обери” koju je ubacio besplatni model, a u objavi 3 naziv „100% Kreatin - GymBeam” i alt tekst koji tvrdi da proizvod nije prikazan. Ispravci su zapisani kao pravila u <code>recipe/gymbeam.json → humanEdits</code> i primjenjuju se kroz iste servise kao u aplikaciji (svaka izmjena je nova verzija, vidi <code>faze/10b_ljudska_dorada.json</code>). Isto tako su dodani brand hashtagovi #GymBeam #GymBeamHR.`;
+const refinement = `<b>Paleta (zapisano kao pravilo recepta).</b> AI istraživanje točno je pronašlo službeni <code>theme-color #ff8c32</code>, ali je predložilo bijelu podlogu (<code>${esc(aiPal.background)}</code>). Na njoj se bijela ambalaža Just Wheya i Kreatina gubila, a slajdovi su djelovali isprano. Postavio sam tamnu podlogu <code>${esc(human.background)}</code>, a akcent je ostao službeni <code>${esc(human.accent)}</code>. Odluka je u <code>recipe/gymbeam.json → paletteOverride</code>, pa se ponavlja automatski.<br>
+<b>Copy.</b> Besplatni model je u caption ubacio ID-eve izvora i meta-rečenice („sastojci nisu navedeni…”), a konceptu o kreatinu dodijelio Just Whey. Dodao sam pravila u prompt (<code>COPY_RULES</code>, v2.1.0), čišćenje ID-eva i meta-rečenica te dodjelu proizvoda prema tekstu koncepta. QA je označio ćiriličnu riječ „обери” i naziv „100% Kreatin - GymBeam”. Ispravci su u <code>humanEdits</code>, a svaka izmjena je nova verzija (<code>faze/10b_ljudska_dorada.json</code>). AI pozadinu s licem zamijenilo je pravilo „bez ljudi”.`;
 
 const timings = state.timings ?? {};
 const waitS = Math.round(Object.entries(timings).filter(([k]) => !k.endsWith("_run1")).reduce((a, [, v]) => a + v, 0) / 1000);
-const time = `${activeWork ? `<b>Aktivni rad: ${esc(activeWork)}</b> (dizajn recepta, aplikacija, provjera izvora, pregled i dorada rezultata). ` : ""}<b>Čekanje na generiranje</b> (zadnje puno pokretanje recepta, mjereno): ~${Math.round(waitS / 60)} min. Gotovo svo vrijeme otpada na besplatne AI pozive (~45 s po tekstualnom odgovoru, 30–90 s po slici). S besplatnim Gemini ili Groq ključem tekstualne faze traju nekoliko sekundi.`;
+const time = `${activeWork ? `<b>Aktivni rad: ${esc(activeWork)}</b> (recept, aplikacija, provjera izvora, pregled i dorada). ` : ""}<b>Čekanje na generiranje</b> (zadnje puno pokretanje, mjereno): ~${Math.round(waitS / 60)} min, gotovo sve na besplatne AI pozive (~45 s po odgovoru, 30–90 s po slici). S besplatnim Gemini ili Groq ključem tekstualne faze traju nekoliko sekundi.`;
 
 const textRun = runs.filter((r) => r.stage === "copywriting" && r.status === "succeeded").sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0];
 const lastOk = (st) => runs.filter((r) => r.stage === st && r.status === "succeeded").sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0];
@@ -82,8 +84,8 @@ const byStage = [["brand_research", "brand research"], ["strategy", "strategija"
   .join(", ");
 const imgModels = [...new Set(images.map((i) => i.model))].join(", ");
 let html = readFileSync(path.resolve("docs/upute-i-osvrt.html"), "utf8")
-  .replace("{{TEXT_MODEL}}", `stvarno korišteno po fazi (iz zapisa izvođenja): ${byStage}. Bez ključa radi besplatni Pollinations (<code>text.pollinations.ai/openai</code>). S besplatnim <code>GEMINI_API_KEY</code> koristi se Gemini Flash, uz automatsku rezervu Flash-Lite pa Pollinations. Opcionalno je i Claude (<code>claude-opus-5-5</code>).`)
-  .replace("{{IMAGE_MODEL}}", `${esc(inputs.providers.image.label)} → rezerva AI Horde (Stable Diffusion) → proceduralno. U predanim objavama: <code>${esc(imgModels)}</code>`)
+  .replace("{{TEXT_MODEL}}", `po fazi (iz zapisa izvođenja): ${byStage}. Bez ključa radi Pollinations. Lanac rezervi je Gemini Flash → Flash-Lite → Groq → Pollinations, a opcionalno je i Claude.`)
+  .replace("{{IMAGE_MODEL}}", `${esc(inputs.providers.image.label)} → AI Horde (Stable Diffusion) → proceduralno. U predanim objavama: <code>${esc(imgModels)}</code>`)
   .replace("{{POSTS}}", posts)
   .replace("{{QA}}", qa)
   .replace("{{REFINEMENT}}", refinement)

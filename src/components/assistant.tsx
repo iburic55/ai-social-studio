@@ -98,12 +98,12 @@ export function Assistant() {
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-lime px-4 py-3 text-sm font-semibold text-on-accent shadow-[0_8px_30px_color-mix(in_srgb,var(--color-lime)_30%,transparent)] transition hover:scale-[1.03]" title="AI asistent (Ctrl+J)">
-          <Bot className="size-5" /> AI asistent
+        <button onClick={() => setOpen(true)} className="fixed bottom-24 right-4 z-40 flex items-center gap-2 rounded-full lg:bottom-5 lg:right-5 bg-lime p-3.5 sm:px-4 sm:py-3 text-sm font-semibold text-on-accent shadow-[0_8px_30px_color-mix(in_srgb,var(--color-lime)_30%,transparent)] transition hover:scale-[1.03]" title="AI asistent (Ctrl+J)" aria-label="AI asistent">
+          <Bot className="size-5" /> <span className="hidden sm:inline">AI asistent</span>
         </button>
       )}
       {open && (
-        <div className="fixed bottom-5 right-5 z-40 flex h-[min(640px,calc(100vh-40px))] w-[min(420px,calc(100vw-40px))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-2xl">
+        <div className="fixed inset-x-2 bottom-2 z-50 flex h-[min(640px,calc(100dvh-16px))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[min(420px,calc(100vw-40px))] sm:h-[min(640px,calc(100vh-40px))]">
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <span className="grid size-8 place-items-center rounded-lg bg-lime text-on-accent"><Sparkles className="size-4" /></span>
             <div className="min-w-0 flex-1">

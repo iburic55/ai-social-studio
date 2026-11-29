@@ -37,6 +37,8 @@ export const AIConcept = z.object({
   targetAudience: z.string(),
   funnelStage: z.enum(["awareness", "consideration", "conversion", "retention", "engagement"]),
   creativeConcept: z.string(),
+  /** 1–2 sentences: why this approach fits THIS brand (tone, pillars, audience, Instagram style) */
+  brandFit: z.string().default(""),
   hook: z.string(),
   keyMessage: z.string(),
   format: z.enum(["single", "carousel", "story"]),

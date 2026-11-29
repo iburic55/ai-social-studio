@@ -70,7 +70,7 @@ describe("publish gate", () => {
     productIds: [], status: "in_review", stages: { qa: { status: "done", lastRunId: "r", approvedBy: null, approvedAt: null, error: null, updatedAt: now } }, isDemo: false, demoDisclaimer: "", createdAt: now, updatedAt: now, ...over,
   });
   const concept = (status: ContentConcept["status"]): ContentConcept => ({
-    id: "k1", campaignId: "c1", order: 0, title: "K", marketingObjective: "", targetAudience: "", funnelStage: "awareness", creativeConcept: "", hook: "", keyMessage: "", format: "single", cta: "x", hashtags: [], kpi: "", visualConcept: "", productIds: [], claims: [], status, approvedBy: null, approvedAt: null, origin: "mock", version: 1, createdAt: now, updatedAt: now,
+    id: "k1", campaignId: "c1", order: 0, title: "K", marketingObjective: "", targetAudience: "", funnelStage: "awareness", creativeConcept: "", brandFit: "", hook: "", keyMessage: "", format: "single", cta: "x", hashtags: [], kpi: "", visualConcept: "", productIds: [], claims: [], status, approvedBy: null, approvedAt: null, scheduledAt: null, origin: "mock", version: 1, createdAt: now, updatedAt: now,
   });
   const check = (status: QualityCheck["status"], severity: QualityCheck["severity"], extra: Partial<QualityCheck> = {}): QualityCheck => ({
     id: Math.random().toString(), campaignId: "c1", conceptId: "k1", slideId: null, category: "claims", label: "Tvrdnja #1", status, severity, details: "", evidence: [], origin: "auto", supersedes: null, reviewer: null, runId: "r", createdAt: now, ...extra,

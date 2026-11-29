@@ -8,7 +8,7 @@
  *   0 ulazi        → recipe JSON (brief, web, Instagram, proizvodi, packshotovi)
  *   1 brand AI     → istraživanje web-stranice + AI popunjavanje profila brenda
  *   2 proizvodi    → deterministička ekstrakcija sa službenih stranica + službeni packshot
- *   3–12 pipeline  → briefing, brand_research, product_research, strategy, copywriting,
+ *   3–12 pipeline  → briefing, brand_research, product_research, strategy (+07b obrazloženje), copywriting,
  *                    image_generation, carousel, brand_consistency, qa, export
  *   13 isporuka    → raspakirane objave 1/2/3 (PNG + caption), PDF, JSON, promptovi, QA
  * Stanje se sprema u <out>/recipe-state.json; prekinuti rad nastavlja se od zadnje uspješne faze.
@@ -26,6 +26,8 @@ import { researchProduct } from "../src/lib/services/product-research";
 import { importOfficialImage } from "../src/lib/services/sources";
 import { loadCampaignBundle } from "../src/lib/services/bundle";
 import { providerStatus, serverEnv } from "../src/lib/util/env";
+import { ensureBrandFit } from "../src/lib/services/brand-fit";
+import { buildPostsMarkdown } from "../src/lib/export/posts-md";
 
 // Load .env.local like Next.js does (optional keys; works without any).
 for (const f of [".env.local", ".env"]) {
@@ -128,6 +130,7 @@ async function main() {
       if (run.status === "failed") throw new Error(`Faza ${s} nije uspjela: ${run.error}`);
       run.warnings.forEach((w) => log(`   ⚠ ${w}`));
     });
+    if (s === "strategy") await phase("07b_obrazlozenje", async () => write(path.join(phases, "07b_obrazlozenje.json"), await ensureBrandFit(ctx, state.campaignId!)));
     if (s === "carousel") await phase("10b_ljudska_dorada", () => humanReview(recipe, state, ctx, phases));
   }
 
@@ -146,14 +149,9 @@ async function main() {
       mkdirSync(path.dirname(target), { recursive: true });
       writeFileSync(target, await f.async("nodebuffer"));
     }
-    // Pregled objava 1/2/3
-    const concepts = b.concepts.sort((x, y) => x.order - y.order);
-    const md = [`# ${b.campaign.name}`, "", `Brend: ${b.brand.name} · Instagram: ${b.brand.instagramHandle} · Web: ${b.brand.website}`, `Tekst: ${status.text.label} (${status.text.model}) · Slike: ${status.image.label}`, ""];
-    concepts.forEach((c, i) => {
-      const cap = b.latestCaptions.get(c.id);
-      md.push(`## Objava ${i + 1}: ${c.title}`, "", `- Cilj: ${c.marketingObjective} · Funnel: ${c.funnelStage} · Format: ${c.format} · KPI: ${c.kpi}`, `- Koncept: ${c.creativeConcept}`, `- Hook: ${c.hook}`, `- Ključna poruka: ${c.keyMessage}`, `- CTA: ${c.cta}`, "", "### Caption", "", cap?.text ?? "", "", (cap?.hashtags ?? []).join(" "), "", `Alt tekst: ${cap?.altText ?? ""}`, "");
-    });
-    write(path.join(out, "OBJAVE.md"), md.join("\n"));
+    // Pregled objava 1/2/3 (cilj, format, obrazloženje, slajdovi redom, caption, izvori)
+    const fresh = await loadCampaignBundle(ctx, state.campaignId!);
+    write(path.join(out, "OBJAVE.md"), buildPostsMarkdown(fresh, { outDir: out, textLabel: `${status.text.label} (${status.text.model})`, imageLabel: status.image.label, instagramAnalysed: Boolean(recipe.brand.instagramNotes?.trim()) }));
   });
 
   write(path.join(out, "vrijeme.json"), { ...state.timings, ukupnoSekundi: Math.round(Object.values(state.timings).reduce((a, b) => a + b, 0) / 1000) });

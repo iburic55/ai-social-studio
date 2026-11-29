@@ -9,7 +9,7 @@ export default function NewBrandPage() {
   const toast = useToast();
   return (
     <div className="mx-auto max-w-4xl px-5 py-8 lg:px-10 lg:py-10">
-      <PageHeader eyebrow="Brand onboarding · 1/2" title="Novi brend" subtitle="Unesi osnovne podatke. Nakon spremanja dodaješ logo, packshotove, proizvode i izvore." />
+      <PageHeader eyebrow="Brand onboarding · 1/2" title="Novi brend" subtitle="Upiši web i Instagram, AI popuni ostalo. Logo, packshotove i proizvode dodaješ nakon spremanja." />
       <Card className="p-6">
         <BrandForm
           initial={emptyBrand}

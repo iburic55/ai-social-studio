@@ -366,6 +366,8 @@ export const ContentConcept = z.object({
   targetAudience: z.string(),
   funnelStage: FunnelStage,
   creativeConcept: z.string(),
+  /** why this approach fits the brand (assignment: "ukratko obrazloži zašto taj pristup odgovara brendu") */
+  brandFit: z.string().default(""),
   hook: z.string(),
   keyMessage: z.string(),
   format: z.enum(["single", "carousel", "story"]),
@@ -378,6 +380,8 @@ export const ContentConcept = z.object({
   status: z.enum(["draft", "approved", "rejected"]).default("draft"),
   approvedBy: z.string().nullable().default(null),
   approvedAt: z.string().nullable().default(null),
+  /** planned publish time (ISO) for the content calendar; null = not scheduled */
+  scheduledAt: z.string().nullable().default(null),
   origin: RunMode,
   version: z.number().int().default(1),
   createdAt: isoDate,

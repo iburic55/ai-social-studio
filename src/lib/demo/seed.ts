@@ -21,7 +21,7 @@ export const DEMO_DISCLAIMER =
 const INSTAGRAM_BLOCK_MSG =
   "Platforma zahtijeva prijavu / ne dopušta automatizirani dohvat. Za analizu feeda potreban je službeni API (Meta Graph API) ili ručno dodani primjeri objava.";
 
-type DemoConcept = Omit<ContentConcept, "id" | "campaignId" | "order" | "status" | "approvedBy" | "approvedAt" | "origin" | "version" | "createdAt" | "updatedAt" | "productIds" | "claims"> & {
+type DemoConcept = Omit<ContentConcept, "id" | "campaignId" | "order" | "status" | "approvedBy" | "approvedAt" | "scheduledAt" | "brandFit" | "origin" | "version" | "createdAt" | "updatedAt" | "productIds" | "claims"> & {
   productKeys: string[];
   claims: (Omit<Claim, "sourceIds" | "productId"> & { productKey: string })[];
   caption: string;
@@ -251,7 +251,7 @@ export async function seedGymBeamDemo(ctx: AppContext, opts: { providers?: Provi
     creativeConcept: d.creativeConcept, hook: d.hook, keyMessage: d.keyMessage, format: d.format, cta: d.cta, hashtags: d.hashtags, kpi: d.kpi, visualConcept: d.visualConcept,
     productIds: d.productKeys.map((k) => productIds[k]),
     claims: d.claims.map((c) => ({ text: c.text, type: c.type, sourceIds: [productSources[c.productKey].id], productId: productIds[c.productKey] })),
-    status: "draft", approvedBy: null, approvedAt: null, origin: "demo", version: 1, createdAt: now, updatedAt: now,
+    status: "draft", approvedBy: null, approvedAt: null, scheduledAt: null, brandFit: "", origin: "demo", version: 1, createdAt: now, updatedAt: now,
   }));
   await ctx.repo.insertMany("content_concepts", concepts);
   await ctx.repo.insertMany(

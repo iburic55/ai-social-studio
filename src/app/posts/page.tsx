@@ -48,7 +48,7 @@ export default async function PostsPage() {
   return (
     <div className="ambient min-h-screen">
       <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
-        <PageHeader eyebrow="Biblioteka" title="Objave" subtitle="Sve objave iz svih kampanja na jednom mjestu: naslovnica, caption, status i QA. Klikni objavu za uređivanje u Creative Studiju." />
+        <PageHeader eyebrow="Biblioteka" title="Objave" subtitle="Sve objave na jednom mjestu. Klikni objavu za uređivanje." />
         <PostsLibrary cards={cards} />
       </div>
     </div>

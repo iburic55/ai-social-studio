@@ -1,129 +1,138 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, Boxes, Gauge, GalleryVerticalEnd, Home, Plus, Sparkles, Store } from "lucide-react";
+import { Bot, Boxes, CalendarDays, Compass, Gauge, GalleryVerticalEnd, Home, Plus, Search, Settings2, Sparkles } from "lucide-react";
+import type { FeatureKey } from "@/lib/features";
 import type { ProviderStatus } from "@/lib/util/env";
+import { useFeatures } from "./features";
+import { openSearch } from "./global-search";
 import { ThemeToggle } from "./theme";
 import { cx } from "./ui";
 
-type Item = { href: string; label: string; icon: typeof Home; tint: string; hover: string; match?: (p: string) => boolean };
-const GROUPS: { title: string; items: Item[] }[] = [
-  {
-    title: "Stvaranje",
-    items: [
-      { href: "/", label: "Početna · kampanje", icon: Home, tint: "text-lime bg-lime/12", hover: "group-hover:text-lime", match: (p) => p === "/" || (p.startsWith("/campaigns/") && !p.endsWith("/new")) },
-      { href: "/posts", label: "Objave", icon: GalleryVerticalEnd, tint: "text-pink bg-pink/12", hover: "group-hover:text-pink" },
-    ],
-  },
-  {
-    title: "Brend",
-    items: [
-      { href: "/brands", label: "Brendovi", icon: Boxes, tint: "text-info bg-info/12", hover: "group-hover:text-info", match: (p) => p.startsWith("/brands") && p !== "/brands/new" },
-      { href: "/brands/new", label: "Novi brend (AI)", icon: Store, tint: "text-violet bg-violet/12", hover: "group-hover:text-violet" },
-    ],
-  },
-  {
-    title: "Sustav",
-    items: [{ href: "/admin", label: "Admin · limiti", icon: Gauge, tint: "text-review bg-review/12", hover: "group-hover:text-review" }],
-  },
+type Item = { href: string; label: string; icon: typeof Home; tint: string; hover: string; feature?: FeatureKey; match?: (p: string) => boolean; divider?: boolean };
+const NAV: Item[] = [
+  { href: "/", label: "Kampanje", icon: Home, tint: "text-lime bg-lime/12", hover: "group-hover:text-lime", match: (p) => p === "/" || (p.startsWith("/campaigns/") && !p.endsWith("/new")) },
+  { href: "/posts", label: "Objave", icon: GalleryVerticalEnd, tint: "text-pink bg-pink/12", hover: "group-hover:text-pink" },
+  { href: "/calendar", label: "Kalendar", icon: CalendarDays, tint: "text-info bg-info/12", hover: "group-hover:text-info", feature: "calendar" },
+  { href: "/brands", label: "Brendovi", icon: Boxes, tint: "text-violet bg-violet/12", hover: "group-hover:text-violet" },
+  { href: "/settings", label: "Postavke", icon: Settings2, tint: "text-lime bg-lime/12", hover: "group-hover:text-lime", divider: true },
+  { href: "/admin", label: "Admin · limiti", icon: Gauge, tint: "text-review bg-review/12", hover: "group-hover:text-review" },
 ];
 
-function Dot({ live }: { live: boolean }) {
-  return <span className={cx("inline-block size-1.5 rounded-full", live ? "bg-lime shadow-[0_0_8px_var(--color-lime)]" : "bg-review")} />;
-}
+const strip = (l: string) => l.replace(/ \(.*\)$/, "");
 
 export function Sidebar({ status }: { status: ProviderStatus }) {
   const path = usePathname() ?? "/";
+  const { features } = useFeatures();
+  const nav = NAV.filter((n) => !n.feature || features[n.feature]);
+  const live = status.text.live && status.image.live;
   return (
-    <aside className="border-b border-line bg-ink/80 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-b-0 lg:border-r">
-      <div className="flex items-center gap-2.5 px-5 py-4 lg:pb-5 lg:pt-6">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-lime via-lime to-info text-on-accent shadow-[0_6px_20px_-6px_var(--color-lime)]">
-            <Sparkles className="size-[18px]" />
+    <>
+      <aside className="sticky top-0 z-30 border-b border-line bg-ink/85 backdrop-blur lg:z-auto lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-b-0 lg:border-r">
+        <div className="flex items-center gap-2.5 px-4 py-3 lg:px-5 lg:pb-4 lg:pt-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-lime via-lime to-info text-on-accent shadow-[0_6px_20px_-6px_var(--color-lime)]">
+              <Sparkles className="size-[18px]" />
+            </span>
+            <span>
+              <span className="block font-display text-[15.5px] font-bold leading-none tracking-tight">AI Social Studio</span>
+              <span className="mt-1 block text-[10.5px] uppercase tracking-[0.16em] text-subtle">brend → 3 objave</span>
+            </span>
+          </Link>
+          <div className="ml-auto flex items-center gap-1.5 lg:hidden">
+            {features.search && <button onClick={openSearch} aria-label="Traži" className="focus-ring grid size-9 place-items-center rounded-xl border border-line text-muted"><Search className="size-4" /></button>}
+            <Link href="/admin" aria-label="Admin" className={cx("focus-ring grid size-9 place-items-center rounded-xl border border-line", path.startsWith("/admin") ? "text-review" : "text-muted")}><Gauge className="size-4" /></Link>
+            <ThemeToggle compact />
           </div>
-          <div>
-            <div className="font-display text-[15.5px] font-bold leading-none tracking-tight">AI Social Studio</div>
-            <div className="mt-1 text-[10.5px] uppercase tracking-[0.16em] text-subtle">brend → 3 objave</div>
-          </div>
-        </Link>
-        <div className="ml-auto lg:hidden">
-          <ThemeToggle compact />
         </div>
-      </div>
 
-      <div className="hidden px-4 pb-4 lg:block">
-        <Link href="/campaigns/new" className="focus-ring flex h-11 items-center justify-center gap-2 rounded-xl bg-lime text-sm font-semibold text-on-accent shadow-[0_10px_30px_-12px_var(--color-lime)] transition hover:bg-lime-hover">
-          <Plus className="size-4" /> Nova kampanja
-        </Link>
-      </div>
+        <div className="hidden space-y-2 px-4 pb-3 lg:block">
+          <Link href="/campaigns/new" data-tour="new-campaign" className="focus-ring flex h-10 items-center justify-center gap-2 rounded-xl bg-lime text-sm font-semibold text-on-accent shadow-[0_10px_30px_-12px_var(--color-lime)] transition hover:bg-lime-hover">
+            <Plus className="size-4" /> Nova kampanja
+          </Link>
+          {features.search && (
+            <button onClick={openSearch} data-tour="search" className="focus-ring flex h-9 w-full items-center gap-2 rounded-xl border border-line bg-panel/70 px-3 text-[13px] text-subtle transition hover:border-line-strong hover:text-fg">
+              <Search className="size-4" /> Traži…
+              <kbd className="ml-auto rounded-md border border-line-strong bg-raised px-1.5 text-[10.5px] text-muted">Ctrl K</kbd>
+            </button>
+          )}
+        </div>
 
-      <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:gap-0 lg:pb-0">
-        <Link href="/campaigns/new" className="focus-ring flex items-center gap-2 whitespace-nowrap rounded-lg bg-lime px-3 py-2 text-sm font-medium text-on-accent lg:hidden">
-          <Plus className="size-4" /> Nova
-        </Link>
-        {GROUPS.map((g) => (
-          <div key={g.title} className="contents lg:mb-3 lg:block">
-            <div className="hidden px-3 pb-1.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-subtle lg:block">{g.title}</div>
-            {g.items.map((n) => {
-              const active = n.match ? n.match(path) : path.startsWith(n.href);
-              return (
+        <nav data-tour="nav" className="hidden flex-col px-3 lg:flex">
+          {nav.map((n) => {
+            const active = n.match ? n.match(path) : path.startsWith(n.href);
+            return (
+              <div key={n.href}>
+                {n.divider && <div className="mx-3 my-2 border-t border-line" />}
                 <Link
-                  key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={cx(
-                    "focus-ring group relative flex items-center gap-3 whitespace-nowrap rounded-xl px-2.5 py-2 text-[13.5px] transition-colors lg:mb-0.5",
-                    active ? "bg-raised font-medium text-fg" : "text-muted hover:bg-raised/60 hover:text-fg",
-                  )}
+                  className={cx("focus-ring group relative mb-0.5 flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-[13.5px] transition-colors", active ? "bg-raised font-medium text-fg" : "text-muted hover:bg-raised/60 hover:text-fg")}
                 >
-                  {active && <span className="absolute -left-3 top-1/2 hidden h-5 w-1 -translate-y-1/2 rounded-r-full bg-lime lg:block" />}
+                  {active && <span className="absolute -left-3 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-lime" />}
                   <span className={cx("grid size-7 place-items-center rounded-lg transition", active ? n.tint : cx("bg-raised text-subtle", n.hover))}>
                     <n.icon className="size-4" />
                   </span>
                   {n.label}
                 </Link>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
+              </div>
+            );
+          })}
+        </nav>
 
-      <div className="mt-auto hidden space-y-3 px-4 pb-5 pt-4 lg:block">
-        <button
-          onClick={() => window.dispatchEvent(new Event("assistant:open"))}
-          className="focus-ring group flex w-full items-center gap-3 rounded-2xl border border-line bg-gradient-to-br from-lime/10 via-panel to-info/10 p-3 text-left transition hover:border-lime/40"
-        >
-          <span className="grid size-9 place-items-center rounded-xl bg-lime text-on-accent"><Bot className="size-[18px]" /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-semibold">AI asistent</span>
-            <span className="block text-[11.5px] text-subtle">Napiši što želiš napraviti</span>
-          </span>
-          <kbd className="rounded-md border border-line-strong bg-raised px-1.5 py-0.5 text-[10.5px] text-muted">Ctrl J</kbd>
-        </button>
-
-        <div className="rounded-2xl border border-line bg-panel/60 p-3 text-[12px]">
-          <div className="mb-2 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[0.16em] text-subtle">
-            Provideri
-            <Link href="/admin" className="normal-case tracking-normal text-lime hover:underline">limiti →</Link>
+        <div className="mt-auto hidden space-y-2.5 px-4 pb-5 pt-4 lg:block">
+          {features.assistant && (
+            <button data-tour="assistant" onClick={() => window.dispatchEvent(new Event("assistant:open"))} className="focus-ring flex w-full items-center gap-2.5 rounded-xl border border-line bg-gradient-to-br from-lime/10 via-panel to-info/10 px-3 py-2 text-left text-[13px] transition hover:border-lime/40">
+              <Bot className="size-4 text-lime" /> <span className="flex-1 font-medium">AI asistent</span>
+              <kbd className="rounded-md border border-line-strong bg-raised px-1.5 text-[10.5px] text-muted">Ctrl J</kbd>
+            </button>
+          )}
+          <Link href="/admin" title={`Tekst: ${status.text.label} · Slike: ${status.image.label}`} className="flex items-center gap-2 rounded-xl px-1 text-[11.5px] text-subtle hover:text-fg">
+            <span className={cx("size-1.5 shrink-0 rounded-full", live ? "bg-lime shadow-[0_0_8px_var(--color-lime)]" : "bg-review")} />
+            <span className="truncate">{strip(status.text.label)} · {strip(status.image.label)}</span>
+          </Link>
+          <div data-tour="theme" className="flex items-center gap-2">
+            <div className="min-w-0 flex-1"><ThemeToggle compact /></div>
+            {features.tour && (
+              <button onClick={() => window.dispatchEvent(new Event("tour:start"))} title="Pokreni vodič kroz aplikaciju" aria-label="Vodič" className="focus-ring grid h-[38px] w-10 place-items-center rounded-xl border border-line text-muted hover:border-lime/40 hover:text-lime">
+                <Compass className="size-4" />
+              </button>
+            )}
           </div>
-          {[
-            { k: "Tekst", live: status.text.live, v: `${status.text.label.replace(/ \(.*\)$/, "")}${status.text.free ? " · free" : ""}` },
-            { k: "Slike", live: status.image.live, v: `${status.image.label.replace(/ \(.*\)$/, "")}${status.image.free ? " · free" : ""}` },
-            { k: "Podaci", live: status.data.backend === "supabase" || status.data.ready, v: status.data.backend === "supabase" ? "Supabase" : "Lokalno" },
-          ].map((r) => (
-            <div key={r.k} className="flex items-center justify-between gap-2 py-0.5">
-              <span className="text-subtle">{r.k}</span>
-              <span className="flex min-w-0 items-center gap-1.5 truncate text-muted">
-                <Dot live={r.live} />
-                <span className="truncate">{r.v}</span>
-              </span>
-            </div>
-          ))}
-          {status.text.provider === "pollinations" && <p className="mt-2 leading-snug text-subtle">Bez ključa ~45 s po AI odgovoru. Besplatni Gemini ključ dodaj u Admin → API ključevi.</p>}
         </div>
+      </aside>
+      {/* outside <aside>: its backdrop-filter would make it the containing block of this fixed bar */}
+      <MobileTabs path={path} calendar={features.calendar} />
+    </>
+  );
+}
 
-        <ThemeToggle />
+/** Bottom tab bar on phones (the sidebar becomes a compact sticky header). */
+function MobileTabs({ path, calendar }: { path: string; calendar: boolean }) {
+  const tabs = [
+    { href: "/", label: "Kampanje", icon: Home, active: path === "/" || (path.startsWith("/campaigns/") && !path.endsWith("/new")) },
+    { href: "/posts", label: "Objave", icon: GalleryVerticalEnd, active: path.startsWith("/posts") },
+    { href: "/campaigns/new", label: "Nova", icon: Plus, active: path === "/campaigns/new", primary: true },
+    calendar ? { href: "/calendar", label: "Kalendar", icon: CalendarDays, active: path.startsWith("/calendar") } : { href: "/brands", label: "Brendovi", icon: Boxes, active: path.startsWith("/brands") },
+    { href: "/settings", label: "Postavke", icon: Settings2, active: path.startsWith("/settings") },
+  ];
+  return (
+    <nav aria-label="Glavna navigacija" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+      <div className="mx-auto grid max-w-lg grid-cols-5">
+        {tabs.map((t) =>
+          "primary" in t && t.primary ? (
+            <Link key={t.href} href={t.href} aria-label="Nova kampanja" className="flex flex-col items-center justify-center py-1.5">
+              <span className="grid size-11 -translate-y-3 place-items-center rounded-2xl bg-lime text-on-accent shadow-[0_8px_24px_-8px_var(--color-lime)] ring-4 ring-base"><Plus className="size-5" /></span>
+              <span className="-mt-2.5 text-[10.5px] text-muted">{t.label}</span>
+            </Link>
+          ) : (
+            <Link key={t.href} href={t.href} aria-current={t.active ? "page" : undefined} className={cx("flex flex-col items-center justify-center gap-0.5 py-2 text-[10.5px]", t.active ? "text-lime" : "text-muted")}>
+              <t.icon className="size-5" />
+              {t.label}
+            </Link>
+          ),
+        )}
       </div>
-    </aside>
+    </nav>
   );
 }

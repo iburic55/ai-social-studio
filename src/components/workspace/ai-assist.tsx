@@ -1,4 +1,5 @@
 "use client";
+import { useFeature } from "../features";
 import { useState } from "react";
 import { Check, Loader2, Sparkles, Wand2, X } from "lucide-react";
 import { api, cx, useToast } from "@/components/ui";
@@ -14,6 +15,7 @@ const PRESETS: [string, string][] = [
 
 /** Small AI writing assistant attached to a text field: suggestion first, user applies it. */
 export function AiAssist({ campaignId, field, text, onApply, compact = false }: { campaignId: string; field: "caption" | "headline" | "body" | "kicker" | "cta" | "alt"; text: string; onApply: (t: string) => void; compact?: boolean }) {
+  const enabled = useFeature("aiAssist");
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -32,6 +34,7 @@ export function AiAssist({ campaignId, field, text, onApply, compact = false }: 
       setBusy(null);
     }
   };
+  if (!enabled) return null;
   if (!open)
     return (
       <button type="button" onClick={() => setOpen(true)} className={cx("inline-flex items-center gap-1 rounded-md border border-lime/30 bg-lime/10 px-2 py-0.5 text-[11.5px] font-medium text-lime hover:bg-lime/20", compact && "px-1.5")}>

@@ -107,6 +107,46 @@ Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šif
 
 Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
 
+## Postavke: što je dio zadatka, a što dodatak (`/settings`)
+
+Stranica **Postavke** (isti panel postoji i u Adminu) dijeli funkcije u dvije skupine:
+
+- **Dio zadatka, uvijek uključeno:** brifing i brend (AI istraživanje weba), analiza s izvorima (provjereno / zapažanje / pretpostavka), plan 3 objave (cilj, format, koncept, zašto odgovara brendu), izrada i Studio uživo, QA, isporuka i recept s nastavkom, Admin s ključevima.
+- **Dodatne funkcije, po zadanom isključene:** AI alati za caption, AI pomoć uz polja, kalendar, AI asistent, pretraga Ctrl+K, vodič, demo projekt, PWA. Uključuješ ih prekidačem, promjena vrijedi odmah i sprema se u `data/features.json`. Isključena stranica (npr. `/calendar`) nudi gumb „Uključi".
+
+## Dokumenti isporuke bez ponovnog generiranja
+
+```bash
+npm run docs -- recipe/gymbeam.json                     # dopuni „zašto odgovara brendu” (faza 07b) i ponovno izradi OBJAVE.md
+node scripts/build-report.mjs deliverables/gymbeam "oko 4 sata"   # PDF upute i osvrt (2 stranice)
+```
+
+`OBJAVE.md` sadrži za svaku objavu: format, cilj, funnel, KPI, koncept, **zašto odgovara brendu**, slajdove redom (poveznice na PNG), caption, hashtagove, alt tekst i izvore svake tvrdnje, a na kraju popis svih izvora (uključujući nedostupne) i ulaznih referenci.
+
+## Alati za objave: A/B varijante, prijevod, hashtagovi
+
+U radnom prostoru, u fazi **Copywriting**, ispod polja Hashtagovi nalazi se panel **AI alati**. Ništa se ne sprema dok ne klikneš „Spremi verziju" (Ctrl+S). Stara verzija ostaje u povijesti.
+
+- **A/B varijante:** 3 različita pristupa istoj poruci (npr. pitanje publici, korist, kratko i izravno) s hookom i brojem znakova. Klikom „Koristi varijantu A/B/C" varijanta ide u editor i u pregled na mobitelu.
+- **Prijevod:** engleski, njemački, slovenski, talijanski ili srpski (latinica). Prijevod je lokaliziran uz ton brenda, a nazivi proizvoda se ne prevode. Možeš ga kopirati ili zamijeniti caption.
+- **Hashtagovi:** set po skupinama: brendirani (iz profila brenda), nišni (tema objave), široki i lokalni. Brendirani hashtagovi i zabranjeni izrazi automatski se miču iz ostalih skupina. Pojedine hashtagove možeš uključiti ili isključiti, a brojač preporučuje 8–15. **Veličine su procjena AI-ja, ne stvarni podaci s Instagrama.**
+
+API: `POST /api/ai/caption-tools` `{ tool: "variants" | "translate" | "hashtags", conceptId, text?, lang? }`. Vraća samo prijedlog.
+
+## Kalendar objava (`/calendar`)
+
+- Mjesečni prikaz svih objava iz svih kampanja. Objavu **povučeš** na drugi dan, a vrijeme ostaje isto. Klikom upisuješ točan datum i vrijeme ili je uklanjaš iz kalendara.
+- **Predloži raspored** stavlja neraspoređene objave u preporučene termine: uto 18:30, čet 19:00 i sub 10:30, redom objava. To je opća heuristika za fitness i lifestyle publiku u HR, ne podatak s računa (tako piše i u aplikaciji).
+- **Izvoz .ics** (`GET /api/calendar`) za Google, Outlook i Apple kalendar. Svaka objava je događaj s captionom, hashtagovima, poveznicom na kampanju i podsjetnikom 30 min prije.
+- Zakazivanje je samo planiranje: ne mijenja sadržaj, odobrenja ni stanje faza (`PATCH /api/concepts/:id/schedule`). Za Supabase postoji migracija `0002_schedule.sql`.
+
+## Pretraga (Ctrl+K), vodič i mobilna verzija
+
+- **Ctrl+K** (ili „Traži…" u izborniku) pretražuje kampanje, objave (i tekst captiona i hashtagove), brendove, stranice i radnje, npr. temu, AI asistenta ili vodič. Pretraga ne razlikuje dijakritike („cokolada" pronalazi „čokolada"). U radnom prostoru kampanje Ctrl+K otvara paletu radnji te kampanje, a ona ima stavku za pretragu cijele aplikacije.
+- **Vodič za prvo korištenje** pokreće se sam pri prvom otvaranju početne stranice. Ima 7 koraka i osvjetljava stvarne elemente sučelja. Upravlja se tipkovnicom (← →, Esc), a ponovno se pokreće gumbom **Vodič** u izborniku ili kroz Ctrl+K.
+- **Mobitel:** kompaktno zaglavlje (pretraga, admin, tema) i donja traka s karticama (Početna, Objave, **+ Nova**, Kalendar, Brendovi). Kalendar se na mobitelu prikazuje kao popis.
+- **Instalacija (PWA):** manifest, ikone i service worker. U Chromeu ili Edgeu odaberi „Instaliraj aplikaciju", a na mobitelu „Dodaj na početni zaslon". Service worker namjerno **ne sprema podatke ni API odgovore**, samo prikazuje stranicu „Nema veze" kad server ne radi. Ikone se ponovno generiraju naredbom `node scripts/make-icons.mjs .`.
+
 ## Tema: svijetla, tamna ili prema sustavu
 
 Prekidač je na dnu bočnog izbornika (na mobitelu u zaglavlju). Izbor se pamti u pregledniku i primjenjuje prije prvog iscrtavanja, pa nema bljeska pogrešne teme. Sve boje su CSS tokeni (`src/app/globals.css`, `[data-theme="light"]`). Pregled Instagram objave prati odabranu temu kao pravi Instagram.

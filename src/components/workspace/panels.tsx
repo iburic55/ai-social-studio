@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { CaptionTools } from "./caption-tools";
+import { IfFeature } from "../features";
 import { Check, RefreshCw, Sparkles, X } from "lucide-react";
 import type { ContentConcept } from "@/lib/domain/schemas";
 import { AddProductForm, IntelligenceView, ProductCard, SourcesCard } from "@/components/brand-parts";
@@ -284,6 +286,7 @@ function CaptionEditor({ concept }: { concept: ContentConcept }) {
         {dirty && <div className="flex items-center gap-2 text-[12px] text-review"><span className="size-1.5 animate-pulse rounded-full bg-lime" /> Uživo u pregledu · nespremljeno (Ctrl+S sprema)</div>}
         <Field label="Caption" hint={`${text.length} / 2200 znakova · Instagram prikazuje ~125 znakova prije „više”`}><Textarea className="min-h-56" value={text} onChange={(e) => setText(e.target.value)} /><AiAssist campaignId={data.campaign.id} field="caption" text={text} onApply={setText} /></Field>
         <Field label="Hashtagovi"><Input value={tags} onChange={(e) => setTags(e.target.value)} /></Field>
+        <IfFeature k="captionTools"><CaptionTools conceptId={concept.id} text={text} tags={tags} onApplyText={setText} onApplyTags={setTags} /></IfFeature>
         <Field label="Alt tekst (pristupačnost)"><Textarea value={alt} onChange={(e) => setAlt(e.target.value)} /><AiAssist campaignId={data.campaign.id} field="alt" text={alt} onApply={setAlt} /></Field>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Select className="h-8 w-56 text-[12.5px]" value="" onChange={(e) => {
