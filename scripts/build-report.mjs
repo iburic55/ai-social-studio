@@ -80,16 +80,30 @@ const byStage = [["brand_research", "brand research"], ["strategy", "strategija"
     const pm = db.prompts.filter((p) => p.campaignId === campaign.id && r.promptIds?.includes?.(p.id)).map((p) => p.model);
     return `${l}: <code>${esc(r.provider.replace(/^rules\+/, ""))} · ${esc(r.model || pm[0] || "")}</code>`;
   })
-  .filter(Boolean)
-  .join(", ");
-const imgModels = [...new Set(images.map((i) => i.model))].join(", ");
+  .filter(Boolean);
+// one line per distinct provider·model ("brand research, strategija, copywriting: pollinations · gpt-…")
+const byModel = new Map();
+for (const item of byStage) {
+  const [label, model] = item.split(": ");
+  byModel.set(model, [...(byModel.get(model) ?? []), label]);
+}
+const byStageText = [...byModel].map(([m, ls]) => `${ls.join(", ")}: ${m}`).join("; ");
+const imgModels = [...new Set(images.map((i) => i.model.replace(/ - .*$/, "")))].join(", ");
+const igPath = path.join(out, "faze", "01b_instagram_analiza.json");
+const igj = existsSync(igPath) ? JSON.parse(readFileSync(igPath, "utf8")) : null;
+const ig = igj?.analysis;
+const cut = (t, n) => (t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, "")}…` : t);
+const instagram = ig
+  ? `<div class="box" style="font-size:7.8pt"><b>Izvor:</b> <a href="${esc(igj.source)}">${esc(igj.source)}</a>, javna link-in-bio stranica brenda (24 objave s captionom i poveznicom), te ljudska vizualna zapažanja sa snimke (<code>faze/01b_instagram_linkinbio.jpg</code>). ${esc(ig.summary)} <b>Boje:</b> ${esc(ig.colors.join(", "))}. <b>Primjeri:</b> ${ig.examples.slice(0, 3).map((e) => `objava ${e.post}: ${esc(cut(e.observation, 60))}`).join("; ")}.<br><b>Naše objave u odnosu na profil:</b> ${esc(cut(ig.fitWithPlannedPosts, 330))}</div>`
+  : `<p class="muted">Instagram analiza nije provedena (nema materijala u receptu).</p>`;
 let html = readFileSync(path.resolve("docs/upute-i-osvrt.html"), "utf8")
-  .replace("{{TEXT_MODEL}}", `po fazi (iz zapisa izvođenja): ${byStage}. Bez ključa radi Pollinations. Lanac rezervi je Gemini Flash → Flash-Lite → Groq → Pollinations, a opcionalno je i Claude.`)
+  .replace("{{TEXT_MODEL}}", `po fazi (iz zapisa izvođenja): ${byStageText}. Bez ključa radi Pollinations. Lanac rezervi je Gemini Flash → Flash-Lite → Groq → Pollinations, a opcionalno je i Claude.`)
   .replace("{{IMAGE_MODEL}}", `${esc(inputs.providers.image.label)} → AI Horde (Stable Diffusion) → proceduralno. U predanim objavama: <code>${esc(imgModels)}</code>`)
   .replace("{{POSTS}}", posts)
   .replace("{{QA}}", qa)
   .replace("{{REFINEMENT}}", refinement)
-  .replace("{{TIME}}", time);
+  .replace("{{TIME}}", time)
+  .replace("{{INSTAGRAM}}", instagram);
 const htmlPath = path.join(out, "Upute_i_osvrt.html");
 writeFileSync(htmlPath, html);
 

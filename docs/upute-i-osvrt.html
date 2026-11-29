@@ -52,7 +52,7 @@ npm run recipe -- recipe/gymbeam.json</pre>
 <ul>
 <li><b>Tekst:</b> {{TEXT_MODEL}} Predlošci promptova (ID i verzija) spremaju se uz svaki rezultat. Odgovor se validira Zod shemom, uz popravak JSON-a i rundu ispravka.</li>
 <li><b>Slike:</b> {{IMAGE_MODEL}}. Generiraju se samo pozadine, a prompt zabranjuje proizvode, logotipe, tekst i ljude.</li>
-<li><b>Čovjek:</b> (1) odabir službenog packshota točne varijante, (2) po želji lijepljenje Instagram bia i opisa (bez prijave nema dohvata), (3) odluka o QA stavkama HUMAN REVIEW i završno odobrenje.</li>
+<li><b>Čovjek:</b> (1) odabir službenog packshota točne varijante, (2) Instagram materijal: poveznica na link-in-bio stranicu brenda i kratka vizualna zapažanja s mreže objava, (3) odluka o QA stavkama HUMAN REVIEW i završno odobrenje.</li>
 </ul>
 </div>
 </div>
@@ -62,6 +62,7 @@ npm run recipe -- recipe/gymbeam.json</pre>
 <tr><th>Faza</th><th>Ulaz</th><th>Što radi</th><th>Izlaz</th></tr>
 <tr><td>0 Brief</td><td><code>recipe/gymbeam.json</code></td><td>web, Instagram, cilj, publika, ton, proizvodi, packshotovi</td><td><code>00_ulazi</code></td></tr>
 <tr><td>1 Istraživanje brenda</td><td>web, Instagram tekst</td><td>čita naslovnicu i „O nama” te boje stranice. AI popunjava profil, a svaku činjenicu označi kao <i>provjereno</i>, <i>zapažanje</i> ili <i>pretpostavka</i>, s URL-om</td><td><code>01_brand_analiza</code></td></tr>
+<tr><td>1b Instagram</td><td>link-in-bio stranica, vizualna zapažanja</td><td>ton, teme, stil, boje, prikaz proizvoda i osoba, primjeri s poveznicama</td><td><code>01b_instagram_analiza</code></td></tr>
 <tr><td>2 Proizvodi</td><td>URL-ovi, packshot</td><td>deterministički JSON-LD (bez AI-ja), konflikti, uvoz packshota (hash)</td><td><code>02_proizvodi</code></td></tr>
 <tr><td>3–7 Istraživanje i strategija</td><td>brief i izvori</td><td>validacija briefa, dohvat izvora (SSRF zaštita), 3 koncepta: cilj, funnel, hook, CTA, KPI, tvrdnje s izvorima</td><td><code>04–07_*</code></td></tr>
 <tr><td>8 Copy</td><td>koncept</td><td>caption, hashtagovi, alt tekst, tekst po slajdu</td><td><code>08_copywriting</code></td></tr>
@@ -69,7 +70,10 @@ npm run recipe -- recipe/gymbeam.json</pre>
 <tr><td>11–12 Provjera</td><td>slajdovi, caption</td><td>paleta, kontrast (WCAG na pikselima), margine, pravopis (hunspell hr_HR), zabranjeni izrazi, tvrdnje prema izvorima</td><td><code>11–12_*</code></td></tr>
 <tr><td>13–14 Isporuka</td><td>sve</td><td>ZIP: slajdovi, captioni, promptovi, QA, PDF. Raspakirano po objavama</td><td><code>paket/</code>, <code>OBJAVE.md</code></td></tr>
 </table>
-<p class="muted"><b>Nastavak:</b> stanje se sprema nakon svake faze (<code>recipe-state.json</code>), a ista naredba nastavlja od zadnje uspješne faze. U aplikaciji se svaka faza može ponoviti zasebno, a zavisne faze tada se označe kao zastarjele.</p>
+<p class="muted"><b>Nastavak:</b> stanje se sprema nakon svake faze (<code>recipe-state.json</code>); ista naredba nastavlja od zadnje uspješne faze, a u aplikaciji se svaka faza ponavlja zasebno.</p>
+
+<h2>3b. Instagram analiza (faza 01b)</h2>
+{{INSTAGRAM}}
 
 <h2 class="pb">5. Tri objave (cijeli captioni i alt tekstovi: <code>OBJAVE.md</code>)</h2>
 <div class="posts">
@@ -87,7 +91,7 @@ npm run recipe -- recipe/gymbeam.json</pre>
 </ul>
 <h2>8. Ograničenja i varijacije</h2>
 <ul>
-<li>Instagram feed se ne dohvaća automatski (traži prijavu ili Meta Graph API), pa se koristi zalijepljeni bio i opisi.</li>
+<li>Instagram.com se ne dohvaća automatski: analiza je iz javne link-in-bio stranice (24 objave) i ljudskih zapažanja; bez URL-ova objava i metrika.</li>
 <li>Besplatni tekstualni tier daje ~1 odgovor u 45 s i ≤ 16 000 znakova. Kvaliteta je niža od plaćenih modela, pa je ljudski pregled obavezan.</li>
 <li><b>Variraju:</b> formulacije, kompozicija i svjetlo pozadina. <b>Stabilni su:</b> brief, uloge objava, paleta, packshot, činjenice i QA pravila. Za ponavljanje treba Node 20+, internet i <code>recipe/gymbeam.json</code>.</li>
 </ul>

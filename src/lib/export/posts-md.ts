@@ -28,7 +28,47 @@ function slideFiles(outDir: string, order: number) {
  * OBJAVE.md — the human-readable deliverable: posts 1/2/3 with goal, format, rationale and brand fit,
  * the slides in order, caption, hashtags, alt text, the sources each claim rests on, and all inputs.
  */
-export function buildPostsMarkdown(b: Bundle, opts: { outDir: string; textLabel: string; imageLabel: string; instagramAnalysed: boolean }) {
+type IgPhase = { source?: string; provider?: string; model?: string; analysis: import("@/lib/services/instagram-analysis").InstagramAnalysis } | null;
+const KIND: Record<string, string> = { verified: "provjereno", observation: "zapažanje", assumption: "pretpostavka" };
+
+function instagramSection(ig: IgPhase): string[] {
+  if (!ig) return [];
+  const a = ig.analysis;
+  return [
+    "## Analiza Instagram profila",
+    "",
+    `Izvor: ${ig.source || "—"} (javna link-in-bio stranica brenda: 24 nedavne objave s captionom i poveznicom) + ljudska vizualna zapažanja sa snimke \`faze/01b_instagram_linkinbio.jpg\`. Model: ${ig.provider ?? ""} ${ig.model ?? ""}. Instagram.com se ne dohvaća automatski.`,
+    "",
+    a.summary,
+    "",
+    `| | |`,
+    `|---|---|`,
+    `| Ton | ${a.tone} |`,
+    `| Publika | ${a.audience} |`,
+    `| Teme | ${a.themes.join(" · ")} |`,
+    `| Vizualni stil | ${a.visualStyle} |`,
+    `| Boje | ${a.colors.join(" · ")} |`,
+    `| Prikaz proizvoda | ${a.productDisplay} |`,
+    `| Prikaz osoba | ${a.peopleDisplay} |`,
+    `| Formati | ${a.formats} |`,
+    `| Captioni | ${a.captionPatterns} |`,
+    `| Hashtagovi | ${a.hashtags.join(" ")} |`,
+    "",
+    "**Primjeri:**",
+    "",
+    ...a.examples.map((e) => `- Objava ${e.post}: ${e.observation} → ${e.link}`),
+    "",
+    "**Činjenice i zaključci:**",
+    "",
+    ...a.facts.map((f) => `- *${KIND[f.kind] ?? f.kind}* — ${f.text} (${f.source})`),
+    "",
+    `**Naše objave u odnosu na profil:** ${a.fitWithPlannedPosts}`,
+    "",
+    ...(a.unavailable.length ? ["**Nedostupno:** " + a.unavailable.join(" · "), ""] : []),
+  ];
+}
+
+export function buildPostsMarkdown(b: Bundle, opts: { outDir: string; textLabel: string; imageLabel: string; instagramAnalysed: boolean; instagram?: IgPhase }) {
   const ig = b.brand.instagramHandle ? `https://www.instagram.com/${b.brand.instagramHandle.replace(/^@/, "")}/` : "";
   const md = [
     `# ${b.campaign.name}`,
@@ -37,6 +77,7 @@ export function buildPostsMarkdown(b: Bundle, opts: { outDir: string; textLabel:
     `**Modeli:** tekst ${opts.textLabel} · slike ${opts.imageLabel}`,
     "",
   ];
+  md.push(...instagramSection(opts.instagram ?? null));
   const srcById = new Map(b.sources.map((s) => [s.id, s]));
   const concepts = [...b.concepts].sort((x, y) => x.order - y.order);
   concepts.forEach((c, i) => {
@@ -77,7 +118,7 @@ export function buildPostsMarkdown(b: Bundle, opts: { outDir: string; textLabel:
   md.push(
     "## Izvori i ulazne reference",
     "",
-    `- Instagram profil: ${ig || b.brand.instagramHandle}${opts.instagramAnalysed ? "" : " — **feed nije automatski dohvaćen** (Instagram traži prijavu ili Meta Graph API); vidi analizu u `faze/01_brand_analiza.json`"}`,
+    `- Instagram profil: ${ig || b.brand.instagramHandle}${opts.instagramAnalysed ? ` — analiziran iz javne link-in-bio stranice brenda${opts.instagram?.source ? ` (${opts.instagram.source})` : ""}, vidi \`faze/01b_instagram_analiza.json\`; instagram.com se ne dohvaća automatski` : " — **feed nije automatski dohvaćen** (Instagram traži prijavu ili Meta Graph API)"}`,
     ...b.sources.map((s) => `- [${s.title || s.url}](${s.url}) · ${s.kind} · ${FETCH[s.fetchStatus] ?? s.fetchStatus} · ${VERIFY[s.verification] ?? s.verification}${s.error ? ` · ${s.error}` : ""}`),
     ...b.allProducts.flatMap((p) => [`- Proizvod: [${p.name}](${p.url})${p.selectedVariantSku ? ` · SKU ${p.selectedVariantSku}` : ""}`]),
     ...b.assets.filter((a) => a.kind === "packshot" && a.official).map((a) => `- Službeni packshot: ${a.sourceUrl || a.fileName}`),

@@ -107,6 +107,10 @@ Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šif
 
 Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
 
+## Instagram analiza (faza 1b)
+
+Instagram.com se ne dohvaća automatski (traži prijavu). Recept zato analizira materijal koji brend sam javno objavljuje: `recipe/gymbeam.json → brand.instagramNotes`. To su objave s javne link-in-bio stranice (https://linkin.bio/gymbeamhr/, 24 objave s captionom i poveznicom), poveznice iz bia i kratka **ljudska vizualna zapažanja** sa snimke mreže objava, jasno označena kao ljudski unos. Faza `01b_instagram_analiza` izrađuje ton, publiku, teme, stil, boje, prikaz proizvoda i osoba, formate, obrasce captiona i hashtagova. Daje i primjere s brojem objave i poveznicom, činjenice označene kao provjereno, zapažanje ili pretpostavka, iskrenu usporedbu s našim objavama i popis nedostupnih podataka. Pokreće se automatski u receptu ili naredbom `npm run docs -- recipe/gymbeam.json --ig`.
+
 ## Proizvodi: pronađi ih na stranici brenda
 
 Na stranici brenda (kartica **Proizvodi**) i u fazi **Proizvodi** kampanje nalazi se **„Pronađi proizvode na stranici”**. Upiši riječ (npr. „protein”, „džem”) ili ostavi prazno, označi proizvode i klikni **Dodaj odabrane**. Svaki proizvod se odmah istraži sa službene stranice, a po želji se uveze i službena slika kao packshot. Proizvodi dodani iz radnog prostora odmah ulaze u kampanju.

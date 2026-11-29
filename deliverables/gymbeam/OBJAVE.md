@@ -3,6 +3,45 @@
 **Brend:** GymBeam Hrvatska · **Instagram:** @gymbeamhr (https://www.instagram.com/gymbeamhr/) · **Web:** https://gymbeam.hr/
 **Modeli:** tekst Google Gemini (besplatno) · slike Pollinations Flux (besplatno)
 
+## Analiza Instagram profila
+
+Izvor: https://linkin.bio/gymbeamhr/ (javna link-in-bio stranica brenda: 24 nedavne objave s captionom i poveznicom) + ljudska vizualna zapažanja sa snimke `faze/01b_instagram_linkinbio.jpg`. Model: gemini gemini/gemini-flash-lite-latest. Instagram.com se ne dohvaća automatski.
+
+Instagram profil GymBeam Hrvatska @gymbeamhr kombinira dinamične videozapise s utjecajnim osobama, sportašima i sezonskim promocijama. Sadržaj je snažno orijentiran na konverziju putem linkova u opisu objave uz isticanje popusta i fitness noviteta.
+
+| | |
+|---|---|
+| Ton | Energičan, motivirajući, prodajni i zabavan |
+| Publika | Fitness entuzijasti, sportaši, rekreativci i osobe zainteresirane za zdrav način života |
+| Teme | Black Friday i popusti · Blagdanski proizvodi i pokloni · Sportska prehrana i suplementi · Trening i borilački sportovi · Lifestyle i zdrava hrana · Humor i pop kultura |
+| Vizualni stil | Dinamičan, vizualno upečatljiv s naglaskom na videozapise, sezonske motive te kontrastne tamne i narančaste tonove |
+| Boje | narančasta · crna · tamni tonovi · crvena · zelena |
+| Prikaz proizvoda | Proizvodi se prikazuju kao packshot na jednobojnoj pozadini, u lifestyle kadrovima u kuhinji ili na stolu te u rukama sportaša i influencerica. |
+| Prikaz osoba | U većini objava pojavljuju se influencerice i sportaši tijekom treninga, boksa ili korištenja proizvoda. |
+| Formati | Većina objava su reeli (videozapisi), dok je manji dio u formi karusela. |
+| Captioni | Kratki i privlačni tekstovi bogati emojijima, uz jasne pozive na akciju (CTA), promotivne kodove i poveznice na webshop. |
+| Hashtagovi | #gymbeamhr #blackfriday #gbfit #gbig #gbmotivation #gta #gtavi #gta6 #adventcalendar #christmas |
+
+**Primjeri:**
+
+- Objava 1: Predstavljanje blagdanske kolekcije i kikiriki maslaca s okusom medenjaka → https://gymbeam.hr/novosti/220-g-2467?filter=out
+- Objava 2: Najava Black Friday popusta uz fitness zajednicu → https://gymbeam.hr/black-friday
+- Objava 4: Preporuka adventskog kalendara kao idealnog poklona → https://gymbeam.hr/advent-kalendar-gymbeam.html
+- Objava 14: Informativni video o djelovanju beta glukana → https://gymbeam.hr/beta-glucans-gymbeam.html
+- Objava 20: Preporuka multivitamina od strane influencerice Lare Tomasović → https://gymbeam.hr/catalogsearch/result?q=multivitamin
+
+**Činjenice i zaključci:**
+
+- *provjereno* — Profil koristi linkin.bio poveznicu koja vodi na 24 nedavne objave. (ljudska vizualna zapažanja)
+- *provjereno* — Službena boja brenda s web stranice je #FF8C32. (službena boja s web-stranice)
+- *zapažanje* — Većina objavljenih pločica na Instagram mreži su reeli, a manji dio karuseli. (ljudska vizualna zapažanja)
+- *zapažanje* — U objavama se često pojavljuju poznate influencerice i sportaši. (ljudska vizualna zapažanja)
+- *provjereno* — Sadržaj uključuje sezonske blagdanske teme poput adventskog kalendara. (objava 4)
+
+**Naše objave u odnosu na profil:** Planirane objave se razlikuju od profila po tome što koriste edukativniji i direktniji pristup o sastojcima i pripremi (karusel, story anketa i feed s čistim podacima) umjesto dominantnog reels formata s influencerima. Profil GymBeama snažno je usmjeren na zabavu, pop kulturu i brzu konverziju kroz popuste, dok su naše planirane objave fokusirane na tehničke detalje proizvoda. Ta je razlika opravdana jer naš sadržaj služi kao edukativna dopuna njihovom prodajnom i lifestyle tonu, no za bolje uklapanje u njihov profil bilo bi poželjno dio edukativnih koraka prebaciti u dinamične videozapise.
+
+**Nedostupno:** Pojedinačni instagram.com URL-ovi objava · Metrike angažmana (lajkovi, komentari, pregledi) · Točan broj pratitelja · Arhiva starijih objavljenih sadržaja · Demografski podaci publike
+
 ## Objava 1: Proteini, bez kompliciranja
 
 | Format | Cilj | Funnel | KPI |
@@ -126,7 +165,7 @@ Otvori stranicu proizvoda i provjeri detalje.
 
 ## Izvori i ulazne reference
 
-- Instagram profil: https://www.instagram.com/gymbeamhr/ — **feed nije automatski dohvaćen** (Instagram traži prijavu ili Meta Graph API); vidi analizu u `faze/01_brand_analiza.json`
+- Instagram profil: https://www.instagram.com/gymbeamhr/ — analiziran iz javne link-in-bio stranice brenda (https://linkin.bio/gymbeamhr/), vidi `faze/01b_instagram_analiza.json`; instagram.com se ne dohvaća automatski
 - [Just Whey Grass-Fed Protein – GymBeam  | GymBeam.hr](https://gymbeam.hr/protein-just-whey-gymbeam.html) · product_page · dohvaćeno · provjereno
 - [100% Kreatin - GymBeam | GymBeam.hr](https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html) · product_page · dohvaćeno · provjereno
 - [GymBeam - trgovina s prehrambenim dodacima za sportaše](https://gymbeam.hr/) · official_website · dohvaćeno · provjereno

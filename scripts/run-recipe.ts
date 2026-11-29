@@ -7,6 +7,7 @@
  * Faze (svaka sprema međurezultat u <out>/faze/):
  *   0 ulazi        → recipe JSON (brief, web, Instagram, proizvodi, packshotovi)
  *   1 brand AI     → istraživanje web-stranice + AI popunjavanje profila brenda
+ *   1b instagram   → analiza objava iz javne link-in-bio stranice brenda + ljudska vizualna zapažanja
  *   2 proizvodi    → deterministička ekstrakcija sa službenih stranica + službeni packshot
  *   3–12 pipeline  → briefing, brand_research, product_research, strategy (+07b obrazloženje), copywriting,
  *                    image_generation, carousel, brand_consistency, qa, export
@@ -28,6 +29,7 @@ import { loadCampaignBundle } from "../src/lib/services/bundle";
 import { providerStatus, serverEnv } from "../src/lib/util/env";
 import { ensureBrandFit } from "../src/lib/services/brand-fit";
 import { buildPostsMarkdown } from "../src/lib/export/posts-md";
+import { analyzeInstagram } from "../src/lib/services/instagram-analysis";
 
 // Load .env.local like Next.js does (optional keys; works without any).
 for (const f of [".env.local", ".env"]) {
@@ -97,6 +99,14 @@ async function main() {
     state.brandId = brand.id;
   });
 
+  // 1b — Instagram analiza iz materijala koji brend sam objavljuje (link-in-bio, captioni) + ljudska vizualna zapažanja
+  if (recipe.brand.instagramNotes?.trim()) {
+    await phase("01b_instagram_analiza", async () => {
+      const r = await analyzeInstagram({ brandName: recipe.brand.name || "Brend", handle: recipe.brand.instagramHandle, notes: recipe.brand.instagramNotes! });
+      write(path.join(phases, "01b_instagram_analiza.json"), { source: (recipe.brand as { instagramSource?: string }).instagramSource ?? "", ...r });
+    });
+  }
+
   // 2 — proizvodi: službena stranica + službeni packshot
   await phase("02_proizvodi", async () => {
     const ids: string[] = [];
@@ -151,7 +161,7 @@ async function main() {
     }
     // Pregled objava 1/2/3 (cilj, format, obrazloženje, slajdovi redom, caption, izvori)
     const fresh = await loadCampaignBundle(ctx, state.campaignId!);
-    write(path.join(out, "OBJAVE.md"), buildPostsMarkdown(fresh, { outDir: out, textLabel: `${status.text.label} (${status.text.model})`, imageLabel: status.image.label, instagramAnalysed: Boolean(recipe.brand.instagramNotes?.trim()) }));
+    write(path.join(out, "OBJAVE.md"), buildPostsMarkdown(fresh, { outDir: out, textLabel: `${status.text.label} (${status.text.model})`, imageLabel: status.image.label, instagramAnalysed: existsSync(path.join(phases, "01b_instagram_analiza.json")), instagram: existsSync(path.join(phases, "01b_instagram_analiza.json")) ? JSON.parse(readFileSync(path.join(phases, "01b_instagram_analiza.json"), "utf8")) : null }));
   });
 
   write(path.join(out, "vrijeme.json"), { ...state.timings, ukupnoSekundi: Math.round(Object.values(state.timings).reduce((a, b) => a + b, 0) / 1000) });

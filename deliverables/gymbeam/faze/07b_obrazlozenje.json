@@ -3,21 +3,21 @@
     "conceptId": "307b38b7-8541-481e-bc54-36b40eff8aea",
     "title": "Proteini, bez kompliciranja",
     "brandFit": "Pristup izravno odgovara GymBeamu jer kroz jasne i brze upute o pripremi proteina bez kompliciranja komunicira s rekreativcima na energičan način, fokusirajući se na provjerljive činjenice i širok asortiman.",
-    "provider": "gemini · gemini-flash-lite-latest",
-    "generated": true
+    "provider": "strategy",
+    "generated": false
   },
   {
     "conceptId": "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
     "title": "Pitanje za tvoju rutinu",
     "brandFit": "Pristup savršeno odgovara GymBeamu jer izravnim pitanjem u anketi potiče interakciju s publikom koja trenira, zadržavajući energičan i jasan ton bez pretjeranih zdravstvenih obećanja.",
-    "provider": "gemini · gemini-flash-lite-latest",
-    "generated": true
+    "provider": "strategy",
+    "generated": false
   },
   {
     "conceptId": "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
     "title": "Kreatin: provjeri detalje",
     "brandFit": "Pristup izravno komunicira s publikom kroz jasne i provjerene podatke o proizvodu poput kreatina, što odgovara energičnom i stručnom tonu GymBeama bez pretjeranih obećanja.",
-    "provider": "gemini · gemini-flash-lite-latest",
-    "generated": true
+    "provider": "strategy",
+    "generated": false
   }
 ]

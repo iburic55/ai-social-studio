@@ -1,0 +1,107 @@
+{
+  "source": "https://linkin.bio/gymbeamhr/",
+  "analysis": {
+    "summary": "Instagram profil GymBeam Hrvatska @gymbeamhr kombinira dinamične videozapise s utjecajnim osobama, sportašima i sezonskim promocijama. Sadržaj je snažno orijentiran na konverziju putem linkova u opisu objave uz isticanje popusta i fitness noviteta.",
+    "tone": "Energičan, motivirajući, prodajni i zabavan",
+    "audience": "Fitness entuzijasti, sportaši, rekreativci i osobe zainteresirane za zdrav način života",
+    "themes": [
+      "Black Friday i popusti",
+      "Blagdanski proizvodi i pokloni",
+      "Sportska prehrana i suplementi",
+      "Trening i borilački sportovi",
+      "Lifestyle i zdrava hrana",
+      "Humor i pop kultura"
+    ],
+    "visualStyle": "Dinamičan, vizualno upečatljiv s naglaskom na videozapise, sezonske motive te kontrastne tamne i narančaste tonove",
+    "colors": [
+      "narančasta",
+      "crna",
+      "tamni tonovi",
+      "crvena",
+      "zelena"
+    ],
+    "productDisplay": "Proizvodi se prikazuju kao packshot na jednobojnoj pozadini, u lifestyle kadrovima u kuhinji ili na stolu te u rukama sportaša i influencerica.",
+    "peopleDisplay": "U većini objava pojavljuju se influencerice i sportaši tijekom treninga, boksa ili korištenja proizvoda.",
+    "formats": "Većina objava su reeli (videozapisi), dok je manji dio u formi karusela.",
+    "captionPatterns": "Kratki i privlačni tekstovi bogati emojijima, uz jasne pozive na akciju (CTA), promotivne kodove i poveznice na webshop.",
+    "hashtags": [
+      "#gymbeamhr",
+      "#blackfriday",
+      "#gbfit",
+      "#gbig",
+      "#gbmotivation",
+      "#gta",
+      "#gtavi",
+      "#gta6",
+      "#adventcalendar",
+      "#christmas"
+    ],
+    "examples": [
+      {
+        "post": 1,
+        "observation": "Predstavljanje blagdanske kolekcije i kikiriki maslaca s okusom medenjaka",
+        "link": "https://gymbeam.hr/novosti/220-g-2467?filter=out"
+      },
+      {
+        "post": 2,
+        "observation": "Najava Black Friday popusta uz fitness zajednicu",
+        "link": "https://gymbeam.hr/black-friday"
+      },
+      {
+        "post": 4,
+        "observation": "Preporuka adventskog kalendara kao idealnog poklona",
+        "link": "https://gymbeam.hr/advent-kalendar-gymbeam.html"
+      },
+      {
+        "post": 14,
+        "observation": "Informativni video o djelovanju beta glukana",
+        "link": "https://gymbeam.hr/beta-glucans-gymbeam.html"
+      },
+      {
+        "post": 20,
+        "observation": "Preporuka multivitamina od strane influencerice Lare Tomasović",
+        "link": "https://gymbeam.hr/catalogsearch/result?q=multivitamin"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Profil koristi linkin.bio poveznicu koja vodi na 24 nedavne objave.",
+        "kind": "verified",
+        "source": "ljudska vizualna zapažanja"
+      },
+      {
+        "text": "Službena boja brenda s web stranice je #FF8C32.",
+        "kind": "verified",
+        "source": "službena boja s web-stranice"
+      },
+      {
+        "text": "Većina objavljenih pločica na Instagram mreži su reeli, a manji dio karuseli.",
+        "kind": "observation",
+        "source": "ljudska vizualna zapažanja"
+      },
+      {
+        "text": "U objavama se često pojavljuju poznate influencerice i sportaši.",
+        "kind": "observation",
+        "source": "ljudska vizualna zapažanja"
+      },
+      {
+        "text": "Sadržaj uključuje sezonske blagdanske teme poput adventskog kalendara.",
+        "kind": "verified",
+        "source": "objava 4"
+      }
+    ],
+    "fitWithPlannedPosts": "Planirane objave se razlikuju od profila po tome što koriste edukativniji i direktniji pristup o sastojcima i pripremi (karusel, story anketa i feed s čistim podacima) umjesto dominantnog reels formata s influencerima. Profil GymBeama snažno je usmjeren na zabavu, pop kulturu i brzu konverziju kroz popuste, dok su naše planirane objave fokusirane na tehničke detalje proizvoda. Ta je razlika opravdana jer naš sadržaj služi kao edukativna dopuna njihovom prodajnom i lifestyle tonu, no za bolje uklapanje u njihov profil bilo bi poželjno dio edukativnih koraka prebaciti u dinamične videozapise.",
+    "unavailable": [
+      "Pojedinačni instagram.com URL-ovi objava",
+      "Metrike angažmana (lajkovi, komentari, pregledi)",
+      "Točan broj pratitelja",
+      "Arhiva starijih objavljenih sadržaja",
+      "Demografski podaci publike"
+    ]
+  },
+  "provider": "gemini",
+  "model": "gemini/gemini-flash-lite-latest",
+  "mode": "live",
+  "ms": 4640,
+  "template": "instagram_analysis@1.1.0"
+}
