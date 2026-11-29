@@ -1,0 +1,297 @@
+{
+  "suggestion": {
+    "name": "GymBeam Hrvatska",
+    "instagramHandle": "@gymbeamhr",
+    "website": "https://gymbeam.hr/",
+    "market": "Hrvatska",
+    "targetAudience": "Rekreativci i ljudi koji treniraju 2–5 puta tjedno, u dobi od 20 do 40 godina, u Hrvatskoj. Publika je navedena u korisničkim bilješkama.",
+    "productsText": "Fokus kampanje: Just Whey Grass-Fed Protein i 100% Kreatin monohidrat. Web-stranica navodi kategorije proteina i kreatina te Just Whey Grass-Fed Protein.",
+    "campaignGoal": "Pripremiti tri Instagram objave: edukaciju o proteinu s poticajem na spremanje, objavu za komentare o rutini i kreatinu te predstavljanje proizvoda s ciljem poticanja interesa za kupnju.",
+    "toneOfVoice": "Izravan i energičan, bez pretjeranih zdravstvenih obećanja. Ton je naveden u korisničkim bilješkama.",
+    "competitors": [],
+    "visualReferences": [],
+    "avoidWords": [
+      "garantirano",
+      "čudo",
+      "liječi",
+      "sigurno djeluje"
+    ],
+    "brandHashtags": [],
+    "palette": {
+      "background": "#FFFFFF",
+      "surface": "#F5F5F5",
+      "accent": "#FF8C32",
+      "text": "#171717",
+      "muted": "#595959",
+      "confirmedBySource": true
+    },
+    "intelligence": {
+      "positioning": [
+        {
+          "text": "Web trgovina sa širokim asortimanom sportske prehrane, dodataka prehrani, hrane, odjeće i opreme.",
+          "kind": "observation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Web-stranica opisuje GymBeam kao web-trgovinu s dodacima prehrani za sportaše, širokim asortimanom, brzom dostavom i fer cijenama. (izvor: https://gymbeam.hr/)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Web-stranica navodi kategorije Hrana, Proteini, Suplementi, Odjeća i Oprema. (izvor: https://gymbeam.hr/)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Početna stranica navodi Just Whey Grass-Fed Protein među najprodavanijim proizvodima. (izvor: https://gymbeam.hr/)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Web-stranica sadrži kategorije za kreatin i 100% namaze iz orašastih plodova. (izvor: https://gymbeam.hr/)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Meta theme-color web-stranice je #ff8c32. (izvor: https://gymbeam.hr/)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Ciljna publika kampanje su rekreativci i osobe koje treniraju 2–5 puta tjedno, u dobi od 20 do 40 godina, u Hrvatskoj. (izvor: instagram-notes)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Korisnik je zadao tri cilja objava: edukaciju o proteinu, engagement oko rutine i kreatina te predstavljanje proizvoda. (izvor: instagram-notes)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Za kampanju je zadan izravan, energičan ton bez pretjeranih zdravstvenih obećanja. (izvor: instagram-notes)",
+          "kind": "verified_fact",
+          "sourceIds": [],
+          "confidence": "high"
+        }
+      ],
+      "toneOfVoice": [
+        {
+          "text": "Izravan i energičan, bez pretjeranih zdravstvenih obećanja. Ton je naveden u korisničkim bilješkama.",
+          "kind": "observation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Instagram: Nije moguće potvrditi iz Instagram sadržaja; ton za kampanju zadan je u korisničkim bilješkama.",
+          "kind": "observation",
+          "sourceIds": [],
+          "confidence": "medium"
+        }
+      ],
+      "targetAudience": [
+        {
+          "text": "Rekreativci i ljudi koji treniraju 2–5 puta tjedno, u dobi od 20 do 40 godina, u Hrvatskoj. Publika je navedena u korisničkim bilješkama.",
+          "kind": "assumption",
+          "sourceIds": [],
+          "confidence": "medium"
+        }
+      ],
+      "visualIdentity": [
+        {
+          "text": "Nije moguće utvrditi bez dostupnih objava.",
+          "kind": "observation",
+          "sourceIds": [],
+          "confidence": "medium"
+        }
+      ],
+      "colorsAndTypography": [
+        {
+          "text": "Narančasta #ff8c32 navedena je kao meta theme-color na web-stranici i koristi se kao naglasak. Bijela pozadina, tamni tekst i siva površina služe kao kontrastne, čitljive podloge; odabrani tekst i pozadina imaju WCAG AA kontrast.",
+          "kind": "observation",
+          "sourceIds": [],
+          "confidence": "medium"
+        }
+      ],
+      "contentCategories": [
+        {
+          "text": "Osnove proteina",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Rutina treninga i kreatin",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Predstavljanje proizvoda",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        }
+      ],
+      "competitiveContext": [],
+      "recommendations": [
+        {
+          "text": "Edukativnu objavu strukturirati kao sažet karusel o osnovama proteina i potaknuti spremanje.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Objavu o rutini završiti konkretnim pitanjem o iskustvu s kreatinom radi poticanja komentara.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Proizvodnu objavu usmjeriti na provjerljive informacije s deklaracije i jasan poziv na pregled proizvoda.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        },
+        {
+          "text": "Ne iznositi zdravstvene tvrdnje ni nutritivne podatke bez provjere izvora proizvoda.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "medium"
+        }
+      ],
+      "limitations": [
+        "Instagram bio i opisi objava nisu dostavljeni; Instagram feed nije automatski dohvaćen.",
+        "Nisu dostavljene deklaracije proizvoda ni detalji o njihovim sastojcima ili nutritivnim vrijednostima.",
+        "Dostupni izvori ne potvrđuju nagrade, certifikate ni izjave osoba."
+      ],
+      "generatedAt": "2026-11-29T13:19:13.424Z",
+      "mode": "live"
+    }
+  },
+  "analysis": {
+    "name": "GymBeam Hrvatska",
+    "description": "Web trgovina sa širokim asortimanom sportske prehrane, dodataka prehrani, hrane, odjeće i opreme.",
+    "market": "Hrvatska",
+    "language": "hr",
+    "targetAudience": "Rekreativci i ljudi koji treniraju 2–5 puta tjedno, u dobi od 20 do 40 godina, u Hrvatskoj. Publika je navedena u korisničkim bilješkama.",
+    "productsText": "Fokus kampanje: Just Whey Grass-Fed Protein i 100% Kreatin monohidrat. Web-stranica navodi kategorije proteina i kreatina te Just Whey Grass-Fed Protein.",
+    "campaignGoal": "Pripremiti tri Instagram objave: edukaciju o proteinu s poticajem na spremanje, objavu za komentare o rutini i kreatinu te predstavljanje proizvoda s ciljem poticanja interesa za kupnju.",
+    "toneOfVoice": "Izravan i energičan, bez pretjeranih zdravstvenih obećanja. Ton je naveden u korisničkim bilješkama.",
+    "competitors": [],
+    "brandHashtags": [],
+    "avoidWords": [
+      "garantirano",
+      "čudo",
+      "liječi",
+      "sigurno djeluje"
+    ],
+    "palette": {
+      "background": "#FFFFFF",
+      "surface": "#F5F5F5",
+      "accent": "#FF8C32",
+      "text": "#171717",
+      "muted": "#595959"
+    },
+    "paletteReasoning": "Narančasta #ff8c32 navedena je kao meta theme-color na web-stranici i koristi se kao naglasak. Bijela pozadina, tamni tekst i siva površina služe kao kontrastne, čitljive podloge; odabrani tekst i pozadina imaju WCAG AA kontrast.",
+    "contentPillars": [
+      "Osnove proteina",
+      "Rutina treninga i kreatin",
+      "Predstavljanje proizvoda"
+    ],
+    "instagram": {
+      "summary": "Instagram bio i objave nisu dostavljeni, pa profil nije moguće analizirati.",
+      "tone": "Nije moguće potvrditi iz Instagram sadržaja; ton za kampanju zadan je u korisničkim bilješkama.",
+      "themes": [],
+      "visualStyle": "Nije moguće utvrditi bez dostupnih objava."
+    },
+    "recommendations": [
+      "Edukativnu objavu strukturirati kao sažet karusel o osnovama proteina i potaknuti spremanje.",
+      "Objavu o rutini završiti konkretnim pitanjem o iskustvu s kreatinom radi poticanja komentara.",
+      "Proizvodnu objavu usmjeriti na provjerljive informacije s deklaracije i jasan poziv na pregled proizvoda.",
+      "Ne iznositi zdravstvene tvrdnje ni nutritivne podatke bez provjere izvora proizvoda."
+    ],
+    "facts": [
+      {
+        "text": "Web-stranica opisuje GymBeam kao web-trgovinu s dodacima prehrani za sportaše, širokim asortimanom, brzom dostavom i fer cijenama.",
+        "kind": "verified_fact",
+        "source": "https://gymbeam.hr/"
+      },
+      {
+        "text": "Web-stranica navodi kategorije Hrana, Proteini, Suplementi, Odjeća i Oprema.",
+        "kind": "verified_fact",
+        "source": "https://gymbeam.hr/"
+      },
+      {
+        "text": "Početna stranica navodi Just Whey Grass-Fed Protein među najprodavanijim proizvodima.",
+        "kind": "verified_fact",
+        "source": "https://gymbeam.hr/"
+      },
+      {
+        "text": "Web-stranica sadrži kategorije za kreatin i 100% namaze iz orašastih plodova.",
+        "kind": "verified_fact",
+        "source": "https://gymbeam.hr/"
+      },
+      {
+        "text": "Meta theme-color web-stranice je #ff8c32.",
+        "kind": "verified_fact",
+        "source": "https://gymbeam.hr/"
+      },
+      {
+        "text": "Ciljna publika kampanje su rekreativci i osobe koje treniraju 2–5 puta tjedno, u dobi od 20 do 40 godina, u Hrvatskoj.",
+        "kind": "verified_fact",
+        "source": "instagram-notes"
+      },
+      {
+        "text": "Korisnik je zadao tri cilja objava: edukaciju o proteinu, engagement oko rutine i kreatina te predstavljanje proizvoda.",
+        "kind": "verified_fact",
+        "source": "instagram-notes"
+      },
+      {
+        "text": "Za kampanju je zadan izravan, energičan ton bez pretjeranih zdravstvenih obećanja.",
+        "kind": "verified_fact",
+        "source": "instagram-notes"
+      }
+    ],
+    "limitations": [
+      "Instagram bio i opisi objava nisu dostavljeni; Instagram feed nije automatski dohvaćen.",
+      "Nisu dostavljene deklaracije proizvoda ni detalji o njihovim sastojcima ili nutritivnim vrijednostima.",
+      "Dostupni izvori ne potvrđuju nagrade, certifikate ni izjave osoba."
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://gymbeam.hr/",
+      "ok": true,
+      "status": 200,
+      "title": "GymBeam - trgovina s prehrambenim dodacima za sportaše",
+      "fetchedAt": "2026-11-29T13:19:04.044Z"
+    },
+    {
+      "url": "https://gymbeam.hr/100-posto-namazi-iz-orasastih-plodova",
+      "ok": true,
+      "status": 200,
+      "title": "100% namazi iz orašastih plodova | GymBeam.hr",
+      "fetchedAt": "2026-11-29T13:19:04.609Z"
+    }
+  ],
+  "run": {
+    "provider": "pollinations",
+    "model": "gpt-6-luna-classic",
+    "mode": "live",
+    "attempts": 1,
+    "ms": 8731,
+    "template": "brand-autofill@1.0.0",
+    "prompt": {
+      "system": "Ti si senior brand strateg i social media analitičar za hrvatsko tržište.\nZadatak: iz dostupnih izvora (web-stranica brenda, ručno zalijepljeni Instagram bio i opisi objava, bilješke korisnika) popuni profil brenda za produkciju Instagram sadržaja.\nPRAVILA:\n- Svaku činjenicu u 'facts' označi: verified_fact (doslovno piše u izvoru, navedi URL ili 'instagram-notes'), observation (tvoj zaključak iz izvora), assumption (nije u izvorima — opće znanje ili pretpostavka), recommendation.\n- Ne izmišljaj cijene, nutritivne vrijednosti, nagrade, certifikate ni izjave osoba.\n- Paleta: ako izvor ima theme-color ili ponavljane boje, temelji paletu na njima i to objasni u 'paletteReasoning'. Background i text moraju imati dobar kontrast (WCAG AA).\n- brandHashtags počinju s #. avoidWords su izrazi koje brend ne bi smio koristiti (npr. pretjerana zdravstvena obećanja: 'garantirano', 'čudo', 'liječi').\n- Piši na hrvatskom, konkretno i sažeto (targetAudience, toneOfVoice, campaignGoal po 1–3 rečenice).\n- U 'limitations' navedi što nije bilo dostupno (npr. Instagram feed nije automatski dohvaćen).",
+      "user": "BREND (unos korisnika): GymBeam Hrvatska\nINSTAGRAM PROFIL: @gymbeamhr\nWEB-STRANICA: https://gymbeam.hr/\n\n=== IZVORI S WEB-STRANICE ===\nURL: https://gymbeam.hr/ (dohvaćeno 2026-11-29T13:19:04.044Z)\nTITLE: GymBeam - trgovina s prehrambenim dodacima za sportaše\nMETA DESCRIPTION: Mi smo web trgovina s dodacima prehrani za sportaše, širokim asortimanom, brzom dostavom i fer cijenama.\nSITE NAME: GYMBEAM.HR\nHTML LANG: hr-HR\nMETA THEME-COLOR: #ff8c32\nHEADINGS: GymBeam - trgovina s prehrambenim dodacima za sportaše | Otkrijte provjerene i testirane proizvode koji će vam pomoći u postizanju ciljeva. Želite:\nTEXT: GymBeam - trgovina s prehrambenim dodacima za sportaše Skip to main content Posljednja prilika za uštedu do 80%! Black Friday završava u %odbrojavanju! Jezik: HR Popularna pretraživanja Kreatin Monohidrat Višekomponentni proteini sirutke Omega-3 Magnezij Proteinski koncentrati Najprodavanije Just Whey Grass-Fed Protein – GymBeam Od 26,95 EUR Proteinski čips - GymBeam Od 1,30 EUR 25g Protein Milkshake - GymBeam 1,95 EUR Popularna pretraživanja Kreatin Monohidrat Višekomponentni proteini sirutke Omega-3 Magnezij Proteinski koncentrati Najprodavanije Just Whey Grass-Fed Protein – GymBeam Od 26,95 EUR Proteinski čips - GymBeam Od 1,30 EUR 25g Protein Milkshake - GymBeam 1,95 EUR Hrana Proteini Suplementi Odjeća Oprema Top ponude Kategorije Hrana Fitness hrana Orašasti plodovi Namazi i paste Sjemenke Ribe Gotovi obroci Jaja Kruh i pecivo Meso Mahunarke Ostalo Maslaci od orašastih plodova 100% namazi iz orašastih plodova Slatki namazi od orašastih plodova Proteinski namazi od orašastih plodova Supernamirnice Zelena superhrana Vlakna Ostala superhrana Snackovi Proteinske pločice Suho meso Sušeno voće Proteinski kolačići Proteinski čips i krekeri Energetske i zobene pločice Čokolade Ostali snackovi Arome i zaslađivači Zaslađivači Eritritol Med Stevija Ksilitol Ostali zaslađivači Umaci i sirupi Slatki umaci i sirupi Slani umaci i sirupi Arome Začini i sol Napitci Izotonični napitci RTD napitci Energetski RTD napitci Shotovi Sokovi Čajevi i Matcha Kava Ostali napitci Žitarice Kaše Tjestenina Granola Zobene pahuljice i kaše Pahuljice i muesli Heljda Kvinoja Riža Ostale žitarice Sastojci za kuhanje Ulja Mješavine za kuhanje i pečenje Brašno Ostali sastojci za kuhanje Dijeta BIO proizvodi Veganski proizvodi Proizvodi bez glutena Proizvodi bez laktoze Vegetarijanski proizvodi Proteini Whey protein sirutke Proteinski koncentrati Višekomponentni proteini sirutke Proteinski izolati Hidrolizirani proteini Clear Protein Životinjski proteini Kolagen Goveđi beef protein Noćni proteini Ostali životinjski proteini Zamjenski obroci Zamjenski obroci u prahu Ready-to-drink proteinski napitci Proteini prema namjeni Proteini za masu Proteini za mršavljenje Proteini za žene Veganski i biljni proteini Monokomponentni veganski proteini Višekomponentni veganski proteini Proteini soje Proteini graška BIO proteini Ostali biljni proteini Višekomponentni protein Gaineri Suplementi Kreatin Kreatin Monohidrat Kreatin Creapure® Višekomponentni kreatin Kreatin ostali oblici Pojačivači hormona i stimulansi Pre-workout NO suplementi Kofeini Beta-Alanin HMB Pojačivači hormona Kompleksni pojačivači hormona Tribulus Terrestris Maca DAA Ostali pojačivači hormona Ugljikohidrati Brzi ugljikohidrati Energetski gelovi Spori ugljikohidrati Aminokiseline BCAA EAA Kompleksne aminokiseline Glutamin Citrulin Arginin Ostale aminokiseline Vitamini Multivitamin Vitamin A B vitamini Vitamin C Vitamin D Vitamin E Ostali vitamini Minerali Magnezij Cink Multimineral ZMA i ZMB Kalcij Željezo Elektroliti Ostali minerali Zdravlje zglobova Kolagenska prehrana zglobova Kompleksna prehrana zglobova Glukozamin Hondroitin MSM Ostali dodaci za zglobove Fat burneri L- Karnitin Kompleksna sredstva za izgaranje Termo sredstva za izgaranje Kontrola apetita Ostali fat burneri Zdrave masti Omega-3 Omega 3-6-9 CLA i HCA MCT ulje Krill ulje Lecitin Tekuća riblja ulja Ostale zdrave masti Ashwagandha Jednokomponentna ashwagandha Ashwagandha KSM-66® BIO ashwagandha Kompleks ashwagandha Dugovječnost Kompleksi za dugov\n\n---\n\nURL: https://gymbeam.hr/100-posto-namazi-iz-orasastih-plodova (dohvaćeno 2026-11-29T13:19:04.609Z)\nTITLE: 100% namazi iz orašastih plodova | GymBeam.hr\nMETA DESCRIPTION: Mi smo web trgovina s dodacima prehrani za sportaše, širokim asortimanom, brzom dostavom i fer cijenama.\nSITE NAME: GYMBEAM.HR\nHTML LANG: hr-HR\nMETA THEME-COLOR: #ff8c32\nHEADINGS: 100% namazi iz orašastih plodova\nTEXT: 100% namazi iz orašastih plodova | GymBeam.hr Skip to main content Posljednja prilika za uštedu do 80%! Black Friday završava u %odbrojavanju! Jezik: HR Popularna pretraživanja Kreatin Monohidrat Višekomponentni proteini sirutke Omega-3 Magnezij Proteinski koncentrati Najprodavanije Just Whey Grass-Fed Protein – GymBeam Od 26,95 EUR Proteinski čips - GymBeam Od 1,30 EUR 25g Protein Milkshake - GymBeam 1,95 EUR Popularna pretraživanja Kreatin Monohidrat Višekomponentni proteini sirutke Omega-3 Magnezij Proteinski koncentrati Najprodavanije Just Whey Grass-Fed Protein – GymBeam Od 26,95 EUR Proteinski čips - GymBeam Od 1,30 EUR 25g Protein Milkshake - GymBeam 1,95 EUR Hrana Proteini Suplementi Odjeća Oprema Top ponude Kategorije Hrana Fitness hrana Orašasti plodovi Namazi i paste Sjemenke Ribe Gotovi obroci Jaja Kruh i pecivo Meso Mahunarke Ostalo Maslaci od orašastih plodova 100% namazi iz orašastih plodova Slatki namazi od orašastih plodova Proteinski namazi od orašastih plodova Supernamirnice Zelena superhrana Vlakna Ostala superhrana Snackovi Proteinske pločice Suho meso Sušeno voće Proteinski kolačići Proteinski čips i krekeri Energetske i zobene pločice Čokolade Ostali snackovi Arome i zaslađivači Zaslađivači Eritritol Med Stevija Ksilitol Ostali zaslađivači Umaci i sirupi Slatki umaci i sirupi Slani umaci i sirupi Arome Začini i sol Napitci Izotonični napitci RTD napitci Energetski RTD napitci Shotovi Sokovi Čajevi i Matcha Kava Ostali napitci Žitarice Kaše Tjestenina Granola Zobene pahuljice i kaše Pahuljice i muesli Heljda Kvinoja Riža Ostale žitarice Sastojci za kuhanje Ulja Mješavine za kuhanje i pečenje Brašno Ostali sastojci za kuhanje Dijeta BIO proizvodi Veganski proizvodi Proizvodi bez glutena Proizvodi bez laktoze Vegetarijanski proizvodi Proteini Whey protein sirutke Proteinski koncentrati Višekomponentni proteini sirutke Proteinski izolati Hidrolizirani proteini Clear Protein Životinjski proteini Kolagen Goveđi beef protein Noćni proteini Ostali životinjski proteini Zamjenski obroci Zamjenski obroci u prahu Ready-to-drink proteinski napitci Proteini prema namjeni Proteini za masu Proteini za mršavljenje Proteini za žene Veganski i biljni proteini Monokomponentni veganski proteini Višekomponentni veganski proteini Proteini soje Proteini graška BIO proteini Ostali biljni proteini Višekomponentni protein Gaineri Suplementi Kreatin Kreatin Monohidrat Kreatin Creapure® Višekomponentni kreatin Kreatin ostali oblici Pojačivači hormona i stimulansi Pre-workout NO suplementi Kofeini Beta-Alanin HMB Pojačivači hormona Kompleksni pojačivači hormona Tribulus Terrestris Maca DAA Ostali pojačivači hormona Ugljikohidrati Brzi ugljikohidrati Energetski gelovi Spori ugljikohidrati Aminokiseline BCAA EAA Kompleksne aminokiseline Glutamin Citrulin Arginin Ostale aminokiseline Vitamini Multivitamin Vitamin A B vitamini Vitamin C Vitamin D Vitamin E Ostali vitamini Minerali Magnezij Cink Multimineral ZMA i ZMB Kalcij Željezo Elektroliti Ostali minerali Zdravlje zglobova Kolagenska prehrana zglobova Kompleksna prehrana zglobova Glukozamin Hondroitin MSM Ostali dodaci za zglobove Fat burneri L- Karnitin Kompleksna sredstva za izgaranje Termo sredstva za izgaranje Kontrola apetita Ostali fat burneri Zdrave masti Omega-3 Omega 3-6-9 CLA i HCA MCT ulje Krill ulje Lecitin Tekuća riblja ulja Ostale zdrave masti Ashwagandha Jednokomponentna ashwagandha Ashwagandha KSM-66® BIO ashwagandha Kompleks ashwagandha Dugovječnost Kompleksi za dugovječnost N\n\nNAJČEŠĆE HEX BOJE U HTML/CSS-u: #959595 (12×), #e9e9e9 (8×), #ff4410 (7×), #171796 (6×), #0093dd (6×), #2cb35b (5×), #ff8c32 (3×), #1e28bb (2×)\n\n\n=== INSTAGRAM (ručno zalijepljen bio i opisi objava; automatski dohvat nije moguć bez prijave/Meta API-ja) ===\n(nije zalijepljeno — Instagram analizu označi kao ograničenje)\n\n=== DODATNE BILJEŠKE KORISNIKA ===\nCilj kampanje: tri Instagram objave — (1) edukacija o proteinu (spremanja), (2) engagement oko rutine i kreatina (komentari), (3) predstavljanje proizvoda / interes za kupnju. Publika: rekreativci i ljudi koji treniraju 2–5× tjedno, 20–40 godina, Hrvatska. Ton: izravan, energičan, bez pretjeranih zdravstvenih obećanja. Proizvodi: Just Whey Grass-Fed Protein i 100% Kreatin monohidrat."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "56b3b5f7-24a2-42ae-9fd5-0f3052ccb466",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "carousel",
+  "status": "succeeded",
+  "mode": "deterministic",
+  "provider": "composer",
+  "model": "layout-engine-v1",
+  "inputHash": "bd6c55b09566a10a4f92d96e545e063ed1f597cec396a52b6e8bcc40f66534a8",
+  "input": {
+    "stage": "carousel",
+    "opts": {},
+    "campaign": "2026-11-29T13:41:54.602Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": [
+      [
+        "307b38b7-8541-481e-bc54-36b40eff8aea",
+        1,
+        "draft"
+      ],
+      [
+        "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
+        1,
+        "draft"
+      ],
+      [
+        "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
+        1,
+        "draft"
+      ]
+    ]
+  },
+  "output": {
+    "slides": 17,
+    "slideIds": [
+      "473b53d6-723a-4b20-a17e-6f593714367a",
+      "5abfc3ff-ade5-4c32-b73c-abca05fa5b8e",
+      "d918f794-728e-4461-a37c-aace45cec2be",
+      "4877b506-e7a9-4fa6-8db5-d86a87eedaef",
+      "5ca21d4e-5e68-4fbe-81cf-22f2ee8ef556",
+      "1d68be37-1244-4399-b29f-67f4684661a5",
+      "9c0fd4e1-964f-48ee-b524-41ccd5651a25",
+      "ce68167e-3a93-465e-9fe1-03ab05e856ba",
+      "a682252f-faaf-465f-9518-bf17c28c37b8",
+      "8e4d3f37-9c1a-457d-945a-e821967fca61",
+      "80316031-460e-4355-b8d5-56a6b6689905",
+      "105cccb3-d90e-41ed-bebb-e27fec302ea8",
+      "ab35bea1-eeff-479e-bea1-395fdc7cac1b",
+      "ee49d3df-c589-43ae-b714-84ce405ada28",
+      "f60b7f89-1933-4254-8801-3f5a926f06db",
+      "fbe9f15e-edd0-46ce-8e6a-e9ebba6388ad",
+      "7c3b1ace-2bd5-47fc-a45a-ecb4e1a04242"
+    ]
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [],
+  "warnings": [],
+  "startedAt": "2026-11-29T13:41:54.675Z",
+  "finishedAt": "2026-11-29T13:41:55.413Z"
+}

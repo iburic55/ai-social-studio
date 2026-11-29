@@ -5,6 +5,7 @@ import type { CarouselSlide, SlideContent } from "@/lib/domain/schemas";
 import { api, Badge, Button, Card, Empty, Field, Input, Notice, Select, Textarea, cx, useToast } from "@/components/ui";
 import { slideSrc, useWS } from "./context";
 import { PhonePreview } from "./ig-preview";
+import { AiAssist } from "./ai-assist";
 
 const LAYOUTS: [SlideContent["layout"], string][] = [
   ["hero", "Hero (hook + packshot)"],
@@ -196,12 +197,13 @@ function SlideEditor({ slide, onPreview }: { slide: CarouselSlide; onPreview: (u
             <Field label="Layout"><Select value={c.layout} onChange={set("layout")}>{LAYOUTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></Field>
             <Field label="Vizualni stil"><Select value={c.style} onChange={set("style")}>{STYLES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></Field>
           </div>
-          <Field label="Kicker"><Input value={c.kicker} onChange={set("kicker")} /></Field>
-          <Field label="Naslov" hint={`${c.headline.split(/\s+/).filter(Boolean).length} riječi · preporuka ≤ 8`}><Textarea className="min-h-16" value={c.headline} onChange={set("headline")} /></Field>
+          <Field label="Kicker"><Input value={c.kicker} onChange={set("kicker")} /><AiAssist campaignId={slide.campaignId} field="kicker" text={c.kicker} onApply={(t) => setC({ ...c, kicker: t })} /></Field>
+          <Field label="Naslov" hint={`${c.headline.split(/\s+/).filter(Boolean).length} riječi · preporuka ≤ 8`}><Textarea className="min-h-16" value={c.headline} onChange={set("headline")} /><AiAssist campaignId={slide.campaignId} field="headline" text={c.headline} onApply={(t) => setC({ ...c, headline: t })} /></Field>
           <Field label="Tekst" hint={c.layout === "checklist" ? "Jedna stavka po retku (najviše 5)." : c.layout === "product" ? "Samo provjerene činjenice sa službene stranice — QA ih uspoređuje s izvorom." : undefined}>
             <Textarea value={c.body} onChange={set("body")} />
+            <AiAssist campaignId={slide.campaignId} field="body" text={c.body} onApply={(t) => setC({ ...c, body: t })} />
           </Field>
-          {c.layout === "cta" && <Field label="CTA gumb"><Input value={c.ctaText} onChange={set("ctaText")} /></Field>}
+          {c.layout === "cta" && <Field label="CTA gumb"><Input value={c.ctaText} onChange={set("ctaText")} /><AiAssist campaignId={slide.campaignId} field="cta" text={c.ctaText} onApply={(t) => setC({ ...c, ctaText: t })} /></Field>}
           <Field label="Službeni packshot (sloj)" hint="Ambalaža se nikad ne generira — samo nepromijenjeni službeni asset.">
             <Select value={c.productAssetId ?? ""} onChange={set("productAssetId")}>
               <option value="">— bez proizvoda —</option>

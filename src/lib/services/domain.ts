@@ -207,7 +207,8 @@ export async function saveCaption(ctx: AppContext, conceptId: string, raw: unkno
   const all = await ctx.repo.list("captions", { conceptId });
   const version = all.reduce((m, x) => Math.max(m, x.version), 0) + 1;
   const row = await ctx.repo.insert("captions", { id: newId(), conceptId, campaignId: c.campaignId, version, text: input.text, hashtags: input.hashtags, altText: input.altText, origin: "human", createdBy: ctx.user.name || ctx.user.email, createdAt: nowIso() });
-  await markStale(ctx, c.campaignId, "copywriting");
+  // a caption is not part of the slides: re-check QA/export, but never invalidate (and risk re-composing) the human-edited carousel
+  await markStale(ctx, c.campaignId, "carousel");
   return row;
 }
 

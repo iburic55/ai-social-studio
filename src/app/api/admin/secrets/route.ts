@@ -64,7 +64,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("setup"), password: z.string().max(256) }),
   z.object({ action: z.literal("login"), password: z.string().max(256) }),
   z.object({ action: z.literal("logout") }),
-  z.object({ action: z.literal("set"), name: z.enum(SECRET_NAMES), value: z.string().max(300) }),
+  z.object({ action: z.literal("set"), name: z.enum(SECRET_NAMES), value: z.string().max(600) }),
   z.object({ action: z.literal("delete"), name: z.enum(SECRET_NAMES) }),
   z.object({ action: z.literal("test"), name: z.enum(SECRET_NAMES) }),
 ]);

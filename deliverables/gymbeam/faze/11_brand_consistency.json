@@ -1,0 +1,60 @@
+{
+  "id": "611ead36-7844-439b-a5b5-cc222c395b2a",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "brand_consistency",
+  "status": "succeeded",
+  "mode": "deterministic",
+  "provider": "rules",
+  "model": "brand-rules-v1",
+  "inputHash": "ac2a6aa35a8c731b136a6fa75ae3848dbd5a2ec273646c724bcde2d591731445",
+  "input": {
+    "stage": "brand_consistency",
+    "opts": {},
+    "campaign": "2026-11-29T13:47:45.798Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": [
+      [
+        "307b38b7-8541-481e-bc54-36b40eff8aea",
+        1,
+        "draft"
+      ],
+      [
+        "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
+        1,
+        "draft"
+      ],
+      [
+        "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
+        1,
+        "draft"
+      ]
+    ]
+  },
+  "output": {
+    "counts": {
+      "PASS": 13,
+      "FAIL": 0,
+      "HUMAN_REVIEW": 1
+    },
+    "checks": 14
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [],
+  "warnings": [],
+  "startedAt": "2026-11-29T13:47:45.951Z",
+  "finishedAt": "2026-11-29T13:47:46.543Z"
+}

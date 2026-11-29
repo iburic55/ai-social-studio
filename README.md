@@ -99,11 +99,24 @@ Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šif
 | Pristup | Admin lozinka: scrypt N=2¹⁵, r=8, p=1, 16-bajtni salt, usporedba u konstantnom vremenu, politika jakosti. Nakon 5 pogrešnih pokušaja slijedi eksponencijalno zaključavanje (do 15 min). |
 | Sesija | HttpOnly, SameSite=Strict kolačić s HMAC-SHA256 potpisom, 15 min, ograničen na `/api/admin/secrets`. Secure flag uključuje se na HTTPS-u. |
 | CSRF / web | Provjera `Origin` i `Sec-Fetch-Site`, odgovori `no-store`, `nosniff`, `no-referrer`. Tijelo zahtjeva nikad se ne vraća u greškama. |
-| Validacija | Format po provideru (npr. `sk-ant-`, `gsk_`), bez razmaka, ograničena duljina. Gumb „Testiraj” šalje najjeftiniji autentificirani poziv (popis modela, bez troška). |
+| Validacija | Prihvaća se bilo koji format ključa (8–500 znakova, bez razmaka i kontrolnih znakova). Gumb „Testiraj” šalje najjeftiniji autentificirani poziv (popis modela, bez troška). |
 | Mreža | `npm run dev` i `npm start` vežu se samo na `127.0.0.1`. Za LAN postoji `npm run dev:lan`, ali tada obavezno koristi jaku admin lozinku. |
 | Prioritet | Ključ iz `.env.local` ima prednost pred trezorom. Trezor (`data/secrets.vault.json`) i master ključ su izvan gita. |
 
 Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
+
+## AI asistent (chatbot) i AI pomoć pri pisanju
+
+- **AI asistent** (gumb dolje desno, `Ctrl+J`) razumije upute poput „izradi brend iz gymbeam.hr”, „skrati caption objave 1 i dodaj pitanje”, „pokreni autopilot” ili „regeneriraj copy”. AI samo **predlaže** radnje s bijele liste (otvori stranicu, izradi brend s weba, dodaj proizvod, izradi kampanju, pokreni fazu, autopilot, prepravi caption). Radnja koja mijenja podatke izvršava se tek kad klikneš „Izvrši”, a server svaki parametar ponovno validira i provjerava vlasništvo. Upute skrivene u podacima (web-stranice, captioni) ne mogu same pokrenuti radnju.
+- **AI pomoć uz svako tekstualno polje** (Creative Studio i captioni): gumb „AI” nudi Kraće, Energičnije, Toplije, Jači hook, Profesionalnije, Ispravi pravopis ili vlastitu uputu. Prijedlog se prvo prikaže, a ti ga prihvatiš ili odbaciš. AI poštuje ton brenda i zabranjene izraze.
+- **Objave** (`/posts`): biblioteka svih objava iz svih kampanja, s pretragom, filtrom po brendu i formatu, statusom i QA oznakama te gumbima za kopiranje captiona i preuzimanje PNG-a ili ZIP-a.
+
+## Sigurnosni sloj (`src/proxy.ts`)
+
+- **DNS rebinding**: poslužuju se samo poznati hostovi (`localhost`, `127.0.0.1`; ostali preko `ALLOWED_HOSTS`).
+- **CSRF**: svaki zahtjev koji mijenja stanje mora doći s istog izvora (`Sec-Fetch-Site` / `Origin`) i imati JSON ili multipart tijelo. Tako se blokiraju „simple” cross-site POST zahtjevi s bilo koje web-stranice prema lokalnom API-ju.
+- **Zaglavlja**: CSP (`frame-ancestors 'none'`, `object-src 'none'`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`.
+- Uz to već postoje: SSRF zaštita dohvata izvora, provjera stvarnog formata uploada, sigurni ključevi pohrane (bez `..`), šifrirani trezor ključeva i redigiranje lokalnih putanja iz exporta.
 
 ## Praćenje napretka i uređivanje uživo
 

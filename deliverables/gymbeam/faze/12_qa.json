@@ -1,0 +1,67 @@
+{
+  "id": "b0f85a4c-685b-4f2d-835e-c3492bf358b1",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "qa",
+  "status": "succeeded",
+  "mode": "live",
+  "provider": "rules+gemini",
+  "model": "gemini/gemini-flash-lite-latest",
+  "inputHash": "47766271d6d9f1f78ce7b29dcbfaa3ffeaf988a286884ae4dfe76b6884cc2866",
+  "input": {
+    "stage": "qa",
+    "opts": {},
+    "campaign": "2026-11-29T14:03:16.509Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": [
+      [
+        "307b38b7-8541-481e-bc54-36b40eff8aea",
+        1,
+        "draft"
+      ],
+      [
+        "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
+        1,
+        "draft"
+      ],
+      [
+        "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
+        1,
+        "draft"
+      ]
+    ]
+  },
+  "output": {
+    "counts": {
+      "PASS": 100,
+      "FAIL": 0,
+      "HUMAN_REVIEW": 33,
+      "total": 133
+    },
+    "canPublish": false,
+    "blockers": 9,
+    "aiReview": "izvršen"
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [
+    "df1314fb-a4cd-4df4-a8c5-615f5ebd463f",
+    "62ea1095-568c-4848-b7bf-49d39a589de3",
+    "fc92a9bf-6f60-4a22-83fa-4d5c4d5162bf"
+  ],
+  "warnings": [],
+  "startedAt": "2026-11-29T14:03:16.557Z",
+  "finishedAt": "2026-11-29T14:09:34.863Z"
+}

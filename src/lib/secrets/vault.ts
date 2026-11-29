@@ -124,20 +124,22 @@ export function getVaultSecret(name: SecretName): string {
 
 /* ───────── validation ───────── */
 
-const FORMAT: Record<SecretName, { re: RegExp; hint: string }> = {
-  ANTHROPIC_API_KEY: { re: /^sk-ant-[A-Za-z0-9_-]{20,200}$/, hint: "počinje s sk-ant-" },
-  GEMINI_API_KEY: { re: /^[A-Za-z0-9_-]{30,64}$/, hint: "Google AI Studio ključ (npr. AIza…)" },
-  GROQ_API_KEY: { re: /^gsk_[A-Za-z0-9]{20,100}$/, hint: "počinje s gsk_" },
-  OPENAI_API_KEY: { re: /^sk-[A-Za-z0-9_-]{20,200}$/, hint: "počinje s sk-" },
-  POLLINATIONS_API_KEY: { re: /^[A-Za-z0-9_.-]{16,200}$/, hint: "ključ s enter.pollinations.ai" },
+/** Hints only — any key format is accepted (providers change prefixes; proxies/gateways use their own). */
+const FORMAT: Record<SecretName, { hint: string }> = {
+  ANTHROPIC_API_KEY: { hint: "obično sk-ant-…" },
+  GEMINI_API_KEY: { hint: "obično AIza…" },
+  GROQ_API_KEY: { hint: "obično gsk_…" },
+  OPENAI_API_KEY: { hint: "obično sk-…" },
+  POLLINATIONS_API_KEY: { hint: "ključ s enter.pollinations.ai" },
 };
 
 export function validateSecret(name: string, value: string): { ok: true; name: SecretName; value: string } | { ok: false; error: string } {
   if (!SECRET_NAMES.includes(name as SecretName)) return { ok: false, error: "Nepoznat naziv ključa." };
   const v = value.trim();
-  if (!v || v.length > 300 || /\s/.test(v)) return { ok: false, error: "Ključ je prazan, predug ili sadrži razmake." };
-  const f = FORMAT[name as SecretName];
-  if (!f.re.test(v)) return { ok: false, error: `Neispravan format (${f.hint}).` };
+  if (v.length < 8) return { ok: false, error: "Ključ je prekratak (najmanje 8 znakova)." };
+  if (v.length > 500) return { ok: false, error: "Ključ je predug (najviše 500 znakova)." };
+  // only printable ASCII without whitespace: rejects pasted line breaks / hidden control characters
+  if (!/^[!-~]+$/.test(v)) return { ok: false, error: "Ključ sadrži razmake ili nedopuštene znakove." };
   return { ok: true, name: name as SecretName, value: v };
 }
 

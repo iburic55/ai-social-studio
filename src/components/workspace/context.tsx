@@ -33,6 +33,10 @@ export function WorkspaceProvider({ id, initial, children }: { id: string; initi
 
   const run = useCallback(
     async (stage: StageKey, opts: Record<string, unknown> = {}) => {
+      if (stage === "carousel") {
+        const edited = data.slides.filter((sl) => sl.version > 1 && (!opts.conceptId || sl.conceptId === opts.conceptId)).length;
+        if (edited && typeof window !== "undefined" && !window.confirm(`${edited} slajd(ova) ima ručne izmjene. Ponovno slaganje karusela zamijenit će ih novom verzijom iz AI copyja (stare verzije ostaju u povijesti). Nastaviti?`)) return false;
+      }
       const key = `${stage}:${opts.conceptId ?? ""}:${opts.slideId ?? ""}`;
       setRunning((s) => new Set(s).add(key).add(stage));
       try {
@@ -52,7 +56,7 @@ export function WorkspaceProvider({ id, initial, children }: { id: string; initi
         await reload().catch(() => undefined);
       }
     },
-    [id, reload, toast],
+    [id, reload, toast, data.slides],
   );
 
   return <WorkspaceCtx.Provider value={{ data, reload, run, running, renderKey }}>{children}</WorkspaceCtx.Provider>;

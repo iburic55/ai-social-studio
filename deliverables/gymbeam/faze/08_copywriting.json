@@ -1,0 +1,228 @@
+{
+  "id": "bb1c61e3-5329-4516-b269-a44d73cb2702",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "copywriting",
+  "status": "succeeded",
+  "mode": "live",
+  "provider": "pollinations",
+  "model": "gpt-6-luna-classic",
+  "inputHash": "756a6aced7c16d4c312221478f74f35751d5c86930fff72a54921e4d000ee651",
+  "input": {
+    "stage": "copywriting",
+    "opts": {},
+    "campaign": "2026-11-29T13:34:23.699Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": [
+      [
+        "307b38b7-8541-481e-bc54-36b40eff8aea",
+        1,
+        "draft"
+      ],
+      [
+        "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
+        1,
+        "draft"
+      ],
+      [
+        "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
+        1,
+        "draft"
+      ]
+    ]
+  },
+  "output": {
+    "concepts": {
+      "307b38b7-8541-481e-bc54-36b40eff8aea": {
+        "captionId": "71b78082-d90d-4ef0-9f74-b88a348be534",
+        "slides": [
+          {
+            "layout": "hero",
+            "kicker": "Proteini, bez kompliciranja",
+            "headline": "Jedna mjerica. Jednostavna priprema.",
+            "body": "Priprema Just Whey Grass-Fed Protein prema uputi proizvoda.",
+            "ctaText": "",
+            "useProduct": true
+          },
+          {
+            "layout": "checklist",
+            "kicker": "Korak 1",
+            "headline": "Odmjeri jednu mjericu",
+            "body": "1 mjerica (30 g)",
+            "ctaText": "",
+            "useProduct": false
+          },
+          {
+            "layout": "checklist",
+            "kicker": "Korak 2",
+            "headline": "Dodaj vodu",
+            "body": "Pomiješaj s 200–300 ml vode.",
+            "ctaText": "",
+            "useProduct": false
+          },
+          {
+            "layout": "statement",
+            "kicker": "Napomena",
+            "headline": "Vrijednosti ovise o varijanti",
+            "body": "Nutritivne vrijednosti navedene u ovoj objavi odnose se na varijantu bez okusa. Druge varijante mogu imati drukčije vrijednosti.",
+            "ctaText": "",
+            "useProduct": false
+          },
+          {
+            "layout": "product",
+            "kicker": "Proizvod",
+            "headline": "Just Whey Grass-Fed Protein",
+            "body": "Uputa za pripremu: pomiješati 1 mjericu (30 g) s 200–300 ml vode i popiti.",
+            "ctaText": "",
+            "useProduct": true
+          },
+          {
+            "layout": "cta",
+            "kicker": "Za kasnije",
+            "headline": "Spremi ovu objavu",
+            "body": "Priprema, korak po korak.",
+            "ctaText": "Spremi objavu za kasnije",
+            "useProduct": false
+          }
+        ],
+        "claims": [
+          {
+            "text": "Pomiješaj 1 mjericu (30 g) Just Whey Grass-Fed Protein s 200–300 ml vode i popij.",
+            "type": "usage",
+            "sourceIds": [
+              "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+            ],
+            "productId": "69d13fd2-0327-4187-9a1c-18bd550b6ab7"
+          },
+          {
+            "text": "Nutritivne vrijednosti navedene za proizvod odnose se na varijantu bez okusa; druge varijante mogu imati drukčije vrijednosti.",
+            "type": "nutrition",
+            "sourceIds": [
+              "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+            ],
+            "productId": "69d13fd2-0327-4187-9a1c-18bd550b6ab7"
+          },
+          {
+            "text": "Naziv proizvoda je Just Whey Grass-Fed Protein – GymBeam.",
+            "type": "product",
+            "sourceIds": [
+              "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+            ],
+            "productId": "69d13fd2-0327-4187-9a1c-18bd550b6ab7"
+          }
+        ],
+        "promptId": "05ea2ed7-1ce1-46f3-a2ff-64a159a516a4"
+      },
+      "07db3316-ce75-4385-8c2a-7bcd4cbc25a3": {
+        "captionId": "833f4d98-da61-47db-9f4c-3c2b974bb208",
+        "slides": [
+          {
+            "layout": "hero",
+            "kicker": "Pitanje za tvoju rutinu",
+            "headline": "Kako miješaš svoj protein?",
+            "body": "S vodom ili na drugi način? Odaberi u anketi.",
+            "ctaText": "Odgovori u anketi",
+            "useProduct": true
+          },
+          {
+            "layout": "product",
+            "kicker": "Uputa za pripremu",
+            "headline": "Just Whey s vodom",
+            "body": "Pomiješaj 1 mjericu (30 g) s 200–300 ml vode.",
+            "ctaText": "",
+            "useProduct": true
+          },
+          {
+            "layout": "cta",
+            "kicker": "Tvoj red",
+            "headline": "Podijeli svoju rutinu",
+            "body": "Kako ga najčešće pripremaš? Napiši nam u komentaru.",
+            "ctaText": "Komentiraj",
+            "useProduct": false
+          }
+        ],
+        "claims": [
+          {
+            "text": "Uputa za Just Whey Grass-Fed Protein navodi miješanje jedne mjerice od 30 g s 200–300 ml vode.",
+            "type": "usage",
+            "sourceIds": [
+              "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+            ],
+            "productId": "69d13fd2-0327-4187-9a1c-18bd550b6ab7"
+          },
+          {
+            "text": "Proizvod prikazan u kadru je Just Whey Grass-Fed Protein.",
+            "type": "product",
+            "sourceIds": [
+              "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+            ],
+            "productId": "69d13fd2-0327-4187-9a1c-18bd550b6ab7"
+          }
+        ],
+        "promptId": "70396c7f-afa9-4740-ac88-a269966416c8"
+      },
+      "dfa39bcf-126a-4b60-bbfd-89e475fb535c": {
+        "captionId": "209d8c4d-fa1b-4350-bfb6-d9878c283019",
+        "slides": [
+          {
+            "layout": "hero",
+            "kicker": "100% Kreatin - GymBeam",
+            "headline": "Kreatin, jasno i konkretno",
+            "body": "Glavni sastojak: kreatin monohidrat\nMaksimalna dnevna doza: 5 g",
+            "ctaText": "Otvori stranicu proizvoda",
+            "useProduct": true
+          }
+        ],
+        "claims": [
+          {
+            "text": "Naziv proizvoda je 100% Kreatin - GymBeam.",
+            "type": "product",
+            "sourceIds": [
+              "fe04194c-e77c-4848-a3a2-a944c4686f5a"
+            ],
+            "productId": "29d776fd-e6ec-4947-9afc-01259781e126"
+          },
+          {
+            "text": "Glavni sastojak je kreatin monohidrat.",
+            "type": "product",
+            "sourceIds": [
+              "fe04194c-e77c-4848-a3a2-a944c4686f5a"
+            ],
+            "productId": "29d776fd-e6ec-4947-9afc-01259781e126"
+          },
+          {
+            "text": "Maksimalna dnevna doza je 5 g.",
+            "type": "usage",
+            "sourceIds": [
+              "fe04194c-e77c-4848-a3a2-a944c4686f5a"
+            ],
+            "productId": "29d776fd-e6ec-4947-9afc-01259781e126"
+          }
+        ],
+        "promptId": "e30684cf-0a9d-4267-bc3a-ba2fecba0bb4"
+      }
+    }
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [
+    "05ea2ed7-1ce1-46f3-a2ff-64a159a516a4",
+    "70396c7f-afa9-4740-ac88-a269966416c8",
+    "e30684cf-0a9d-4267-bc3a-ba2fecba0bb4"
+  ],
+  "warnings": [],
+  "startedAt": "2026-11-29T13:36:46.141Z",
+  "finishedAt": "2026-11-29T13:38:25.892Z"
+}

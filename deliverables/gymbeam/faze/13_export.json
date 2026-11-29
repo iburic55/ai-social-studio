@@ -1,0 +1,58 @@
+{
+  "id": "33b60ab8-b29a-493c-8fa8-9b2652441dea",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "export",
+  "status": "succeeded",
+  "mode": "deterministic",
+  "provider": "exporter",
+  "model": "zip-v1",
+  "inputHash": "d7ca4a621a9fa24706986626731a25dcf5f19c901a292be1fda269beb26e7269",
+  "input": {
+    "stage": "export",
+    "opts": {},
+    "campaign": "2026-11-29T14:11:14.249Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": [
+      [
+        "307b38b7-8541-481e-bc54-36b40eff8aea",
+        1,
+        "draft"
+      ],
+      [
+        "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
+        1,
+        "draft"
+      ],
+      [
+        "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
+        1,
+        "draft"
+      ]
+    ]
+  },
+  "output": {
+    "exportId": "1c99d0e7-1c8d-4029-94c4-8aaca7b28790",
+    "fileName": "gymbeam-hr-protein-performance-ai-recept--2026-11-29.zip",
+    "sizeBytes": 8161807,
+    "canPublish": false
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [],
+  "warnings": [],
+  "startedAt": "2026-11-29T14:16:57.120Z",
+  "finishedAt": "2026-11-29T14:17:40.417Z"
+}

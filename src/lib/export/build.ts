@@ -76,7 +76,14 @@ export function qaReportDoc(b: CampaignBundle, gate: GateResult) {
   return lines.join("\n");
 }
 
+/** Never ship local filesystem paths (they reveal user names) inside exported artefacts. */
+const redactPaths = (json: string) => json.replace(/(?:[A-Za-z]:)?(?:\\{1,2}|\/)(?:Users|home)(?:\\{1,2}|\/)[^"'\s]+/g, "<lokalna-putanja>");
+
 export function projectJson(b: CampaignBundle, gate?: GateResult) {
+  return redactPaths(projectJsonRaw(b, gate));
+}
+
+function projectJsonRaw(b: CampaignBundle, gate?: GateResult) {
   return JSON.stringify(
     {
       exportedAt: new Date().toISOString(),

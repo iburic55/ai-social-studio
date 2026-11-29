@@ -18,7 +18,7 @@ export async function hordeGenerate(req: ImageRequest, opts: { apiKey?: string; 
   const headers = { "content-type": "application/json", apikey, "Client-Agent": "ai-social-studio:2.0:anonymous" };
   const prompt = req.prompt.replace(/\s+/g, " ").trim().slice(0, 900);
   const body = {
-    prompt: `${prompt} ### text, letters, logo, watermark, product, packaging, bottle, label, deformed, blurry`,
+    prompt: `${prompt} ### person, people, man, woman, face, portrait, body, hands, athlete, text, letters, logo, watermark, product, packaging, bottle, label, deformed, blurry`,
     params: { width: w, height: h, steps: 20, cfg_scale: 6.5, sampler_name: "k_euler_a", n: 1, seed: String([...req.seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 1_000_000) },
     models: opts.models ?? ["ICBINP - I Can't Believe It's Not Photography", "Deliberate", "stable_diffusion"],
     nsfw: false,

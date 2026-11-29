@@ -1,0 +1,65 @@
+{
+  "id": "ce3c36c4-ffea-4f80-8a5a-b7dab1a8d5da",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "image_generation",
+  "status": "succeeded",
+  "mode": "live",
+  "provider": "pollinations",
+  "model": "pollinations-flux",
+  "inputHash": "4a50d4d37979758f3ba3048791994dc94542d51411d56fe710535dd8a2fe2bd1",
+  "input": {
+    "stage": "image_generation",
+    "opts": {},
+    "campaign": "2026-11-29T13:57:35.188Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": [
+      [
+        "307b38b7-8541-481e-bc54-36b40eff8aea",
+        1,
+        "draft"
+      ],
+      [
+        "07db3316-ce75-4385-8c2a-7bcd4cbc25a3",
+        1,
+        "draft"
+      ],
+      [
+        "dfa39bcf-126a-4b60-bbfd-89e475fb535c",
+        1,
+        "draft"
+      ]
+    ]
+  },
+  "output": {
+    "images": [
+      "45b44a96-c2d7-4ae1-b4d6-ebdc7e4a8d8d",
+      "9940af91-6eba-4389-9429-c9f58736e723",
+      "2acd941e-3764-4c71-8c5e-e4218c82adc5"
+    ],
+    "note": "AI pozadine bez proizvoda i teksta; 1/3 proceduralno jer je besplatni servis bio preopterećen — ponovi fazu ili pojedini slajd.",
+    "fallbacks": 1
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [
+    "66ffb293-d6bf-4313-9eb3-37a6643d802c",
+    "6e0f833a-89ff-4532-97bb-b8d29fa81645",
+    "1b6cf65a-1edd-462b-8cac-e6e9a1cbed58"
+  ],
+  "warnings": [],
+  "startedAt": "2026-11-29T14:00:08.540Z",
+  "finishedAt": "2026-11-29T14:03:16.475Z"
+}

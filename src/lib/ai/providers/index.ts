@@ -5,7 +5,7 @@ import { OpenAICompatTextProvider } from "./openai-compat";
 import { OpenAIImageProvider } from "./openai-image";
 import { PollinationsImageProvider } from "./pollinations-image";
 import { recordUsage } from "@/lib/usage";
-import { ProviderError, type ImageProvider, type TextProvider } from "./types";
+import { ProviderError, type ImageProvider, type TextProvider, type TextRequest, type TextResult } from "./types";
 
 function trackText(p: TextProvider): TextProvider {
   return {
@@ -47,20 +47,59 @@ function trackImage(p: ImageProvider): ImageProvider {
 
 export type Providers = { text: TextProvider; image: ImageProvider };
 
+/**
+ * Fallback chain: try each provider in order; move on when one is overloaded / rate-limited /
+ * unreachable (after its own retries). The result records which model actually served it.
+ */
+class ChainTextProvider implements TextProvider {
+  readonly mode = "live" as const;
+  constructor(private readonly chain: TextProvider[]) {}
+  get name() {
+    return this.chain[0].name;
+  }
+  get model() {
+    return this.chain[0].model;
+  }
+  async generate<T>(req: TextRequest<T>): Promise<TextResult<T>> {
+    let last: unknown;
+    for (const [i, p] of this.chain.entries()) {
+      try {
+        const r = await p.generate(req);
+        return i === 0 ? r : { ...r, servedBy: `${p.name}:${r.model} (rezerva)`, model: `${p.name}/${r.model}` };
+      } catch (err) {
+        last = err;
+        const pe = err instanceof ProviderError ? err : null;
+        // only fail over on capacity / network problems — not on invalid output or refusals
+        if (!pe || !["rate_limit", "server", "network", "auth"].includes(pe.kind)) throw err;
+      }
+    }
+    throw last;
+  }
+}
+
 export function resolveTextProvider(): TextProvider {
   const env = serverEnv();
   switch (env.textProvider) {
     case "anthropic":
       return trackText(new AnthropicTextProvider(env.anthropicKey, env.anthropicModel, env.anthropicEffort));
     case "gemini":
-      return new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: env.geminiModel });
+      return new ChainTextProvider([
+        new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: env.geminiModel, timeoutMs: 30_000 }),
+        new OpenAICompatTextProvider({ name: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", apiKey: env.geminiKey, model: "gemini-flash-lite-latest", timeoutMs: 60_000 }),
+        ...(env.groqKey ? [new OpenAICompatTextProvider({ name: "groq", baseUrl: "https://api.groq.com/openai/v1", apiKey: env.groqKey, model: env.groqModel, timeoutMs: 60_000 })] : []),
+        pollinationsText(env),
+      ]);
     case "groq":
-      return new OpenAICompatTextProvider({ name: "groq", baseUrl: "https://api.groq.com/openai/v1", apiKey: env.groqKey, model: env.groqModel });
+      return new ChainTextProvider([new OpenAICompatTextProvider({ name: "groq", baseUrl: "https://api.groq.com/openai/v1", apiKey: env.groqKey, model: env.groqModel, timeoutMs: 60_000 }), pollinationsText(env)]);
     case "pollinations":
-      return new OpenAICompatTextProvider({ name: "pollinations", baseUrl: "https://text.pollinations.ai/openai", apiKey: env.pollinationsKey || undefined, model: env.pollinationsModel, timeoutMs: 240_000, maxPromptChars: env.pollinationsKey ? 120_000 : 15_500, minIntervalMs: env.pollinationsKey ? 0 : 46_000 });
+      return pollinationsText(env);
     default:
       return new MockTextProvider();
   }
+}
+
+function pollinationsText(env: ReturnType<typeof serverEnv>) {
+  return new OpenAICompatTextProvider({ name: "pollinations", baseUrl: "https://text.pollinations.ai/openai", apiKey: env.pollinationsKey || undefined, model: env.pollinationsModel, timeoutMs: 240_000, maxPromptChars: env.pollinationsKey ? 120_000 : 15_500, minIntervalMs: env.pollinationsKey ? 0 : 46_000 });
 }
 
 export function resolveImageProvider(): ImageProvider {

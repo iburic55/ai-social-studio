@@ -1,0 +1,1711 @@
+[
+  {
+    "product": {
+      "id": "69d13fd2-0327-4187-9a1c-18bd550b6ab7",
+      "brandId": "6f297c34-a195-4e2e-bd27-79b8eb7e9035",
+      "name": "Just Whey Grass-Fed Protein – GymBeam",
+      "url": "https://gymbeam.hr/protein-just-whey-gymbeam.html",
+      "sku": "28324",
+      "selectedVariantSku": "115111",
+      "selectedVariantName": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - gourmet vanilla",
+      "ean": "8586028593233",
+      "description": "Just Whey je protein sirutke iz mlijeka krava hranjenih travom, proizveden u Njemačkoj. Najmanje 22 g bjelančevina i 6,5 g BCAA po dozi, enzimi DigeZyme® i mikronutrijenti. Laboratorijski ispitan.",
+      "composition": "Membranski ultrafiltrirani grass fed koncentrat sirutke, izolat i hidrolizat razgrađen enzimima 99 %, magnezij, cink, vitamin E, vitamin B6, probavni enzimi DigeZyme® i bromelain.",
+      "usage": "Pomiješajte 1 mjericu (30 g) proteina s 200–300 ml vode i popijte. Uzimajte 1–3× dnevno za nadopunu unosa bjelančevina u bilo koje doba dana.",
+      "servingSize": "30 g",
+      "nutrition": [
+        {
+          "nutrient": "Energetska vrijednost",
+          "per100g": "1521 kJ / 360 kcal",
+          "perServing": "457 kJ / 108 kcal",
+          "perDailyDose": "1371 kJ / 324 kcal",
+          "rdi": "16 %"
+        },
+        {
+          "nutrient": "Masti",
+          "per100g": "5.3 g",
+          "perServing": "1.6 g",
+          "perDailyDose": "4.8 g",
+          "rdi": "7 %"
+        },
+        {
+          "nutrient": "od kojih zasićene masne kiseline",
+          "per100g": "3.4 g",
+          "perServing": "1 g",
+          "perDailyDose": "3 g",
+          "rdi": "15 %"
+        },
+        {
+          "nutrient": "Ugljikohidrati",
+          "per100g": "5.7 g",
+          "perServing": "1.7 g",
+          "perDailyDose": "5.1 g",
+          "rdi": "2 %"
+        },
+        {
+          "nutrient": "od kojih šećeri",
+          "per100g": "5.4 g",
+          "perServing": "1.6 g",
+          "perDailyDose": "4.9 g",
+          "rdi": "6 %"
+        },
+        {
+          "nutrient": "Proteini",
+          "per100g": "74 g",
+          "perServing": "22 g",
+          "perDailyDose": "67 g",
+          "rdi": "134 %"
+        },
+        {
+          "nutrient": "Sol",
+          "per100g": "0.37 g",
+          "perServing": "0.11 g",
+          "perDailyDose": "0.33 g",
+          "rdi": "6 %"
+        },
+        {
+          "nutrient": "Vitamin B6",
+          "per100g": "6.2 mg",
+          "perServing": "1.9 mg",
+          "perDailyDose": "5.6 mg",
+          "rdi": "400 %"
+        },
+        {
+          "nutrient": "Vitamin E",
+          "per100g": "40 mg",
+          "perServing": "12 mg",
+          "perDailyDose": "36 mg",
+          "rdi": "300 %"
+        },
+        {
+          "nutrient": "Kalcij",
+          "per100g": "447 mg",
+          "perServing": "134 mg",
+          "perDailyDose": "402 mg",
+          "rdi": "50 %"
+        },
+        {
+          "nutrient": "Magnezij",
+          "per100g": "62.6 mg",
+          "perServing": "18.8 mg",
+          "perDailyDose": "56.3 mg",
+          "rdi": "15 %"
+        },
+        {
+          "nutrient": "Cink",
+          "per100g": "17 mg",
+          "perServing": "5 mg",
+          "perDailyDose": "15 mg",
+          "rdi": "150 %"
+        },
+        {
+          "nutrient": "Kalij",
+          "per100g": "466 mg",
+          "perServing": "140 mg",
+          "perDailyDose": "419 mg",
+          "rdi": "21 %"
+        },
+        {
+          "nutrient": "Fosfor",
+          "per100g": "279 mg",
+          "perServing": "84 mg",
+          "perDailyDose": "251 mg",
+          "rdi": "36 %"
+        },
+        {
+          "nutrient": "Bromelain",
+          "per100g": "167 mg",
+          "perServing": "50 mg",
+          "perDailyDose": "150 mg",
+          "rdi": "-"
+        },
+        {
+          "nutrient": "DigeZyme®",
+          "per100g": "267 mg",
+          "perServing": "80 mg",
+          "perDailyDose": "240 mg",
+          "rdi": "-"
+        }
+      ],
+      "nutritionScope": "Vrijednosti iz JSON-LD podataka stranice za varijantu \"Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - bez okusa\" (EAN 8586028125588). Druge varijante/okusi mogu imati drukčije vrijednosti.",
+      "variants": [
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - bez okusa",
+          "sku": "115912",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8586028125588"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - bez okusa",
+          "sku": "115915",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8586028125595"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - bijela čokolada - kokos",
+          "sku": "121465",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028778210"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - cookies & cream",
+          "sku": "121471",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028778203"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - vanilija - sladoled",
+          "sku": "121477",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028778197"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - banana",
+          "sku": "121483",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028778296"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - čokoladni milkshake",
+          "sku": "121489",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028778272"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - bez okusa",
+          "sku": "121495",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028771440"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 500 g - slani karamel",
+          "sku": "121501",
+          "price": 26.95,
+          "currency": "EUR",
+          "ean": "8586028778227"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - vanilija - sladoled",
+          "sku": "28336",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8588007130033"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - čokoladni milkshake",
+          "sku": "28337",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8588007130026"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - bijela čokolada - kokos",
+          "sku": "28780",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8588007130804"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - čokoladni milkshake",
+          "sku": "32686",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8588007709468"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - vanilija - sladoled",
+          "sku": "32692",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8588007709475"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - bijela čokolada - kokos",
+          "sku": "32695",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8588007709451"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - slani karamel",
+          "sku": "53017",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8586022213847"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - slani karamel",
+          "sku": "53020",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8586022213854"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - borovnica jogurt",
+          "sku": "57769",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8586022214844"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - borovnica jogurt",
+          "sku": "57772",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8586022214851"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - banana",
+          "sku": "91717",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8586025953177"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - banana",
+          "sku": "91720",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8586025953184"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - cookies & cream",
+          "sku": "105016",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8586027395609"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - cookies & cream",
+          "sku": "105019",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8586027395616"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - gourmet vanilla",
+          "sku": "115111",
+          "price": 39.95,
+          "currency": "EUR",
+          "ean": "8586028593233"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 2000 g - gourmet vanilla",
+          "sku": "115114",
+          "price": 73.95,
+          "currency": "EUR",
+          "ean": "8586028593240"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - čokoladni milkshake",
+          "sku": "42850",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8588007275963"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - vanilija - sladoled",
+          "sku": "42853",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586022211454"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - bijela čokolada - kokos",
+          "sku": "42856",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8588007275956"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - bez okusa",
+          "sku": "42859",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586022211461"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - slani karamel",
+          "sku": "54019",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586022214479"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - borovnica jogurt",
+          "sku": "93544",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586022219559"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - banana",
+          "sku": "96871",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586026393675"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - cookies & cream",
+          "sku": "108805",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586028123461"
+        },
+        {
+          "name": "Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 30 g - gourmet vanilla",
+          "sku": "118411",
+          "price": 1.95,
+          "currency": "EUR",
+          "ean": "8586028598016"
+        }
+      ],
+      "price": {
+        "amount": 39.95,
+        "currency": "EUR",
+        "checkedAt": "2026-11-29T13:19:13.687Z",
+        "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+      },
+      "officialImageUrls": [
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/b/z/bzet.jpg",
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/e/v/evg.jpg",
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/g/h/ghbe.jpg",
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/t/z/tzm.jpg"
+      ],
+      "facts": [
+        {
+          "key": "name",
+          "label": "Naziv",
+          "value": "Just Whey Grass-Fed Protein – GymBeam",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.name"
+        },
+        {
+          "key": "sku",
+          "label": "SKU (matični)",
+          "value": "28324",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.sku"
+        },
+        {
+          "key": "hs_tarifni_broj",
+          "label": "HS tarifni broj",
+          "value": "21069098: --- Ostatné",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ean",
+          "label": "EAN",
+          "value": "8586028125588",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "netto_tezina",
+          "label": "Netto Težina",
+          "value": "1.00 kg",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bruto_tezina",
+          "label": "Bruto težina",
+          "value": "1.13 kg",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "duzina",
+          "label": "Dužina",
+          "value": "14.70 cm",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "sirina",
+          "label": "Širina",
+          "value": "14.70 cm",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "visina",
+          "label": "Visina",
+          "value": "21.90 cm",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "broj_komada_po_paketu",
+          "label": "Broj komada po paketu",
+          "value": "1 kom.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "broj_komada_po_paleti",
+          "label": "Broj komada po paleti",
+          "value": "315 kom.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "proizvodac",
+          "label": "Proizvođač",
+          "value": "GymBeam Retail",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_proizvoda",
+          "label": "Vrsta proizvoda",
+          "value": "hrana za posebne prehrambene potrebe",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "glavna_kategorija",
+          "label": "Glavna kategorija",
+          "value": "Proteinski koncentrati",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "oblik",
+          "label": "Oblik",
+          "value": "u prahu",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "mjesavina",
+          "label": "Mješavina",
+          "value": "mješavina",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "velicina_doze",
+          "label": "Veličina doze",
+          "value": "30 g",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_plasticnog_pakiranja",
+          "label": "Bez plastičnog pakiranja",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "izvor_proteina",
+          "label": "Izvor proteina",
+          "value": "sirutka",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "metoda_obrade_proteina",
+          "label": "Metoda obrade proteina",
+          "value": "koncentrat",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "veganski",
+          "label": "Veganski",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vegetarijanski",
+          "label": "Vegetarijanski",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_glutena",
+          "label": "Bez glutena",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_laktoze",
+          "label": "Bez laktoze",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bio",
+          "label": "BIO",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_gmo",
+          "label": "Bez GMO",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_umjetnih_zasladivaca",
+          "label": "Bez umjetnih zaslađivača",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ocjena_prodajne_uspjesnosti",
+          "label": "Ocjena prodajne uspješnosti",
+          "value": "#1 u kategoriji Proteini, #1 u kategoriji Proteini za masu, #1 u kategoriji Proteini prema namjeni, #1 u kategoriji Pokloni, #1 u kategoriji Whey protein sirutke",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "marketing_composition",
+          "label": "Marketing Composition",
+          "value": "Membranski ultrafiltrirani grass fed koncentrat sirutke, izolat i hidrolizat razgrađen enzimima 99 %, magnezij, cink, vitamin E, vitamin B6, probavni enzimi DigeZyme® i bromelain.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "nije_pogodno_za_djecu_trudnice_i_dojilje",
+          "label": "Nije pogodno za djecu, trudnice i dojilje.",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "proizvod_nije_namijenjen_djeci_trudnice_i_dojilje_trebaju_se_posavjetovati_s_lijecnikom_o_uzimanju_proizvoda",
+          "label": "Proizvod nije namijenjen djeci. Trudnice i dojilje trebaju se posavjetovati s liječnikom o uzimanju proizvoda.",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "laboratorijski_testirano",
+          "label": "Laboratorijski testirano",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "pogodno_za_kombinovanje_sa",
+          "label": "Pogodno za kombinovanje sa",
+          "value": "carbohydrates, Kreatin, Omega-3, Magnezij",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "sadrzi_stimulanse",
+          "label": "Sadrži stimulanse",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "secera_po_dozi_g",
+          "label": "Šećera po dozi (g)",
+          "value": "1.800000",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "proteina_po_dozi_g",
+          "label": "Proteina po dozi (g)",
+          "value": "22.8",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "standardizirani_ekstrakt",
+          "label": "Standardizirani ekstrakt",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "podrijetlo_aktivne_tvari",
+          "label": "Podrijetlo aktivne tvari",
+          "value": "Životinjski",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_laboratorijskog_ispitivanja",
+          "label": "Vrsta laboratorijskog ispitivanja",
+          "value": "Mikrobiologija, Teški metali",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "neovisno_ispitano_od_trece_strane",
+          "label": "Neovisno ispitano (od treće strane)",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "zemlja_testiranja",
+          "label": "Zemlja testiranja",
+          "value": "Germany",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "uvjeti_skladistenja",
+          "label": "Uvjeti skladištenja",
+          "value": "Čuvati na suhom mjestu, zaštićeno od izravne sunčeve svjetlosti, na sobnoj temperaturi.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "primarni_cilj",
+          "label": "Primarni cilj",
+          "value": "Rast mišićne mase",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "prikladno_za_putovanja",
+          "label": "Prikladno za putovanja",
+          "value": "Da",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_sporta_aktivnosti",
+          "label": "Vrsta sporta / aktivnosti",
+          "value": "Trening snage",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ciljna_skupina",
+          "label": "Ciljna skupina",
+          "value": "Unisex",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "preporucena_dnevna_doza",
+          "label": "Preporučena dnevna doza",
+          "value": "1-3",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "broj_dana_koristenja_po_pakiranju",
+          "label": "Broj dana korištenja po pakiranju",
+          "value": "11-66",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_secera",
+          "label": "Bez šećera",
+          "value": "Ne",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_sadrzaja_sastojci",
+          "label": "Bez sadržaja (sastojci)",
+          "value": "gluten free, no added sugar, aspartame free, Bez kofeina, stimulant free, gelatin free, palm oil free, egg free, peanut free, nut free, Bez soje",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "podrijetlo_zivotinjskih_sastojaka",
+          "label": "Podrijetlo životinjskih sastojaka",
+          "value": "Hranjeni travom, Uzgojeno na pašnjaku",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "dimenzije_proizvoda",
+          "label": "Dimenzije proizvoda",
+          "value": "14.7 × 14.7 × 21.9 cm",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "dobna_skupina",
+          "label": "Dobna skupina",
+          "value": "Nije namijenjeno djeci",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "nacin_pripreme",
+          "label": "Način pripreme",
+          "value": "Miješati s vodom, Miješati s mlijekom, Protresti",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "maksimalna_dnevna_doza",
+          "label": "Maksimalna dnevna doza",
+          "value": "90 g",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "etikete_proizvoda",
+          "label": "Etikete proizvoda",
+          "value": "POKLON",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "upotreba",
+          "label": "Upotreba",
+          "value": "Pomiješajte 1 mjericu (30 g) proteina s 200–300 ml vode i popijte. Uzimajte 1–3× dnevno za nadopunu unosa bjelančevina u bilo koje doba dana.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "jedinica_aktivne_tvari",
+          "label": "Jedinica aktivne tvari",
+          "value": "g",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_proteina",
+          "label": "Vrsta proteina",
+          "value": "whey_blend",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "glavni_sastojak",
+          "label": "Glavni sastojak",
+          "value": "Sirutka",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "oblik_aktivne_tvari",
+          "label": "Oblik aktivne tvari",
+          "value": "Koncentrat",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "last_redesign",
+          "label": "Last Redesign",
+          "value": "21. velj 2026.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "sekundarni_ciljevi",
+          "label": "Sekundarni ciljevi",
+          "value": "Oporavak",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "kada_koristiti",
+          "label": "Kada koristiti",
+          "value": "Nakon treninga, U bilo koje vrijeme",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "oblik_proizvoda",
+          "label": "Oblik proizvoda",
+          "value": "Prah",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "glavna_kategorija",
+          "label": "Glavna kategorija",
+          "value": "Proteinski koncentrati",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ostale_kategorije",
+          "label": "Ostale kategorije",
+          "value": "Proteini, Proteini za masu, Whey protein sirutke, Proteinski izolati, Pokloni, Višekomponentni proteini sirutke, Pokloni za cijelu obitelj, Black Friday, Bestselleri",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "description",
+          "label": "Opis",
+          "value": "Just Whey je protein sirutke iz mlijeka krava hranjenih travom, proizveden u Njemačkoj. Najmanje 22 g bjelančevina i 6,5 g BCAA po dozi, enzimi DigeZyme® i mikronutrijenti. Laboratorijski ispitan.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD Product.description"
+        },
+        {
+          "key": "faq_1",
+          "label": "FAQ: Koliko proteina sadrži jedna mjerica proizvoda Just Whey?",
+          "value": "Svaka mjerica od 30 g proizvoda Just Whey Grass-Fed Protein – GymBeam pruža 22,5 g proteina. Ova veličina serviranja osmišljena je za učinkovitu nadopunu Vašeg dnevnog unosa proteina. Formula je višekomponentna mješavina koja kombinira koncentrat, izolat i hidrolizat proteina sirutke. Maksimalna preporučena dnevna doza je 90 g, što odgovara trima mjericama.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_2",
+          "label": "FAQ: Koje su prednosti whey proteina od krava s pašne ispaše?",
+          "value": "Just Whey Grass-Fed Protein – GymBeam formuliran je s proteinom sirutke dobivenim od krava s pašne ispaše. Proizvod kombinira tri vrste proteina sirutke – koncentrat, izolat i hidrolizat – i obrađuje se pomoću membranske ultrafiltracije. Svako serviranje pruža 22,5 g proteina i obogaćeno je mješavinom DigeZyme® od šest probavnih enzima. Formula također uključuje cink, magnezij te vitamine B6 i E kako bi se nadopunio njezin nutritivni profil.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_3",
+          "label": "FAQ: Koliko vode ili mlijeka trebam koristiti za miješanje jedne mjerice proizvoda Just Whey?",
+          "value": "Za pripremu proizvoda Just Whey Grass-Fed Protein – GymBeam, pomiješajte jednu mjericu od 30 g s 200 – 300 ml vode. Možete ga pomiješati i s mlijekom za kremastiju teksturu. Dobro protresite kako biste osigurali glatku konzistenciju. Ova količina tekućine preporučuje se za postizanje željenog okusa i teksture proteinskog shakea.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_4",
+          "label": "FAQ: Dolazi li Just Whey protein s mjericom?",
+          "value": "Just Whey Grass-Fed Protein – GymBeam uključuje mjericu kako bi se osiguralo točno mjerenje preporučenog serviranja od 30 g. Korištenje priložene mjerice pomaže Vam da dosljedno pripremate svoj shake s 22,5 g proteina po serviranju, kako je navedeno u nutritivnim informacijama. Uvijek provjerite unutar pakiranja jer se mjerica može slegnuti tijekom transporta.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_5",
+          "label": "FAQ: Koji su glavni sastojci u proizvodu Just Whey Grass-Fed Protein?",
+          "value": "Glavne komponente proizvoda Just Whey Grass-Fed Protein – GymBeam su mješavina koncentrata, izolata i hidrolizata proteina sirutke, svi dobiveni iz mlijeka krava s pašne ispaše. Formula je poboljšana kompleksom probavnih enzima DigeZyme®, bromelainom, esencijalnim mineralima poput cinka i magnezija te vitaminima E i B6. Također se koriste sladila poput sukraloze i steviol glikozida.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_6",
+          "label": "FAQ: Može li Just Whey pomoći pri mršavljenju?",
+          "value": "Jedno serviranje proizvoda Just Whey Grass-Fed Protein – GymBeam sadrži 22,5 g proteina i 2,2 g šećera. Protein je važan makronutrijent za uravnoteženu prehranu. Ovaj proizvod je primarno formuliran za dobivanje mišićne mase i oporavak te nije zamjena za raznoliku prehranu. Svaki plan za kontrolu tjelesne težine trebao bi biti sveobuhvatan, uključujući i prehranu i vježbanje.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_7",
+          "label": "FAQ: Zašto protein sirutke može uzrokovati osjećaj težine ili nadutosti?",
+          "value": "Just Whey Grass-Fed Protein – GymBeam sadrži mješavinu proteina sirutke i nije proizvod bez laktoze, što može biti čimbenik probavne osjetljivosti kod nekih pojedinaca. Za podršku probavi, formula je poboljšana s DigeZyme®, patentiranim kompleksom probavnih enzima koji uključuje laktazu. Iako je ovaj dodatak namijenjen poboljšanju tolerancije, individualne reakcije mogu varirati. Za bilo kakvu trajnu nelagodu, posavjetujte se sa svojim liječnikom ili nutricionistom.",
+          "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+          "locator": "JSON-LD FAQPage"
+        }
+      ],
+      "conflicts": [
+        {
+          "key": "protein_per_serving",
+          "label": "Proteini po porciji",
+          "values": [
+            {
+              "value": "22 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "Nutritivna tablica (Proteini, po porciji)"
+            },
+            {
+              "value": "22.8 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "JSON-LD svojstvo \"Proteina po dozi (g)\""
+            },
+            {
+              "value": "22 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "Opis proizvoda"
+            },
+            {
+              "value": "22.5 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "FAQ: Koliko proteina sadrži jedna mjerica proizvoda Just Whey?"
+            },
+            {
+              "value": "22.5 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "FAQ: Koje su prednosti whey proteina od krava s pašne ispaše?"
+            },
+            {
+              "value": "22.5 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "FAQ: Dolazi li Just Whey protein s mjericom?"
+            },
+            {
+              "value": "22.5 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "FAQ: Može li Just Whey pomoći pri mršavljenju?"
+            }
+          ],
+          "note": "Službeni izvori navode različite vrijednosti. Ne koristiti broj u objavi dok brend ne potvrdi točnu vrijednost s etikete."
+        },
+        {
+          "key": "sugar_per_serving",
+          "label": "Šećeri po porciji",
+          "values": [
+            {
+              "value": "1.6 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "Nutritivna tablica (od kojih šećeri, po porciji)"
+            },
+            {
+              "value": "1.8 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "JSON-LD svojstvo \"Šećera po dozi (g)\""
+            },
+            {
+              "value": "2.2 g",
+              "sourceId": "c41a2851-1011-449e-8f2b-2f0bb3e7379f",
+              "locator": "FAQ: Može li Just Whey pomoći pri mršavljenju?"
+            }
+          ],
+          "note": "Službeni izvori navode različite vrijednosti. Ne koristiti broj u objavi dok brend ne potvrdi točnu vrijednost s etikete."
+        }
+      ],
+      "researchStatus": "researched",
+      "researchedAt": "2026-11-29T13:19:13.687Z",
+      "sourceIds": [
+        "c41a2851-1011-449e-8f2b-2f0bb3e7379f"
+      ],
+      "createdAt": "2026-11-29T13:19:13.568Z",
+      "updatedAt": "2026-11-29T13:19:14.089Z"
+    },
+    "research": {
+      "productId": "69d13fd2-0327-4187-9a1c-18bd550b6ab7",
+      "status": "researched",
+      "facts": 75,
+      "conflicts": 2,
+      "warnings": [
+        "\"Just Whey Grass-Fed Protein\": Nutritivne vrijednosti na stranici odnose se na varijantu \"Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - bez okusa\", ne na odabranu \"Just Whey protein sirutke iz mlijeka krava s pašnjaka – GymBeam 1000 g - gourmet vanilla\". Provjeri etiketu odabrane varijante.",
+        "\"Just Whey Grass-Fed Protein\": konflikt podataka — Proteini po porciji: 22 g / 22.8 g / 22 g / 22.5 g / 22.5 g / 22.5 g / 22.5 g",
+        "\"Just Whey Grass-Fed Protein\": konflikt podataka — Šećeri po porciji: 1.6 g / 1.8 g / 2.2 g",
+        "\"Just Whey Grass-Fed Protein\": nema službenog packshota. Odaberi službenu sliku koja odgovara varijanti."
+      ]
+    },
+    "packshot": "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/j/u/just_whey_1_kg_gymbeam.png",
+    "asset": "0010a5fd-03e1-47c6-b1ff-42e74aa97790"
+  },
+  {
+    "product": {
+      "id": "29d776fd-e6ec-4947-9afc-01259781e126",
+      "brandId": "6f297c34-a195-4e2e-bd27-79b8eb7e9035",
+      "name": "100% Kreatin - GymBeam",
+      "url": "https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html",
+      "sku": "3885",
+      "selectedVariantSku": "110722",
+      "selectedVariantName": "100% Kreatin Monohidrat - GymBeam 1000 g - bez okusa",
+      "ean": "8586028126011",
+      "description": "100% Kreatin monohidrat učinkovit je dodatak za povećanje fizičke izvedbe. Omogućit će vam da trenirate intenzivno, napravite više ponavljanja ili dulje sprintate.",
+      "composition": "100% Mikronizirani kreatin monohidrat.",
+      "usage": "",
+      "servingSize": "5 g",
+      "nutrition": [
+        {
+          "nutrient": "Kreatin monohidrat",
+          "per100g": "",
+          "perServing": "",
+          "perDailyDose": "5 g",
+          "rdi": ""
+        }
+      ],
+      "nutritionScope": "Vrijednosti iz JSON-LD podataka stranice za varijantu \"100% Kreatin Monohidrat - GymBeam 1000 g - bez okusa\" (EAN 8586028126011). Druge varijante/okusi mogu imati drukčije vrijednosti.",
+      "variants": [
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 1000 g - bez okusa",
+          "sku": "110722",
+          "price": 19.8,
+          "currency": "EUR",
+          "ean": "8586028126011"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 250 g - bez okusa",
+          "sku": "110725",
+          "price": 9.5,
+          "currency": "EUR",
+          "ean": "8586028125991"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 500 g - bez okusa",
+          "sku": "110728",
+          "price": 15.95,
+          "currency": "EUR",
+          "ean": "8586028126004"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 750 g - bez okusa",
+          "sku": "113923",
+          "price": 18.75,
+          "currency": "EUR",
+          "ean": "8586028135990"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 1000 g - limun - limeta",
+          "sku": "118786",
+          "price": 19.8,
+          "currency": "EUR",
+          "ean": "8586028763896"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 1000 g - mango - marakuja",
+          "sku": "118789",
+          "price": 19.8,
+          "currency": "EUR",
+          "ean": "8586028763841"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 1500 g - zelena jabuka",
+          "sku": "118792",
+          "price": 28.9,
+          "currency": "EUR",
+          "ean": "8586028763780"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 1500 g - limun - limeta",
+          "sku": "118795",
+          "price": 28.9,
+          "currency": "EUR",
+          "ean": "8586028763902"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 1500 g - mango - marakuja",
+          "sku": "118798",
+          "price": 28.9,
+          "currency": "EUR",
+          "ean": "8586028763858"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 250 g - zelena jabuka",
+          "sku": "118801",
+          "price": 9.5,
+          "currency": "EUR",
+          "ean": "8586028763742"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 250 g - limun - limeta",
+          "sku": "118804",
+          "price": 9.5,
+          "currency": "EUR",
+          "ean": "8586028763865"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 250 g - mango - marakuja",
+          "sku": "118807",
+          "price": 9.5,
+          "currency": "EUR",
+          "ean": "8586028763810"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 500 g - zelena jabuka",
+          "sku": "118810",
+          "price": 15.95,
+          "currency": "EUR",
+          "ean": "8586028763759"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 500 g - limun - limeta",
+          "sku": "118813",
+          "price": 15.95,
+          "currency": "EUR",
+          "ean": "8586028763872"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 500 g - mango - marakuja",
+          "sku": "118816",
+          "price": 15.95,
+          "currency": "EUR",
+          "ean": "8586028763827"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 750 g - zelena jabuka",
+          "sku": "118819",
+          "price": 18.75,
+          "currency": "EUR",
+          "ean": "8586028763766"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 750 g - limun - limeta",
+          "sku": "118822",
+          "price": 18.75,
+          "currency": "EUR",
+          "ean": "8586028763889"
+        },
+        {
+          "name": "100% Kreatin Monohidrat - GymBeam 750 g - mango - marakuja",
+          "sku": "118825",
+          "price": 18.75,
+          "currency": "EUR",
+          "ean": "8586028763834"
+        },
+        {
+          "name": "Kreatin monohidrat - GymBeam 500 g - zelena jabuka",
+          "sku": "124311",
+          "price": 17.95,
+          "currency": "EUR",
+          "ean": "8586028772263"
+        },
+        {
+          "name": "Kreatin monohidrat - GymBeam 500 g - mango-marakuja",
+          "sku": "124316",
+          "price": 17.95,
+          "currency": "EUR",
+          "ean": "8586028772270"
+        },
+        {
+          "name": "Kreatin monohidrat - GymBeam 500 g - limun-limeta",
+          "sku": "124321",
+          "price": 17.95,
+          "currency": "EUR",
+          "ean": "8586028772256"
+        }
+      ],
+      "price": {
+        "amount": 19.8,
+        "currency": "EUR",
+        "checkedAt": "2026-11-29T13:19:14.370Z",
+        "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a"
+      },
+      "officialImageUrls": [
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/f/d/fdjdsj.jpg",
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/k/m/km1500g.jpg",
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/k/m/km750g.jpg",
+        "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/k/m/km1000g.jpg"
+      ],
+      "facts": [
+        {
+          "key": "name",
+          "label": "Naziv",
+          "value": "100% Kreatin - GymBeam",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.name"
+        },
+        {
+          "key": "sku",
+          "label": "SKU (matični)",
+          "value": "3885",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.sku"
+        },
+        {
+          "key": "hs_tarifni_broj",
+          "label": "HS tarifni broj",
+          "value": "29252900: -- Ostatné",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ean",
+          "label": "EAN",
+          "value": "8586028126011",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "netto_tezina",
+          "label": "Netto Težina",
+          "value": "1.00 kg",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bruto_tezina",
+          "label": "Bruto težina",
+          "value": "1.03 kg",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "duzina",
+          "label": "Dužina",
+          "value": "11.00 cm",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "sirina",
+          "label": "Širina",
+          "value": "23.50 cm",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "visina",
+          "label": "Visina",
+          "value": "33.50 cm",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "proizvodac",
+          "label": "Proizvođač",
+          "value": "GymBeam",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "distributer",
+          "label": "Distributer",
+          "value": "GymBeam Germany GmbH, Heinrich-Horten-Straße 22",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_proizvoda",
+          "label": "Vrsta proizvoda",
+          "value": "dodatak prehrani",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "glavna_kategorija",
+          "label": "Glavna kategorija",
+          "value": "Kreatin Monohidrat",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "oblik",
+          "label": "Oblik",
+          "value": "u prahu",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "mjesavina",
+          "label": "Mješavina",
+          "value": "čisti oblik",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "aroma",
+          "label": "Aroma",
+          "value": "bez okusa",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "velicina_doze",
+          "label": "Veličina doze",
+          "value": "5 g",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_plasticnog_pakiranja",
+          "label": "Bez plastičnog pakiranja",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "veganski",
+          "label": "Veganski",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vegetarijanski",
+          "label": "Vegetarijanski",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_glutena",
+          "label": "Bez glutena",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_laktoze",
+          "label": "Bez laktoze",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bio",
+          "label": "BIO",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_gmo",
+          "label": "Bez GMO",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_umjetnih_zasladivaca",
+          "label": "Bez umjetnih zaslađivača",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ocjena_prodajne_uspjesnosti",
+          "label": "Ocjena prodajne uspješnosti",
+          "value": "#1 u kategoriji Kreatin, #1 u kategoriji Bestselleri, #1 u kategoriji Top ponude, #1 u kategoriji Kreatin Monohidrat, #2 u kategoriji Suplementi",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "marketing_composition",
+          "label": "Marketing Composition",
+          "value": "100% Mikronizirani kreatin monohidrat.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "etikete_proizvoda",
+          "label": "Etikete proizvoda",
+          "value": "Odlična ponuda, Vegan, SALE_LABEL, made_in_germany",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "nije_pogodno_za_djecu_trudnice_i_dojilje",
+          "label": "Nije pogodno za djecu, trudnice i dojilje.",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "proizvod_nije_namijenjen_djeci_trudnice_i_dojilje_trebaju_se_posavjetovati_s_lijecnikom_o_uzimanju_proizvoda",
+          "label": "Proizvod nije namijenjen djeci. Trudnice i dojilje trebaju se posavjetovati s liječnikom o uzimanju proizvoda.",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "jedinica_aktivne_tvari",
+          "label": "Jedinica aktivne tvari",
+          "value": "g",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "laboratorijski_testirano",
+          "label": "Laboratorijski testirano",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "pogodno_za_kombinovanje_sa",
+          "label": "Pogodno za kombinovanje sa",
+          "value": "carbohydrates, Elektroliti, Omega-3, Magnezij",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "sadrzi_stimulanse",
+          "label": "Sadrži stimulanse",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "kolicina_aktivne_tvari_po_dnevnoj_dozi",
+          "label": "Količina aktivne tvari po dnevnoj dozi",
+          "value": "5",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "standardizirani_ekstrakt",
+          "label": "Standardizirani ekstrakt",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "podrijetlo_aktivne_tvari",
+          "label": "Podrijetlo aktivne tvari",
+          "value": "Sintetički",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_laboratorijskog_ispitivanja",
+          "label": "Vrsta laboratorijskog ispitivanja",
+          "value": "Mikrobiologija, Teški metali, Sadržaj aktivnih tvari",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "neovisno_ispitano_od_trece_strane",
+          "label": "Neovisno ispitano (od treće strane)",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_certifikata",
+          "label": "Vrsta certifikata",
+          "value": "IFS",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "zemlja_testiranja",
+          "label": "Zemlja testiranja",
+          "value": "Germany",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "uvjeti_skladistenja",
+          "label": "Uvjeti skladištenja",
+          "value": "Čuvati na suhom mjestu, zaštićeno od izravne sunčeve svjetlosti, na sobnoj temperaturi.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "kolicina_aktivne_tvari_po_dozi",
+          "label": "Količina aktivne tvari po dozi",
+          "value": "5",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "primarni_cilj",
+          "label": "Primarni cilj",
+          "value": "Performanse",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "prikladno_za_putovanja",
+          "label": "Prikladno za putovanja",
+          "value": "Da",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "vrsta_sporta_aktivnosti",
+          "label": "Vrsta sporta / aktivnosti",
+          "value": "Trening snage",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ciljna_skupina",
+          "label": "Ciljna skupina",
+          "value": "Unisex",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "preporucena_dnevna_doza",
+          "label": "Preporučena dnevna doza",
+          "value": "1",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "broj_dana_koristenja_po_pakiranju",
+          "label": "Broj dana korištenja po pakiranju",
+          "value": "50-300",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_secera",
+          "label": "Bez šećera",
+          "value": "Ne",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "bez_sadrzaja_sastojci",
+          "label": "Bez sadržaja (sastojci)",
+          "value": "lactose free, gluten free, no added sugar, aspartame free, Bez kofeina, stimulant free, gelatin free, palm oil free, egg free, peanut free, nut free, Bez kazeina, Bez mlijeka, Bez soje, Bez glavnih alergena",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "dimenzije_proizvoda",
+          "label": "Dimenzije proizvoda",
+          "value": "15 × 4 × 23 cm",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "dobna_skupina",
+          "label": "Dobna skupina",
+          "value": "Nije namijenjeno djeci",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "nacin_pripreme",
+          "label": "Način pripreme",
+          "value": "Miješati s vodom, Promiješati",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "maksimalna_dnevna_doza",
+          "label": "Maksimalna dnevna doza",
+          "value": "5 g",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "glavni_sastojak",
+          "label": "Glavni sastojak",
+          "value": "Kreatín",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "secera_po_dozi_g",
+          "label": "Šećera po dozi (g)",
+          "value": "0.000000",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "proteina_po_dozi_g",
+          "label": "Proteina po dozi (g)",
+          "value": "0",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "oblik_aktivne_tvari",
+          "label": "Oblik aktivne tvari",
+          "value": "Monohidrat",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "sekundarni_ciljevi",
+          "label": "Sekundarni ciljevi",
+          "value": "Rast mišićne mase, Oporavak",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "kada_koristiti",
+          "label": "Kada koristiti",
+          "value": "U bilo koje vrijeme",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "oblik_proizvoda",
+          "label": "Oblik proizvoda",
+          "value": "Prah",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "glavna_kategorija",
+          "label": "Glavna kategorija",
+          "value": "Kreatin Monohidrat",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "ostale_kategorije",
+          "label": "Ostale kategorije",
+          "value": "Kreatin, Izgradnja mišićne mase, Poboljšanje performansi, Pokloni do 10€, Black Friday, Bestselleri",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.additionalProperty"
+        },
+        {
+          "key": "description",
+          "label": "Opis",
+          "value": "100% Kreatin monohidrat učinkovit je dodatak za povećanje fizičke izvedbe. Omogućit će vam da trenirate intenzivno, napravite više ponavljanja ili dulje sprintate.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD Product.description"
+        },
+        {
+          "key": "faq_1",
+          "label": "FAQ: Kako djeluje kreatin?",
+          "value": "GymBeam 100% Creatine Monohydrate je formuliran za povećanje izvedbe tijekom kratkotrajnih, uzastopnih intervala intenzivnog vježbanja. Ovaj jednosastojni prah pruža 5 g kreatin monohidrata po dnevnoj dozi. Namijenjen je sportašima i aktivnim pojedincima čiji je primarni cilj poboljšanje izvedbe tijekom treninga snage ili sličnih aktivnosti visokog intenziteta. Proizvod također podržava sekundarne ciljeve poput dobivanja mišićne mase i oporavka.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_2",
+          "label": "FAQ: Koliko kreatina trebam uzimati?",
+          "value": "Preporučena dnevna doza za GymBeam 100% Creatine Monohydrate je 5 grama. To odgovara jednoj mjerici praha, koju treba pomiješati s 250 ml vode. Savjetuje se uzimanje jedne doze dnevno. Nemojte prekoračiti maksimalnu dnevnu dozu od 5 g.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_3",
+          "label": "FAQ: Kada je najbolje vrijeme za uzimanje kreatina?",
+          "value": "GymBeam 100% Creatine Monohydrate može se uzimati u bilo koje doba dana, jer je vrijeme uzimanja fleksibilno. Preporučena dnevna doza je 5 grama, koja se može konzumirati kada Vam odgovara. Mnogi ga miješaju s vodom ili dodaju u shake, ali dosljednost u svakodnevnom uzimanju važnija je od određenog vremena.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_4",
+          "label": "FAQ: Uzrokuje li kreatin gubitak kose?",
+          "value": "GymBeam 100% Creatine Monohydrate je jednokomponentni dodatak koji pruža 5 g kreatin monohidrata u svakoj dozi. Individualne reakcije na dodatke prehrani mogu varirati. Iako je kreatin široko proučavan zbog svojih učinaka na izvedbu, ako imate specifične brige o mogućim nuspojavama poput gubitka kose, najbolje je da o njima razgovarate sa svojim liječnikom ili kvalificiranim zdravstvenim djelatnikom.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_5",
+          "label": "FAQ: Koje su prednosti kreatina za žene?",
+          "value": "GymBeam 100% Creatine Monohydrate je uniseks proizvod osmišljen za povećanje izvedbe tijekom kratkotrajnih intervala vježbanja visokog intenziteta. Pruža 5 g čistog kreatin monohidrata po dozi. Za žene koje se bave treningom snage ili drugim intenzivnim aktivnostima, služi istom primarnom cilju podrške izvedbi. Proizvod je također namijenjen pomoći u sekundarnim ciljevima kao što su dobivanje mišićne mase i oporavak za svakog korisnika.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_6",
+          "label": "FAQ: Zašto tekstura kreatin monohidrata može varirati između serija?",
+          "value": "Praškasti oblik proizvoda 100% Creatine Monohydrate - GymBeam može pokazivati neznatne varijacije u teksturi ili finoći između različitih proizvodnih serija. Ove manje fizičke razlike u veličini čestica normalan su aspekt proizvodnje praha i ne mijenjaju sastav proizvoda. Svaka doza od 5 g dosljedno pruža navedenu količinu čistog kreatin monohidrata, što je potvrđeno laboratorijskim testiranjem.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        },
+        {
+          "key": "faq_7",
+          "label": "FAQ: Sadrži li pakiranje kreatin monohidrata mjericu?",
+          "value": "Pakiranje proizvoda 100% Creatine Monohydrate - GymBeam trebalo bi sadržavati mjericu. Upute za upotrebu proizvoda navode dozu od „1 mjerica (5 g)”, što ukazuje da je osiguran alat za mjerenje ove točne količine kako bi se osigurale točne i dosljedne dnevne doze.",
+          "sourceId": "fe04194c-e77c-4848-a3a2-a944c4686f5a",
+          "locator": "JSON-LD FAQPage"
+        }
+      ],
+      "conflicts": [],
+      "researchStatus": "researched",
+      "researchedAt": "2026-11-29T13:19:14.370Z",
+      "sourceIds": [
+        "fe04194c-e77c-4848-a3a2-a944c4686f5a"
+      ],
+      "createdAt": "2026-11-29T13:19:14.290Z",
+      "updatedAt": "2026-11-29T13:19:14.600Z"
+    },
+    "research": {
+      "productId": "29d776fd-e6ec-4947-9afc-01259781e126",
+      "status": "researched",
+      "facts": 72,
+      "conflicts": 0,
+      "warnings": [
+        "\"100% Kreatin monohidrat\": nema službenog packshota. Odaberi službenu sliku koja odgovara varijanti."
+      ]
+    },
+    "packshot": "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/c/r/creatine_monohydrate_unflavoured_1000_g_gymbeam_1_.png",
+    "asset": "105c84f7-63ca-4e2f-84a8-3711eb62f990"
+  }
+]

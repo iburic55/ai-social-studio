@@ -117,6 +117,18 @@ function Inner() {
     }
   }, [data.stages, run, toast]);
 
+  // started from the AI assistant: /campaigns/<id>?autopilot=1
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const u = new URL(window.location.href);
+    if (u.searchParams.get("autopilot") === "1") {
+      u.searchParams.delete("autopilot");
+      window.history.replaceState(null, "", u.toString());
+      autopilot();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

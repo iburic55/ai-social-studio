@@ -40,8 +40,35 @@
       "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
       "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
       "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
-      "formats": ["feed", "story"],
+      "formats": [
+        "feed",
+        "story"
+      ],
       "visualStyle": "editorial-dark"
     }
+  },
+  "humanEdits": {
+    "$comment": "Dokumentirani ljudski pregled nakon slaganja slajdova (QA ih je označio kao HUMAN REVIEW). Primjenjuje se kroz iste servise kao UI; svaka izmjena je nova verzija.",
+    "brandHashtags": [
+      "#GymBeam",
+      "#GymBeamHR"
+    ],
+    "replace": [
+      {
+        "find": "обери",
+        "with": "odaberi",
+        "why": "Besplatni model je ubacio ćiriličnu riječ; uhvatili su je hunspell i AI QA."
+      },
+      {
+        "find": "100% Kreatin - GymBeam",
+        "with": "100% Kreatin monohidrat",
+        "why": "Naziv proizvoda bez sufiksa brenda (brend je već na svakom slajdu)."
+      },
+      {
+        "find": "Nema prikaza proizvoda.",
+        "with": "Prikazan je službeni packshot proizvoda.",
+        "why": "Alt tekst mora odgovarati slici: packshot je na slajdu."
+      }
+    ]
   }
 }

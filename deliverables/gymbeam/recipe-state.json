@@ -1,0 +1,49 @@
+{
+  "done": [
+    "01_brand_ai",
+    "02_proizvodi",
+    "03_kampanja",
+    "04_briefing",
+    "05_brand_research",
+    "06_product_research",
+    "07_strategy",
+    "08_copywriting",
+    "10_carousel",
+    "10b_ljudska_dorada",
+    "11_brand_consistency",
+    "09_image_generation",
+    "12_qa",
+    "13_export",
+    "14_isporuka"
+  ],
+  "timings": {
+    "01_brand_ai": 9520,
+    "02_proizvodi": 1205,
+    "03_kampanja": 119,
+    "04_briefing": 626,
+    "05_brand_research": 44329,
+    "06_product_research": 266,
+    "07_strategy": 45895,
+    "08_copywriting_run1": 135230,
+    "09_image_generation_run1": 209957,
+    "10_carousel_run1": 2060,
+    "11_brand_consistency_run1": 1347,
+    "12_qa_run1": 219142,
+    "13_export_run1": 107302,
+    "14_isporuka_run1": 3219,
+    "08_copywriting": 100619,
+    "09_image_generation": 188167,
+    "10_carousel": 996,
+    "11_brand_consistency": 1393,
+    "12_qa": 378674,
+    "13_export": 43473,
+    "14_isporuka": 1765,
+    "10b_ljudska_dorada": 353
+  },
+  "brandId": "6f297c34-a195-4e2e-bd27-79b8eb7e9035",
+  "productIds": [
+    "69d13fd2-0327-4187-9a1c-18bd550b6ab7",
+    "29d776fd-e6ec-4947-9afc-01259781e126"
+  ],
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a"
+}

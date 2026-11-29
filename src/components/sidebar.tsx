@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, Gauge, LayoutDashboard, Plus, Sparkles } from "lucide-react";
+import { Boxes, Gauge, GalleryVerticalEnd, LayoutDashboard, Plus, Sparkles } from "lucide-react";
 import type { ProviderStatus } from "@/lib/util/env";
 import { cx } from "./ui";
 
 const NAV = [
   { href: "/", label: "Kampanje", icon: LayoutDashboard },
+  { href: "/posts", label: "Objave", icon: GalleryVerticalEnd },
   { href: "/brands", label: "Brendovi", icon: Boxes },
   { href: "/campaigns/new", label: "Nova kampanja", icon: Plus },
   { href: "/admin", label: "Admin · limiti", icon: Gauge },

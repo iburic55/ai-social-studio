@@ -6,6 +6,7 @@ import { AddProductForm, IntelligenceView, ProductCard, SourcesCard } from "@/co
 import { api, Badge, Button, Card, CardHeader, Empty, Field, Input, ModeBadge, Notice, Select, Textarea, cx, useReviewer, useToast } from "@/components/ui";
 import { slideSrc, useWS } from "./context";
 import { PhonePreview } from "./ig-preview";
+import { AiAssist } from "./ai-assist";
 
 /* ───────── 01 Brief ───────── */
 export function BriefPanel() {
@@ -281,9 +282,9 @@ function CaptionEditor({ concept }: { concept: ContentConcept }) {
       <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div className="space-y-3">
         {dirty && <div className="flex items-center gap-2 text-[12px] text-review"><span className="size-1.5 animate-pulse rounded-full bg-lime" /> Uživo u pregledu · nespremljeno (Ctrl+S sprema)</div>}
-        <Field label="Caption" hint={`${text.length} / 2200 znakova · Instagram prikazuje ~125 znakova prije „više”`}><Textarea className="min-h-56" value={text} onChange={(e) => setText(e.target.value)} /></Field>
+        <Field label="Caption" hint={`${text.length} / 2200 znakova · Instagram prikazuje ~125 znakova prije „više”`}><Textarea className="min-h-56" value={text} onChange={(e) => setText(e.target.value)} /><AiAssist campaignId={data.campaign.id} field="caption" text={text} onApply={setText} /></Field>
         <Field label="Hashtagovi"><Input value={tags} onChange={(e) => setTags(e.target.value)} /></Field>
-        <Field label="Alt tekst (pristupačnost)"><Textarea value={alt} onChange={(e) => setAlt(e.target.value)} /></Field>
+        <Field label="Alt tekst (pristupačnost)"><Textarea value={alt} onChange={(e) => setAlt(e.target.value)} /><AiAssist campaignId={data.campaign.id} field="alt" text={alt} onApply={setAlt} /></Field>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Select className="h-8 w-56 text-[12.5px]" value="" onChange={(e) => {
             const h = history.find((x) => x.id === e.target.value);

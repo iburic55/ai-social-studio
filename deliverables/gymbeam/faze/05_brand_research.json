@@ -1,0 +1,218 @@
+{
+  "id": "77748ce2-0599-4918-8c89-181424a0608f",
+  "campaignId": "2328b4a8-460b-4b18-a4c4-0d9c1a5aca4a",
+  "stage": "brand_research",
+  "status": "succeeded",
+  "mode": "live",
+  "provider": "pollinations",
+  "model": "gpt-6-luna-classic",
+  "inputHash": "95a4114a9b395a9fb1401a657f816144919181eed763ae12f68b911b7607c7ab",
+  "input": {
+    "stage": "brand_research",
+    "opts": {},
+    "campaign": "2026-11-29T13:19:15.374Z",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "market": "Hrvatska",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "visualStyle": "editorial-dark",
+      "references": []
+    },
+    "concepts": []
+  },
+  "output": {
+    "promptId": "87542b51-ab76-4ad9-bfc5-b0b4cf3ffab5",
+    "intelligence": {
+      "positioning": [
+        {
+          "text": "Naslov službene stranice: „GymBeam - trgovina s prehrambenim dodacima za sportaše”.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Službeni meta opis: „Mi smo web trgovina s dodacima prehrani za sportaše, širokim asortimanom, brzom dostavom i fer cijenama.”.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Službena stranica predstavlja GymBeam kao web-trgovinu s dodacima prehrani za sportaše i širokim asortimanom.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Stranica ističe proizvode za različite kategorije, među njima proteine, kreatin, hranu i opremu.",
+          "kind": "observation",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "toneOfVoice": [
+        {
+          "text": "Dostavljeni brief traži izravan, energičan, prijateljski i stručan ton bez žargona.",
+          "kind": "assumption",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Na stranici se pojavljuju izravni pozivi poput „Otkrijte” i „Želite”.",
+          "kind": "observation",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "targetAudience": [
+        {
+          "text": "Jezik stranice: hr-HR.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Službena stranica navodi sportaše kao publiku trgovine.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Rekreativci od 20 do 40 godina u Hrvatskoj koji treniraju 2–5 puta tjedno zadana su publika kampanje, a ne potvrđen profil kupaca.",
+          "kind": "assumption",
+          "sourceIds": [],
+          "confidence": "high"
+        }
+      ],
+      "visualIdentity": [
+        {
+          "text": "Dostavljeni izvori ne omogućuju pouzdan opis izgleda objava ili ambalaže.",
+          "kind": "assumption",
+          "sourceIds": [],
+          "confidence": "high"
+        }
+      ],
+      "colorsAndTypography": [
+        {
+          "text": "Web-stranica deklarira theme-color #ff8c32 (meta oznaka). To je tehnički podatak stranice, ne potvrda brand booka.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Meta theme-color službene stranice naveden je kao #ff8c32.",
+          "kind": "verified_fact",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Izvori ne navode tipografiju; boja teme ne potvrđuje cjelokupnu paletu brenda.",
+          "kind": "observation",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "contentCategories": [
+        {
+          "text": "Naslovi/navigacija stranice uključuju: GymBeam - trgovina s prehrambenim dodacima za sportaše, Otkrijte provjerene i testirane proizvode koji će vam pomoći u postizanju ciljeva. Želite:.",
+          "kind": "observation",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "text": "Na službenoj stranici vidljive su kategorije proteina, kreatina, hrane, suplemenata, odjeće i opreme.",
+          "kind": "observation",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        },
+        {
+          "text": "Kampanja je zadana kao edukativni sadržaj o proteinu i kreatinu kroz AI recept.",
+          "kind": "assumption",
+          "sourceIds": [],
+          "confidence": "high"
+        }
+      ],
+      "competitiveContext": [
+        {
+          "text": "Dostavljeni izvori ne sadrže podatke o konkurentima, tržišnom udjelu ni razlikovanju u odnosu na druge trgovine.",
+          "kind": "observation",
+          "sourceIds": [
+            "2d9ea08d-d9e2-42c4-aebb-8ffbade80b1b"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "Pripremiti tri objave s jasno odvojenim pozivima na spremanje, komentiranje i klik na proizvod, kako je zadano briefom.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Za edukativne tvrdnje o proteinima i kreatinu koristiti samo provjerljive formulacije potkrijepljene službenim izvorom; izbjegavati obećanja o zdravstvenim ili zajamčenim rezultatima.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "high"
+        },
+        {
+          "text": "Ne prikazivati ambalažu bez službenog packshota; izbjegavati cijene i navedene zabranjene riječi.",
+          "kind": "recommendation",
+          "sourceIds": [],
+          "confidence": "high"
+        }
+      ],
+      "limitations": [
+        "Izvor 1e53f146-d247-4dab-b678-f6d243271c6e (Instagram) nedostupan je zbog zahtjeva za prijavom i ograničenja automatiziranog dohvaćanja; feed, stil objava, vizualni obrasci i učestalost sadržaja nisu mogli biti analizirani.",
+        "Službena stranica daje podatke o trgovini i kategorijama, ali dostavljeni sadržaj ne potvrđuje detaljne tvrdnje o sastavu, korištenju ili učincima pojedinačnih proizvoda.",
+        "Nije dostavljen službeni packshot ni brand book; ambalaža, tipografija i cjelovita vizualna pravila nisu se mogla potvrditi.",
+        "Instagram https://www.instagram.com/gymbeamhr/ nije dostupan: Platforma zahtijeva prijavu / ne dopušta automatizirani dohvat. Za analizu feeda potreban je službeni API (Meta Graph API) ili ručno dodani primjeri objava."
+      ],
+      "generatedAt": "2026-11-29T13:19:59.718Z",
+      "mode": "live"
+    },
+    "sourceCount": 2,
+    "unavailable": 1
+  },
+  "error": "",
+  "attempts": 1,
+  "promptIds": [
+    "87542b51-ab76-4ad9-bfc5-b0b4cf3ffab5"
+  ],
+  "warnings": [
+    "Izvor nije dostupan (instagram): https://www.instagram.com/gymbeamhr/ — Platforma zahtijeva prijavu / ne dopušta automatizirani dohvat. Za analizu feeda potreban je službeni API (Meta Graph API) ili ručno dodani primjeri objava.",
+    "4 AI izjava označenih kao činjenica nije imalo valjan izvor — preklasificirano u pretpostavke."
+  ],
+  "startedAt": "2026-11-29T13:19:15.540Z",
+  "finishedAt": "2026-11-29T13:19:59.779Z"
+}

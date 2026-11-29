@@ -21,7 +21,7 @@ import { runStage } from "../src/lib/ai/orchestrator";
 import { resolveProviders } from "../src/lib/ai/providers";
 import { STAGES } from "../src/lib/domain/schemas";
 import { autofillBrand } from "../src/lib/services/brand-autofill";
-import { createBrand, createCampaign, createProduct } from "../src/lib/services/domain";
+import { createBrand, createCampaign, createProduct, saveCaption, updateBrand, updateSlide } from "../src/lib/services/domain";
 import { researchProduct } from "../src/lib/services/product-research";
 import { importOfficialImage } from "../src/lib/services/sources";
 import { loadCampaignBundle } from "../src/lib/services/bundle";
@@ -41,6 +41,8 @@ type Recipe = {
   brand: { name?: string; website: string; instagramHandle: string; instagramNotes?: string; extraNotes?: string; paletteOverride?: Record<string, string> };
   products: { name: string; url: string; selectedVariantSku?: string; packshotUrl?: string; packshotNote?: string }[];
   campaign: { name: string; brief: Record<string, unknown> };
+  /** documented human review step, applied after the carousel stage (before brand consistency + QA) */
+  humanEdits?: { brandHashtags?: string[]; replace?: { find: string; with: string; why?: string }[] };
 };
 type State = { brandId?: string; productIds?: string[]; campaignId?: string; done: string[]; timings: Record<string, number> };
 
@@ -116,7 +118,7 @@ async function main() {
     state.campaignId = c.id;
   });
 
-  // 3–12 — pipeline faze
+  // 3–12 — pipeline faze (+ 10b ljudska dorada nakon karusela)
   let n = 4;
   for (const s of STAGES) {
     const key = `${String(n++).padStart(2, "0")}_${s}`;
@@ -126,6 +128,7 @@ async function main() {
       if (run.status === "failed") throw new Error(`Faza ${s} nije uspjela: ${run.error}`);
       run.warnings.forEach((w) => log(`   ⚠ ${w}`));
     });
+    if (s === "carousel") await phase("10b_ljudska_dorada", () => humanReview(recipe, state, ctx, phases));
   }
 
   // 13 — isporuka: raspakiraj ZIP u mape po objavama
@@ -155,6 +158,40 @@ async function main() {
 
   write(path.join(out, "vrijeme.json"), { ...state.timings, ukupnoSekundi: Math.round(Object.values(state.timings).reduce((a, b) => a + b, 0) / 1000) });
   log(`Gotovo → ${out}`);
+}
+
+/** Applies the documented human edits (recipe.humanEdits) through the same services the UI uses — every change is versioned. */
+async function humanReview(recipe: Recipe, state: State, ctx: ReturnType<typeof createLocalContext>, phases: string) {
+  const edits = recipe.humanEdits ?? {};
+  const changes: unknown[] = [];
+  if (edits.brandHashtags?.length) {
+    await updateBrand(ctx, state.brandId!, { brandHashtags: edits.brandHashtags });
+    changes.push({ target: "brand.brandHashtags", value: edits.brandHashtags });
+  }
+  const rules = edits.replace ?? [];
+  const apply = (t: string) => rules.reduce((acc, r) => acc.split(r.find).join(r.with), t);
+  const cyr = /[Ѐ-ӿ]/;
+  const b = await loadCampaignBundle(ctx, state.campaignId!);
+  for (const c of b.concepts) {
+    const cap = b.latestCaptions.get(c.id);
+    if (cap) {
+      const text = apply(cap.text), altText = apply(cap.altText);
+      if (text !== cap.text || altText !== cap.altText) {
+        await saveCaption(ctx, c.id, { text, hashtags: cap.hashtags, altText });
+        changes.push({ target: `caption: ${c.title}`, before: cap.text, after: text, altBefore: cap.altText, altAfter: altText });
+      }
+      if (cyr.test(text + altText)) log(`   ⚠ ćirilica u captionu „${c.title}” — dodaj pravilo u humanEdits.replace`);
+    }
+  }
+  for (const sl of b.slides) {
+    const f = { kicker: apply(sl.kicker), headline: apply(sl.headline), body: apply(sl.body), ctaText: apply(sl.ctaText) };
+    if (f.kicker !== sl.kicker || f.headline !== sl.headline || f.body !== sl.body || f.ctaText !== sl.ctaText) {
+      await updateSlide(ctx, sl.id, f);
+      changes.push({ target: `slide ${sl.format} #${sl.order + 1}`, before: { kicker: sl.kicker, headline: sl.headline }, after: { kicker: f.kicker, headline: f.headline } });
+    }
+  }
+  write(path.join(phases, "10b_ljudska_dorada.json"), { rules, brandHashtags: edits.brandHashtags ?? [], changes });
+  log(`   ✎ ljudska dorada: ${changes.length} izmjena`);
 }
 
 main().catch((e) => {

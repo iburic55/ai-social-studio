@@ -67,7 +67,7 @@ function KeyRow({ s, onDone }: { s: Meta["secrets"][number]; onDone: () => void 
             spellCheck={false}
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder={s.inVault ? "Upiši novi ključ za zamjenu" : `Zalijepi ključ (${s.hint})`}
+            placeholder={s.inVault ? "Upiši novi ključ za zamjenu" : `Zalijepi ključ (bilo koji format; ${s.hint})`}
             className="pr-9 font-mono text-[12.5px]"
           />
           <button type="button" onClick={() => setShow(!show)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-subtle hover:text-fg" aria-label={show ? "Sakrij" : "Prikaži"}>

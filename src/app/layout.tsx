@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
+import { Assistant } from "@/components/assistant";
 import { ToastProvider } from "@/components/ui";
 import { providerStatus } from "@/lib/util/env";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Sidebar status={status} />
             <main className="min-w-0 flex-1">{children}</main>
           </div>
+          <Assistant />
         </ToastProvider>
       </body>
     </html>

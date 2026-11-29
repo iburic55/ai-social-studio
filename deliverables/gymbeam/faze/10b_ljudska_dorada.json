@@ -1,0 +1,68 @@
+{
+  "rules": [
+    {
+      "find": "обери",
+      "with": "odaberi",
+      "why": "Besplatni model je ubacio ćiriličnu riječ; uhvatili su je hunspell i AI QA."
+    },
+    {
+      "find": "100% Kreatin - GymBeam",
+      "with": "100% Kreatin monohidrat",
+      "why": "Naziv proizvoda bez sufiksa brenda (brend je već na svakom slajdu)."
+    },
+    {
+      "find": "Nema prikaza proizvoda.",
+      "with": "Prikazan je službeni packshot proizvoda.",
+      "why": "Alt tekst mora odgovarati slici: packshot je na slajdu."
+    }
+  ],
+  "brandHashtags": [
+    "#GymBeam",
+    "#GymBeamHR"
+  ],
+  "changes": [
+    {
+      "target": "brand.brandHashtags",
+      "value": [
+        "#GymBeam",
+        "#GymBeamHR"
+      ]
+    },
+    {
+      "target": "caption: Pitanje za tvoju rutinu",
+      "before": "Kako ti miješaš svoj protein — s vodom ili na drugi način? Svaka rutina je osobna, a za Just Whey Grass-Fed Protein uputa navodi miješanje jedne mjerice od 30 g s 200–300 ml vode. 🥤\n\nU anketi обери svoj način, pa nam u komentaru napiši kako ga najčešće pripremaš. Bez boljeg ili lošijeg — samo tvoja rutina.\n\nOdgovori u anketi i komentiraj svoju rutinu.",
+      "after": "Kako ti miješaš svoj protein — s vodom ili na drugi način? Svaka rutina je osobna, a za Just Whey Grass-Fed Protein uputa navodi miješanje jedne mjerice od 30 g s 200–300 ml vode. 🥤\n\nU anketi odaberi svoj način, pa nam u komentaru napiši kako ga najčešće pripremaš. Bez boljeg ili lošijeg — samo tvoja rutina.\n\nOdgovori u anketi i komentiraj svoju rutinu.",
+      "altBefore": "Story s pitanjem kako publika miješa protein, anketom i prikazom službenog packshota proizvoda Just Whey Grass-Fed Protein. Sljedeći kadar navodi uputu za miješanje s vodom.",
+      "altAfter": "Story s pitanjem kako publika miješa protein, anketom i prikazom službenog packshota proizvoda Just Whey Grass-Fed Protein. Sljedeći kadar navodi uputu za miješanje s vodom."
+    },
+    {
+      "target": "caption: Kreatin: provjeri detalje",
+      "before": "Kreatin, jasno i konkretno.\n\nNa stranici proizvoda 100% Kreatin - GymBeam navedeni su glavni sastojak i maksimalna dnevna doza: kreatin monohidrat i 5 g. Bez kompliciranja — provjeri detalje na stranici proizvoda i upoznaj se s informacijama prije odabira.\n\nOtvori stranicu proizvoda i provjeri detalje.",
+      "after": "Kreatin, jasno i konkretno.\n\nNa stranici proizvoda 100% Kreatin monohidrat navedeni su glavni sastojak i maksimalna dnevna doza: kreatin monohidrat i 5 g. Bez kompliciranja — provjeri detalje na stranici proizvoda i upoznaj se s informacijama prije odabira.\n\nOtvori stranicu proizvoda i provjeri detalje.",
+      "altBefore": "Minimalistička informativna grafika s naslovom „Kreatin, jasno i konkretno.” i podacima: glavni sastojak kreatin monohidrat te maksimalna dnevna doza 5 g. Nema prikaza proizvoda.",
+      "altAfter": "Minimalistička informativna grafika s naslovom „Kreatin, jasno i konkretno.” i podacima: glavni sastojak kreatin monohidrat te maksimalna dnevna doza 5 g. Prikazan je službeni packshot proizvoda."
+    },
+    {
+      "target": "slide feed #1",
+      "before": {
+        "kicker": "100% Kreatin - GymBeam",
+        "headline": "Kreatin, jasno i konkretno"
+      },
+      "after": {
+        "kicker": "100% Kreatin monohidrat",
+        "headline": "Kreatin, jasno i konkretno"
+      }
+    },
+    {
+      "target": "slide story #1",
+      "before": {
+        "kicker": "100% Kreatin - GymBeam",
+        "headline": "Kreatin, jasno i konkretno"
+      },
+      "after": {
+        "kicker": "100% Kreatin monohidrat",
+        "headline": "Kreatin, jasno i konkretno"
+      }
+    }
+  ]
+}

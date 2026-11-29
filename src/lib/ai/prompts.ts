@@ -179,8 +179,8 @@ export function imagePrompt(brand: Brand, campaign: Campaign, concept: ContentCo
     templateVersion: TEMPLATE_VERSION,
     system: "",
     user: `Photorealistic background scene for an Instagram ${format} post for ${brand.name}.
-Scene: ${concept.visualConcept || concept.creativeConcept}
-Art direction: ${styleText[style] ?? styleText["editorial-dark"]}. Authentic Croatian gym / training / kitchen context that fits the scene. NO people, no faces, no hands, no bodies (keeps identity consistent across posts).
+Empty still-life scene, nobody present. Setting inspired by: ${concept.visualConcept || concept.creativeConcept} — show ONLY the environment and objects (e.g. dark gym interior with dumbbells and benches, kitchen counter with a glass of water, training mat, towel); remove any humans from that idea.
+Art direction: ${styleText[style] ?? styleText["editorial-dark"]}. Indoor training or kitchen setting that fits sports nutrition (not landscapes, not outdoors). NO people, no faces, no hands, no bodies (keeps identity consistent across posts).
 Composition: leave the lower 45% calm and uncluttered for typography, and a clear empty area in the upper right for a product layer.
 STRICT: no people, no faces, no products, no packaging, no bottles, no tubs, no supplement containers, no logos, no brand marks, no text, no letters, no numbers, no watermarks.`,
   };
