@@ -1,0 +1,160 @@
+/**
+ * AI recept — od Instagram brenda do tri gotove objave, jednom naredbom.
+ *
+ *   npm run recipe -- recipe/gymbeam.json          # cijeli postupak (nastavlja od spremljene faze)
+ *   npm run recipe -- recipe/gymbeam.json --fresh  # kreće ispočetka
+ *
+ * Faze (svaka sprema međurezultat u <out>/faze/):
+ *   0 ulazi        → recipe JSON (brief, web, Instagram, proizvodi, packshotovi)
+ *   1 brand AI     → istraživanje web-stranice + AI popunjavanje profila brenda
+ *   2 proizvodi    → deterministička ekstrakcija sa službenih stranica + službeni packshot
+ *   3–12 pipeline  → briefing, brand_research, product_research, strategy, copywriting,
+ *                    image_generation, carousel, brand_consistency, qa, export
+ *   13 isporuka    → raspakirane objave 1/2/3 (PNG + caption), PDF, JSON, promptovi, QA
+ * Stanje se sprema u <out>/recipe-state.json; prekinuti rad nastavlja se od zadnje uspješne faze.
+ */
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import JSZip from "jszip";
+import { createLocalContext } from "../src/lib/context";
+import { runStage } from "../src/lib/ai/orchestrator";
+import { resolveProviders } from "../src/lib/ai/providers";
+import { STAGES } from "../src/lib/domain/schemas";
+import { autofillBrand } from "../src/lib/services/brand-autofill";
+import { createBrand, createCampaign, createProduct } from "../src/lib/services/domain";
+import { researchProduct } from "../src/lib/services/product-research";
+import { importOfficialImage } from "../src/lib/services/sources";
+import { loadCampaignBundle } from "../src/lib/services/bundle";
+import { providerStatus, serverEnv } from "../src/lib/util/env";
+
+// Load .env.local like Next.js does (optional keys; works without any).
+for (const f of [".env.local", ".env"]) {
+  try {
+    if (existsSync(f)) process.loadEnvFile(f);
+  } catch {
+    /* ignore */
+  }
+}
+
+type Recipe = {
+  out: string;
+  brand: { name?: string; website: string; instagramHandle: string; instagramNotes?: string; extraNotes?: string };
+  products: { name: string; url: string; selectedVariantSku?: string; packshotUrl?: string; packshotNote?: string }[];
+  campaign: { name: string; brief: Record<string, unknown> };
+};
+type State = { brandId?: string; productIds?: string[]; campaignId?: string; done: string[]; timings: Record<string, number> };
+
+const args = process.argv.slice(2);
+const recipePath = args.find((a) => !a.startsWith("--")) ?? "recipe/gymbeam.json";
+const fresh = args.includes("--fresh");
+
+const log = (msg: string) => console.log(`[${new Date().toLocaleTimeString("hr-HR")}] ${msg}`);
+const write = (file: string, data: unknown) => {
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, typeof data === "string" ? data : JSON.stringify(data, null, 2));
+};
+
+async function main() {
+  const recipe = JSON.parse(readFileSync(recipePath, "utf8")) as Recipe;
+  const out = path.resolve(recipe.out);
+  const phases = path.join(out, "faze");
+  const stateFile = path.join(out, "recipe-state.json");
+  if (fresh && existsSync(out)) rmSync(out, { recursive: true, force: true });
+  mkdirSync(phases, { recursive: true });
+  const state: State = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : { done: [], timings: {} };
+  const save = () => write(stateFile, state);
+  const env = serverEnv();
+  const ctx = createLocalContext(env.dataDir);
+  const providers = resolveProviders();
+  const status = providerStatus();
+  log(`Tekst: ${status.text.label} · ${status.text.model} | Slike: ${status.image.label} · ${status.image.model}`);
+  write(path.join(phases, "00_ulazi.json"), { recipe, providers: status, startedAt: new Date().toISOString() });
+
+  const phase = async (key: string, fn: () => Promise<void>) => {
+    if (state.done.includes(key)) return log(`✓ ${key} (spremljeno, preskačem)`);
+    log(`→ ${key}…`);
+    const t = Date.now();
+    await fn();
+    state.timings[key] = Date.now() - t;
+    state.done.push(key);
+    save();
+    log(`✓ ${key} (${((Date.now() - t) / 1000).toFixed(1)} s)`);
+  };
+
+  // 1 — AI istraživanje brenda + popunjavanje profila
+  await phase("01_brand_ai", async () => {
+    const r = await autofillBrand(ctx, recipe.brand);
+    write(path.join(phases, "01_brand_analiza.json"), r);
+    const brand = await createBrand(ctx, { ...r.suggestion, name: recipe.brand.name || r.suggestion.name });
+    state.brandId = brand.id;
+  });
+
+  // 2 — proizvodi: službena stranica + službeni packshot
+  await phase("02_proizvodi", async () => {
+    const ids: string[] = [];
+    const report: unknown[] = [];
+    for (const p of recipe.products) {
+      const prod = await createProduct(ctx, state.brandId!, { name: p.name, url: p.url, selectedVariantSku: p.selectedVariantSku ?? "" });
+      const research = await researchProduct(ctx, prod, true);
+      const fresh = (await ctx.repo.get("products", prod.id))!;
+      const packshot = p.packshotUrl || fresh.officialImageUrls[0];
+      let asset: string | null = null;
+      if (packshot) asset = (await importOfficialImage(ctx, { brandId: state.brandId!, productId: prod.id, url: packshot, productUrl: p.url, notes: p.packshotNote })).id;
+      ids.push(prod.id);
+      report.push({ product: (await ctx.repo.get("products", prod.id))!, research, packshot, asset });
+    }
+    state.productIds = ids;
+    write(path.join(phases, "02_proizvodi.json"), report);
+  });
+
+  await phase("03_kampanja", async () => {
+    const c = await createCampaign(ctx, { brandId: state.brandId!, name: recipe.campaign.name, brief: recipe.campaign.brief, productIds: state.productIds });
+    state.campaignId = c.id;
+  });
+
+  // 3–12 — pipeline faze
+  let n = 4;
+  for (const s of STAGES) {
+    const key = `${String(n++).padStart(2, "0")}_${s}`;
+    await phase(key, async () => {
+      const run = await runStage(ctx, state.campaignId!, s, {}, providers);
+      write(path.join(phases, `${key}.json`), run);
+      if (run.status === "failed") throw new Error(`Faza ${s} nije uspjela: ${run.error}`);
+      run.warnings.forEach((w) => log(`   ⚠ ${w}`));
+    });
+  }
+
+  // 13 — isporuka: raspakiraj ZIP u mape po objavama
+  await phase("14_isporuka", async () => {
+    const b = await loadCampaignBundle(ctx, state.campaignId!);
+    const exp = b.exports.sort((x, y) => y.createdAt.localeCompare(x.createdAt))[0];
+    if (!exp) throw new Error("Export nije pronađen");
+    const zipBuf = await ctx.storage.get(`${ctx.user.id}/campaigns/${b.campaign.id}/exports/${exp.id}.zip`);
+    writeFileSync(path.join(out, exp.fileName), zipBuf);
+    const zip = await JSZip.loadAsync(zipBuf);
+    const dir = path.join(out, "paket");
+    for (const [name, f] of Object.entries(zip.files)) {
+      if (f.dir) continue;
+      const target = path.join(dir, name);
+      mkdirSync(path.dirname(target), { recursive: true });
+      writeFileSync(target, await f.async("nodebuffer"));
+    }
+    // Pregled objava 1/2/3
+    const concepts = b.concepts.sort((x, y) => x.order - y.order);
+    const md = [`# ${b.campaign.name}`, "", `Brend: ${b.brand.name} · Instagram: ${b.brand.instagramHandle} · Web: ${b.brand.website}`, `Tekst: ${status.text.label} (${status.text.model}) · Slike: ${status.image.label}`, ""];
+    concepts.forEach((c, i) => {
+      const cap = b.latestCaptions.get(c.id);
+      md.push(`## Objava ${i + 1}: ${c.title}`, "", `- Cilj: ${c.marketingObjective} · Funnel: ${c.funnelStage} · Format: ${c.format} · KPI: ${c.kpi}`, `- Koncept: ${c.creativeConcept}`, `- Hook: ${c.hook}`, `- Ključna poruka: ${c.keyMessage}`, `- CTA: ${c.cta}`, "", "### Caption", "", cap?.text ?? "", "", (cap?.hashtags ?? []).join(" "), "", `Alt tekst: ${cap?.altText ?? ""}`, "");
+    });
+    write(path.join(out, "OBJAVE.md"), md.join("\n"));
+  });
+
+  write(path.join(out, "vrijeme.json"), { ...state.timings, ukupnoSekundi: Math.round(Object.values(state.timings).reduce((a, b) => a + b, 0) / 1000) });
+  log(`Gotovo → ${out}`);
+}
+
+main().catch((e) => {
+  console.error("\n✗ Recept prekinut:", e?.message ?? e);
+  console.error("  Ponovno pokreni istu naredbu — nastavlja od zadnje uspješne faze.");
+  process.exit(1);
+});

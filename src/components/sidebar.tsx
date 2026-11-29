@@ -45,14 +45,14 @@ export function Sidebar({ status }: { status: ProviderStatus }) {
           <span className="text-muted">Tekst</span>
           <span className="flex items-center gap-1.5">
             <Dot live={status.text.live} />
-            {status.text.live ? "Anthropic" : "Mock"}
+            {status.text.label.replace(/ \(.*\)$/, "")}{status.text.free ? " · free" : ""}
           </span>
         </div>
         <div className="flex items-center justify-between gap-2">
           <span className="text-muted">Slike</span>
           <span className="flex items-center gap-1.5">
             <Dot live={status.image.live} />
-            {status.image.live ? "OpenAI" : "Proceduralno"}
+            {status.image.label.replace(/ \(.*\)$/, "")}{status.image.free ? " · free" : ""}
           </span>
         </div>
         <div className="flex items-center justify-between gap-2">
@@ -62,7 +62,12 @@ export function Sidebar({ status }: { status: ProviderStatus }) {
             {status.data.backend === "supabase" ? "Supabase" : "Lokalno"}
           </span>
         </div>
-        {(!status.text.live || !status.image.live) && <p className="pt-2 leading-snug text-subtle">Mock način je jasno označen u svim rezultatima. Ključevi se dodaju u .env.local.</p>}
+        {status.text.provider === "pollinations" && (
+          <p className="pt-2 leading-snug text-subtle">
+            Besplatni AI bez ključa: ~45 s po AI odgovoru. Za brži rad dodaj besplatni <span className="text-muted">GEMINI_API_KEY</span> ili <span className="text-muted">GROQ_API_KEY</span> u .env.local.
+          </p>
+        )}
+        {(!status.text.live || !status.image.live) && <p className="pt-2 leading-snug text-subtle">Mock način je jasno označen u svim rezultatima. Ključevi (opcionalno) se dodaju u .env.local.</p>}
       </div>
     </aside>
   );

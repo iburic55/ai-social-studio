@@ -15,7 +15,7 @@ export type TextRequest<T> = {
 export type TextResult<T> = { data: T; model: string; usage?: { inputTokens: number; outputTokens: number }; servedBy?: string };
 
 export interface TextProvider {
-  readonly name: "anthropic" | "mock";
+  readonly name: "anthropic" | "pollinations" | "gemini" | "groq" | "mock";
   readonly model: string;
   readonly mode: "live" | "mock";
   generate<T>(req: TextRequest<T>): Promise<TextResult<T>>;
@@ -25,7 +25,7 @@ export type ImageRequest = { prompt: string; width: number; height: number; seed
 export type ImageResult = { data: Buffer; mimeType: string; width: number; height: number; model: string; revisedPrompt?: string };
 
 export interface ImageProvider {
-  readonly name: "openai" | "mock";
+  readonly name: "openai" | "pollinations" | "mock";
   readonly model: string;
   readonly mode: "live" | "mock";
   generate(req: ImageRequest): Promise<ImageResult>;

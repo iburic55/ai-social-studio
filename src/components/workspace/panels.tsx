@@ -299,7 +299,7 @@ export function ImagesPanel() {
     <div className="space-y-4">
       <Notice tone="info">
         Image model generira samo pozadinu/scenu — prompt izričito zabranjuje proizvode, ambalažu, logotipe i tekst. Službeni packshot dodaje se kao nepromijenjen sloj u Creative Studiju, pa identitet proizvoda ne ovisi o modelu.
-        {!data.providers.image.live && " Trenutno: proceduralni generator pozadina (bez AI-ja) jer OPENAI_API_KEY nije postavljen."}
+        {` Trenutno: ${data.providers.image.label}.`}
       </Notice>
       <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
         {active.map((c) => {

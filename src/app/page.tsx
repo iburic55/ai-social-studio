@@ -43,8 +43,8 @@ export default async function Dashboard() {
 
       <div className="mb-8 grid gap-3 sm:grid-cols-3">
         {[
-          { k: "Tekstualni AI", v: status.text.live ? `Anthropic · ${status.text.model}` : "Mock (bez ANTHROPIC_API_KEY)", live: status.text.live },
-          { k: "Generiranje slika", v: status.image.live ? `OpenAI · ${status.image.model}` : status.image.misconfigured ? "IMAGE_PROVIDER=openai, ali nema ključa → proceduralno" : "Proceduralne pozadine (bez AI-ja)", live: status.image.live },
+          { k: "Tekstualni AI", v: `${status.text.label} · ${status.text.model}`, live: status.text.live },
+          { k: "Generiranje slika", v: status.image.misconfigured ? "IMAGE_PROVIDER=openai, ali nema ključa → proceduralno" : `${status.image.label} · ${status.image.model}`, live: status.image.live },
           { k: "Podaci i storage", v: status.data.backend === "supabase" ? "Supabase (Postgres + Storage + Auth)" : "Lokalno (JSON + datoteke)", live: status.data.ready },
         ].map((x) => (
           <div key={x.k} className="rounded-xl border border-line bg-panel px-4 py-3.5">

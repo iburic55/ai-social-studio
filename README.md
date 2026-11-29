@@ -8,16 +8,32 @@ Web-aplikacija za produkciju Instagram sadržaja: od brand briefa, preko istraž
 
 ## Brzi start
 
-Preduvjeti: **Node.js ≥ 20.9** (testirano na 22.23) i npm.
+Preduvjeti: **Node.js ≥ 20.9** (testirano na 22 i 24) i npm. **API ključevi nisu potrebni.**
 
 ```bash
 cd ai-social-studio
 npm install
-cp .env.example .env.local      # bez ključeva radi u MOCK načinu
+cp .env.example .env.local      # bez ključeva → stvarni AI preko besplatnog Pollinations API-ja
 npm run dev                      # http://localhost:3000
 ```
 
-Zatim na dashboardu klikni **„Učitaj GymBeam demo”** (ili u terminalu: `npm run seed:demo`). Seed traje 15–60 s, a cijeli pipeline (vizuali, QA) izvršava se stvarno.
+U aplikaciji:
+
+1. **Brendovi → Novi brend**: upiši web-stranicu (npr. `gymbeam.hr`) i Instagram (`@gymbeamhr`), pa klikni **„Istraži i popuni s AI”**. AI pročita stranicu i popuni publiku, ton, cilj, proizvode, hashtagove, zabranjene izraze i paletu, uz činjenice označene kao *provjereno / zapažanje / pretpostavka*. Po želji zalijepi Instagram bio i opise objava za analizu feeda.
+2. Na brendu dodaj proizvode (URL službene stranice → „Istraži službenu stranicu”) i službeni packshot.
+3. **Nova kampanja** → u radnom prostoru klikni **„Autopilot: sve preostalo”**. Faze se izvršavaju redom, a svaku možeš urediti, ponoviti ili odobriti.
+4. **Export**: ZIP sa slajdovima (PNG), captionima, PDF izvještajem, promptovima i QA izvještajem.
+
+Brzi pregled bez AI-ja: na dashboardu klikni **„Učitaj GymBeam demo”**.
+
+### AI recept jednom naredbom (ponovljivo)
+
+```bash
+npm run recipe -- recipe/gymbeam.json            # nastavlja od zadnje spremljene faze
+npm run recipe -- recipe/gymbeam.json --fresh    # kreće ispočetka
+```
+
+Recept (`scripts/run-recipe.ts`) čita ulaze iz `recipe/gymbeam.json` (web, Instagram, brief, proizvodi, odabrani packshotovi) i izvršava sve faze. Svaki međurezultat sprema se u `deliverables/gymbeam/faze/` (`01_brand_analiza.json` … `13_export.json`). Gotove objave 1/2/3 nalaze se u `deliverables/gymbeam/OBJAVE.md` i `deliverables/gymbeam/paket/`. Za drugi brend kopiraj JSON i promijeni ulaze. Kampanja se pojavljuje i u aplikaciji, gdje se dalje uređuje.
 
 Produkcijski build:
 
@@ -29,42 +45,54 @@ Ostale naredbe:
 
 | Naredba | Opis |
 |---|---|
-| `npm test` | Vitest: 43 testa (jedinični + integracijski cijelog pipelinea) |
+| `npm test` | Vitest: jedinični + integracijski testovi cijelog pipelinea (mock provideri, bez interneta) |
 | `npm run typecheck` | TypeScript strict provjera |
+| `npm run recipe -- <recipe.json>` | Cijeli AI recept od brenda do objava, s nastavkom od spremljene faze |
 | `npm run seed:demo` | Kreira GymBeam demo projekt u lokalnom `DATA_DIR` |
 | `npm run snapshot:gymbeam` | Ponovno dohvaća javne podatke sa gymbeam.hr u `src/lib/demo/gymbeam-snapshot.json` |
 
 ---
 
-## Što radi bez ključeva, a što traži ključeve
+## AI provideri: besplatno bez ključa, ili s ključem
 
-| Funkcionalnost | Bez ključeva | S ključem |
-|---|---|---|
-| Brand onboarding, upload asseta (validacija stvarnog formata/dimenzija), proizvodi, izvori | ✅ radi | — |
-| Dohvat izvora (web-stranice, SSRF zaštita, hash, vrijeme dohvata) | ✅ radi (treba internet) | — |
-| **Product research**: SKU, EAN, varijante, cijena s vremenom provjere, sastav, upute, nutritivna tablica, konflikti podataka | ✅ radi, **deterministički** iz JSON-LD-a službene stranice (AI se ovdje namjerno ne koristi) | — |
-| Brand research | ⚠️ MOCK: samo činjenice izvučene iz izvora (meta opis, theme-color, jezik, naslovi) i pretpostavke iz briefa, bez AI analize | ✅ `ANTHROPIC_API_KEY`: Claude analiza s klasifikacijom *verified fact / observation / assumption / recommendation* i citiranjem izvora |
-| Strategija (3 koncepta), copywriting (caption, hashtagovi, alt, copy po slajdu) | ⚠️ MOCK: deterministički predlošci, označeni kao „Mock · bez AI” | ✅ `ANTHROPIC_API_KEY` (structured outputs + Zod validacija) |
-| Pozadine / scene | ⚠️ proceduralni generator (bez AI-ja) | ✅ `IMAGE_PROVIDER=openai` + `OPENAI_API_KEY` |
-| Kompozicija slajdova (1080×1350, 1080×1080, 1080×1920), službeni packshot kao zaseban sloj | ✅ radi | — |
-| QA: dimenzije, safe margins, kontrast (WCAG, stvarni pikseli), čitljivost, pravopis (hunspell hr_HR), tvrdnje i deklaracija prema izvorima, CTA, brand pravila | ✅ radi | ➕ dodatni AI pregled (Claude) koji smije samo prijaviti problem, nikad odobriti |
-| Gate „Ready to Publish”, ručne odluke, odobrenja | ✅ radi | — |
-| Export: PNG/JPG, PDF izvještaj, JSON, captioni, promptovi, QA izvještaj, ZIP | ✅ radi | — |
-| Višekorisnički rad, autentikacija, Postgres, Storage | ❌ lokalno: jedan korisnik, JSON + datoteke | ✅ Supabase (vidi niže) |
+| Uloga | Bez ključa (zadano) | Besplatni ključ (brže) | Plaćeno |
+|---|---|---|---|
+| Tekst: analiza brenda, strategija, copy, AI QA | **Pollinations** (`text.pollinations.ai/openai`, anonimno, ~1 odgovor / 45 s, ≤ 16 000 znakova po promptu) | **Gemini** (`GEMINI_API_KEY`, aistudio.google.com) ili **Groq** (`GROQ_API_KEY`, console.groq.com) | **Anthropic Claude** (`ANTHROPIC_API_KEY`) |
+| Slike: pozadine / scene (bez proizvoda i teksta) | **Pollinations Flux** (`image.pollinations.ai`). Donji rub s vodenim žigom automatski se reže. | `POLLINATIONS_API_KEY` | **OpenAI** `gpt-image-1` (`OPENAI_API_KEY`) |
 
-Svaki rezultat u bazi nosi oznaku načina rada (`live`, `mock`, `demo`, `deterministic`). Aplikacija nikad ne prikazuje mock izlaz kao AI rezultat.
+`TEXT_PROVIDER=auto` i `IMAGE_PROVIDER=auto` (zadano) biraju najbolji dostupni provider. Besplatni provideri koriste isti ugovor kao Claude: Zod shema se šalje modelu u kompaktnoj notaciji, odgovor se validira istom shemom, a jedna automatska runda popravka ispravlja neispravna polja. Na limite besplatnog tiera (402/429 „retry after”) aplikacija sama čeka i ponavlja poziv. `TEXT_PROVIDER=mock` / `IMAGE_PROVIDER=mock` gase AI (deterministički predlošci, jasno označeni).
+
+## Što radi automatski, a što traži čovjeka
+
+| Funkcionalnost | Stanje |
+|---|---|
+| **AI istraživanje brenda** iz web-stranice (naslovnica + „O nama”, meta, theme-color, najčešće boje) i zalijepljenog Instagram bia/opisa | ✅ AI, s označenim izvorima i tipom tvrdnje |
+| Instagram feed | ⚠️ Automatski dohvat nije moguć bez prijave ili Meta Graph API-ja. Bio i opise objava korisnik zalijepi u panel ili `instagramNotes` u receptu. |
+| **Product research**: SKU, EAN, varijante, cijena s vremenom provjere, sastav, upute, nutritivna tablica, konflikti podataka | ✅ deterministički iz JSON-LD-a službene stranice (AI se namjerno ne koristi) |
+| Brand research, strategija (3 koncepta), copywriting (caption, hashtagovi, alt, copy po slajdu) | ✅ AI (structured output + Zod validacija) |
+| Pozadine / scene | ✅ AI (Pollinations Flux ili OpenAI). Boja akcenta preuzima se iz palete brenda. |
+| Kompozicija slajdova (1080×1350, 1080×1080, 1080×1920), službeni packshot kao zaseban sloj | ✅ |
+| QA: dimenzije, safe margins, kontrast (WCAG, stvarni pikseli), pravopis (hunspell hr_HR), tvrdnje i deklaracija prema izvorima, CTA, brand pravila + AI pregled | ✅ (AI smije samo prijaviti problem, nikad odobriti) |
+| Odabir packshota, ručne QA odluke, odobrenje kampanje, „Ready to Publish” | 👤 čovjek |
+| Export: PNG/JPG, PDF izvještaj, JSON, captioni, promptovi, QA izvještaj, ZIP | ✅ |
+| Višekorisnički rad, autentikacija, Postgres, Storage | lokalno: jedan korisnik, JSON + datoteke · Supabase po želji (vidi niže) |
+
+Svaki rezultat u bazi nosi oznaku načina rada (`live`, `mock`, `demo`, `deterministic`) i providera ili modela. Mock izlaz se nikad ne prikazuje kao AI rezultat.
 
 ---
 
-## API ključevi (`.env.local`)
+## API ključevi (`.env.local`), svi opcionalni
 
 | Varijabla | Svrha |
 |---|---|
-| `ANTHROPIC_API_KEY` | Analiza brenda, strategija, copywriting, AI QA pregled. Model: `ANTHROPIC_MODEL` (zadano `claude-opus-5-5`), `ANTHROPIC_EFFORT` (zadano `high`). Uključen je server-side fallback na drugi model ako sigurnosni klasifikator odbije zahtjev. |
-| `IMAGE_PROVIDER=openai` + `OPENAI_API_KEY` | Generiranje pozadina (`OPENAI_IMAGE_MODEL`, zadano `gpt-image-1`). Prompt zabranjuje proizvode, ambalažu, logotipe i tekst. |
-| `DATA_BACKEND=supabase` + `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Postgres, Storage i Auth. |
+| `TEXT_PROVIDER` / `IMAGE_PROVIDER` | `auto` (zadano) ili eksplicitni provider (vidi `.env.example`) |
+| `GEMINI_API_KEY` / `GROQ_API_KEY` | Besplatni ključevi za brži tekstualni AI |
+| `ANTHROPIC_API_KEY` | Claude (`ANTHROPIC_MODEL`, zadano `claude-opus-5-5`; `ANTHROPIC_EFFORT`, zadano `high`), uz server-side fallback |
+| `OPENAI_API_KEY` | `gpt-image-1` za pozadine. Prompt zabranjuje proizvode, ambalažu, logotipe i tekst. |
+| `POLLINATIONS_API_KEY` | Diže limite besplatnog Pollinations tiera |
+| `DATA_BACKEND=supabase` + `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Postgres, Storage i Auth |
 
-Svi ključevi čitaju se isključivo na serveru (`src/lib/util/env.ts` je označen kao `server-only`; build pada ako ga uveze klijentska komponenta). Supabase anon ključ je javan po dizajnu, a podatke štiti RLS.
+Svi ključevi čitaju se isključivo na serveru (`src/lib/util/env.ts` je `server-only`).
 
 ### Supabase
 
@@ -130,9 +158,10 @@ Testovi ne ovise o internetu: lokalni HTTP fixture poslužuje sintetičku strani
 
 ## Poznati nedostaci
 
-- **Stvarni AI pozivi nisu izvršeni u ovom okruženju** jer ključevi nisu postavljeni. Anthropic i OpenAI adapteri implementirani su prema službenom SDK-u i API-ju, ali nisu pokrenuti protiv stvarnog API-ja. Svi prikazani rezultati dolaze iz mock načina ili su kurirani demo sadržaj.
+- Predane objave generirane su **besplatnim Pollinations providerom** (tekst i slike). Anthropic i OpenAI adapteri implementirani su prema službenom SDK-u i API-ju, ali u ovom okruženju nisu pokrenuti protiv stvarnog API-ja. Kvaliteta besplatnih modela je niža od Claudea, pa ljudski pregled ostaje obavezan.
+- Besplatni tier je spor (~45 s po AI odgovoru) i ima limit duljine prompta. Predugi prompti skraćuju se tako da ostanu početak i kraj. Za brži rad koristi besplatni Gemini ili Groq ključ.
 - Supabase adapter i autentikacija nisu testirani protiv stvarne instance.
-- Instagram feed se ne može automatski analizirati bez Meta Graph API pristupa. Objavljivanje i zakazivanje objava nisu implementirani.
+- Instagram feed se ne može automatski analizirati bez prijave ili Meta Graph API pristupa. Analiza se zato temelji na zalijepljenom biu i opisima objava. Objavljivanje i zakazivanje objava nisu implementirani.
 - Lokalni backend (JSON datoteka) namijenjen je jednom korisniku i jednom procesu. Za timski rad koristi Supabase.
 - Pravopis koristi hunspell hr_HR uz popis domenskih pojmova. Nepoznate riječi idu na HUMAN REVIEW, ne na FAIL.
 - Detekcija tvrdnji temelji se na pravilima (brojevi s jedinicama, zabranjeni izrazi, tvrdnje o učinku uz spomen proizvoda). Može propustiti suptilne tvrdnje, pa je potreban ljudski pregled.

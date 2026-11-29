@@ -84,7 +84,7 @@ export const qaStage: StageHandler = async (s) => {
   const gate = evaluateGate({ ...bundle.campaign, stages: { ...bundle.campaign.stages, qa: { ...(bundle.campaign.stages.qa ?? {}), status: "done", lastRunId: s.runId, approvedAt: null, approvedBy: null, error: null, updatedAt: nowIso() } } }, bundle.concepts, all, bundle.approvals);
   await ctx.repo.update("campaigns", bundle.campaign.id, { status: bundle.campaign.isDemo ? "demo_ready" : "in_review", updatedAt: nowIso() });
   return {
-    output: { counts: gate.counts, canPublish: gate.canPublish, blockers: gate.blockers.length, aiReview: providers.text.mode === "live" ? "izvršen" : "preskočen (MOCK — nema ANTHROPIC_API_KEY)" },
+    output: { counts: gate.counts, canPublish: gate.canPublish, blockers: gate.blockers.length, aiReview: providers.text.mode === "live" ? "izvršen" : "preskočen (MOCK — nema AI providera)" },
     mode: providers.text.mode === "live" ? "live" : "deterministic",
     provider: providers.text.mode === "live" ? `rules+${providers.text.name}` : "rules",
     model,

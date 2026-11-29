@@ -4,6 +4,7 @@ import type { AppContext } from "@/lib/context";
 import {
   Brand,
   BrandInput,
+  BrandIntelligence,
   CampaignBrief,
   CampaignInput,
   ConceptPatch,
@@ -40,12 +41,23 @@ export async function listBrands(ctx: AppContext) {
 export async function createBrand(ctx: AppContext, raw: unknown) {
   const input = BrandInput.parse(raw);
   if (input.website && !validateUrl(input.website)) throw new AppError("Web-stranica mora biti valjan http(s) URL", 422);
+  const extra = BrandCreateExtras.parse(raw ?? {});
   const now = nowIso();
-  return ctx.repo.insert("brands", Brand.parse({ ...input, id: newId(), ownerId: ctx.user.id, palette: DEFAULT_PALETTE, intelligence: null, isDemo: false, createdAt: now, updatedAt: now }));
+  return ctx.repo.insert(
+    "brands",
+    Brand.parse({ ...input, id: newId(), ownerId: ctx.user.id, palette: { ...DEFAULT_PALETTE, ...(extra.palette ?? {}) }, intelligence: extra.intelligence ?? null, isDemo: false, createdAt: now, updatedAt: now }),
+  );
 }
+
+/** Optional AI-autofill extras accepted on create (palette suggestion + brand intelligence). */
+const BrandCreateExtras = z.object({
+  palette: Brand.shape.palette.unwrap().partial().optional(),
+  intelligence: BrandIntelligence.nullable().optional(),
+});
 
 const BrandPatch = BrandInput.partial().extend({
   palette: Brand.shape.palette.unwrap().partial().optional(),
+  intelligence: BrandIntelligence.nullable().optional(),
 });
 
 export async function updateBrand(ctx: AppContext, brandId: string, raw: unknown) {

@@ -1,0 +1,39 @@
+{
+  "$comment": "Ulazi recepta za GymBeam Hrvatska. Pokretanje: npm run recipe -- recipe/gymbeam.json. Ključevi nisu potrebni (besplatni Pollinations); opcionalno ANTHROPIC/GEMINI/GROQ/OPENAI ključ u .env.local.",
+  "out": "deliverables/gymbeam",
+  "brand": {
+    "name": "GymBeam Hrvatska",
+    "website": "https://gymbeam.hr/",
+    "instagramHandle": "@gymbeamhr",
+    "instagramNotes": "",
+    "extraNotes": "Cilj kampanje: tri Instagram objave — (1) edukacija o proteinu (spremanja), (2) engagement oko rutine i kreatina (komentari), (3) predstavljanje proizvoda / interes za kupnju. Publika: rekreativci i ljudi koji treniraju 2–5× tjedno, 20–40 godina, Hrvatska. Ton: izravan, energičan, bez pretjeranih zdravstvenih obećanja. Proizvodi: Just Whey Grass-Fed Protein i 100% Kreatin monohidrat."
+  },
+  "products": [
+    {
+      "name": "Just Whey Grass-Fed Protein",
+      "url": "https://gymbeam.hr/protein-just-whey-gymbeam.html",
+      "selectedVariantSku": "115111",
+      "packshotUrl": "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/j/u/just_whey_1_kg_gymbeam.png",
+      "packshotNote": "Ljudski odabir iz službene galerije: etiketa „GOURMET VANILLA · NET WT. 1000 g” (SKU 115111). Za varijantu bez okusa nema čistog packshota."
+    },
+    {
+      "name": "100% Kreatin monohidrat",
+      "url": "https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html",
+      "selectedVariantSku": "110722",
+      "packshotUrl": "https://gymbeam.hr/media/catalog/product/cache/70f742f66feec18cb83790f14444a3d1/c/r/creatine_monohydrate_unflavoured_1000_g_gymbeam_1_.png",
+      "packshotNote": "Ljudski odabir iz službene galerije: etiketa „Creatine monohydrate · NET WT. 1000 g Unflavoured” (SKU 110722)."
+    }
+  ],
+  "campaign": {
+    "name": "GymBeam HR — Protein & Performance (AI recept)",
+    "brief": {
+      "objective": "Edukacija i interes za kupnju: tri objave s različitim ciljem (spremanja, komentari, klik na proizvod).",
+      "audience": "Rekreativci 20–40 u Hrvatskoj koji treniraju 2–5× tjedno i žele jednostavne, provjerene informacije o proteinu i kreatinu.",
+      "insight": "Publika je zasićena pretjeranim obećanjima; želi jasne, provjerljive informacije i praktičnu rutinu.",
+      "constraints": "Bez zdravstvenih tvrdnji koje nisu na službenoj stranici. Bez cijena. Ambalaža samo iz službenog packshota.",
+      "tone": "Izravan, energičan, prijateljski, stručan bez žargona.",
+      "formats": ["feed", "story"],
+      "visualStyle": "editorial-dark"
+    }
+  }
+}

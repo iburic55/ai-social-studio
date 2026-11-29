@@ -138,7 +138,7 @@ function Inner() {
               {data.campaign.isDemo && <span title={data.campaign.demoDisclaimer}><Badge tone="info">Demo · nije odobreno</Badge></span>}
             </div>
             <div className="truncate text-[12px] text-muted">
-              <Link className="hover:text-lime" href={`/brands/${data.brand.id}`}>{data.brand.name}</Link> · {data.campaign.brief.formats.join(" + ")} · tekst {data.providers.text.live ? "AI" : "mock"} · slike {data.providers.image.live ? "AI" : "proceduralne"}
+              <Link className="hover:text-lime" href={`/brands/${data.brand.id}`}>{data.brand.name}</Link> · {data.campaign.brief.formats.join(" + ")} · tekst {data.providers.text.live ? `AI (${data.providers.text.provider})` : "mock"} · slike {data.providers.image.live ? `AI (${data.providers.image.provider})` : "proceduralne"}
             </div>
           </div>
           <div className="hidden items-center gap-6 md:flex">

@@ -146,10 +146,27 @@ Write the post:
   };
 }
 
+/** Human colour name for an accent hex, so image models get the brand colour right. */
+export function colorName(hex: string) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return "lime green";
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  const l = (max + min) / 2;
+  if (d < 0.08) return l > 0.8 ? "white" : l < 0.2 ? "black" : "neutral grey";
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  const names: [number, string][] = [[15, "red"], [40, "orange"], [65, "yellow"], [90, "lime green"], [160, "green"], [195, "teal"], [250, "blue"], [290, "purple"], [335, "magenta"], [360, "red"]];
+  const base = names.find(([lim]) => h < lim)![1];
+  return `${l > 0.65 ? "light " : l < 0.3 ? "deep " : "vivid "}${base} (${hex.toLowerCase()})`;
+}
+
 export function imagePrompt(brand: Brand, campaign: Campaign, concept: ContentConcept, style: string, format: string) {
+  const accent = colorName(brand.palette.accent);
   const styleText: Record<string, string> = {
-    "editorial-dark": "deep charcoal/near-black environment, restrained vivid lime light accents, cinematic low-key lighting, premium sports-tech editorial",
-    "lime-pop": "bold flat vivid lime environment with soft shadows, high-energy graphic minimalism",
+    "editorial-dark": `deep charcoal/near-black environment, restrained ${accent} light accents, cinematic low-key lighting, premium sports-tech editorial`,
+    "lime-pop": `bold flat ${accent} environment with soft shadows, high-energy graphic minimalism`,
     "mono-minimal": "warm off-white studio, soft daylight, minimal Scandinavian sports aesthetic",
   };
   return {
