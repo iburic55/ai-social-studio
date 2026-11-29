@@ -91,7 +91,7 @@ function SlideStrip({ slides, active, onSelect, conceptId, format, livePreview }
         <button key={s.id} onClick={() => onSelect(s.id)} className={cx("relative shrink-0 overflow-hidden rounded-lg border-2 transition", s.id === active ? "border-lime" : "border-transparent opacity-75 hover:opacity-100")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={s.id === active && livePreview ? livePreview : slideSrc(s.id, s.version, renderKey)} alt={`Slajd ${s.order + 1}`} loading="lazy" className={cx("w-28 bg-panel object-cover", RATIO[format])} />
-          {s.id === active && livePreview && <span className="absolute bottom-1.5 right-1.5 rounded bg-lime px-1 py-0.5 text-[9px] font-bold uppercase text-ink">uživo</span>}
+          {s.id === active && livePreview && <span className="absolute bottom-1.5 right-1.5 rounded bg-lime px-1 py-0.5 text-[9px] font-bold uppercase text-on-accent">uživo</span>}
           <span className="absolute left-1.5 top-1.5 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] font-semibold">{s.order + 1}</span>
         </button>
       ))}

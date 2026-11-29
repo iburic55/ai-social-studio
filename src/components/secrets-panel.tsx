@@ -20,12 +20,14 @@ const LABEL: Record<string, string> = {
   OPENAI_API_KEY: "OpenAI Images",
   POLLINATIONS_API_KEY: "Pollinations",
 };
-const ACTION: Record<string, string> = { admin_password_set: "Postavljena admin lozinka", login_failed: "Neuspjela prijava", secret_set: "Ključ spremljen", secret_deleted: "Ključ obrisan" };
+const ACTION: Record<string, string> = { admin_password_set: "Postavljena admin lozinka", admin_password_changed: "Promijenjena admin lozinka", login_ok: "Uspješna prijava", login_failed: "Neuspjela prijava", login_locked: "Prijava zaključana (previše pokušaja)", secret_set: "Ključ spremljen", secret_deleted: "Ključ obrisan" };
 
 async function call<T>(body: unknown): Promise<T> {
   const r = await fetch("/api/admin/secrets", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin", cache: "no-store" });
   const j = await r.json().catch(() => ({}));
+  if (r.status === 401) window.location.reload();
   if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
+  window.dispatchEvent(new Event("admin:activity"));
   return j as T;
 }
 
@@ -126,9 +128,6 @@ function KeyRow({ s, onDone }: { s: Meta["secrets"][number]; onDone: () => void 
 export function SecretsPanel() {
   const toast = useToast();
   const [m, setM] = useState<Meta | null>(null);
-  const [pw, setPw] = useState("");
-  const [pw2, setPw2] = useState("");
-  const [busy, setBusy] = useState(false);
   const load = useCallback(async () => {
     const r = await fetch("/api/admin/secrets", { cache: "no-store", credentials: "same-origin" });
     if (r.ok) setM(await r.json());
@@ -138,22 +137,6 @@ export function SecretsPanel() {
   }, [load]);
   if (!m) return null;
 
-  const auth = async (action: "setup" | "login") => {
-    if (action === "setup" && pw !== pw2) return toast("Lozinke se ne podudaraju.", "err");
-    setBusy(true);
-    try {
-      await call({ action, password: pw });
-      setPw("");
-      setPw2("");
-      toast(action === "setup" ? "Admin lozinka postavljena. Trezor je otključan 15 min." : "Otključano na 15 min.");
-      load();
-    } catch (e) {
-      toast((e as Error).message, "err");
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
     <Card className="p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
@@ -162,37 +145,16 @@ export function SecretsPanel() {
             <ShieldCheck className="size-5 text-lime" /> API ključevi · šifrirani trezor
           </h3>
           <p className="mt-1 max-w-3xl text-[13px] text-muted">
-            Ključevi se šifriraju <b>AES-256-GCM</b> (zaseban nasumični IV i autentikacijska oznaka po ključu) glavnim ključem koji se čuva izvan projekta. Samo se upisuju — vrijednost se nikad ne vraća u preglednik, ne logira i ne izvozi. Svaka promjena traži admin lozinku (scrypt) i kratku sesiju od 15 min.
+            Ključevi se šifriraju <b>AES-256-GCM</b> (zaseban nasumični IV i autentikacijska oznaka po ključu) glavnim ključem koji se čuva izvan projekta. Samo se upisuju — vrijednost se nikad ne vraća u preglednik, ne logira i ne izvozi. Pristup ima samo prijavljeni admin (scrypt lozinka, sesija istječe nakon 15 min neaktivnosti).
           </p>
         </div>
-        {m.session && (
-          <Button
-            icon={<LogOut className="size-4" />}
-            onClick={async () => {
-              await call({ action: "logout" }).catch(() => undefined);
-              load();
-            }}
-          >
-            Zaključaj
-          </Button>
-        )}
       </div>
 
       {!m.sealedOk && <div className="mb-4 rounded-lg border border-fail/30 bg-fail/10 p-3 text-[13px] text-fail">Trezor je zapečaćen drugim glavnim ključem (promijenjen SECRETS_MASTER_KEY ili master.key). Spremljeni ključevi se ne mogu otvoriti — postavi izvorni glavni ključ ili ih unesi ponovno.</div>}
 
       {!m.session ? (
-        <div className="rounded-xl border border-line bg-raised/40 p-4">
-          <div className="mb-3 flex items-center gap-2 font-medium">
-            <Lock className="size-4 text-lime" /> {m.adminConfigured ? "Otključaj upravljanje ključevima" : "Postavi admin lozinku (jednom)"}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Input type="password" autoComplete={m.adminConfigured ? "current-password" : "new-password"} placeholder={m.adminConfigured ? "Admin lozinka" : "Nova lozinka (min. 12 znakova, 3 vrste znakova)"} value={pw} onChange={(e) => setPw(e.target.value)} className="min-w-[240px] flex-1" onKeyDown={(e) => e.key === "Enter" && m.adminConfigured && auth("login")} />
-            {!m.adminConfigured && <Input type="password" autoComplete="new-password" placeholder="Ponovi lozinku" value={pw2} onChange={(e) => setPw2(e.target.value)} className="min-w-[200px] flex-1" />}
-            <Button variant="primary" loading={busy} disabled={!pw} icon={<Unlock className="size-4" />} onClick={() => auth(m.adminConfigured ? "login" : "setup")}>
-              {m.adminConfigured ? "Otključaj" : "Postavi i otključaj"}
-            </Button>
-          </div>
-          <p className="mt-2 text-[11.5px] text-subtle">Nakon 5 pogrešnih pokušaja prijava se privremeno zaključava (do 15 min). Lozinka se ne može vratiti — ako je zaboraviš, obriši trezor i unesi ključeve ponovno.</p>
+        <div className="rounded-xl border border-review/30 bg-review/10 p-4 text-[13px] text-review">
+          Admin sesija je istekla. <button className="underline" onClick={() => window.location.reload()}>Prijavi se ponovno</button>
         </div>
       ) : (
         <div className="grid gap-3 xl:grid-cols-2">
@@ -210,7 +172,8 @@ export function SecretsPanel() {
               "AES-256-GCM, AAD veže šifrat uz naziv ključa — podmetanje ili izmjena se odbija",
               "HKDF-SHA256 izvodi zasebne ključeve za šifriranje i potpis sesije",
               "Admin lozinka: scrypt (N=2¹⁵, r=8, p=1) + usporedba u konstantnom vremenu",
-              "Sesija: HttpOnly, SameSite=Strict kolačić s HMAC potpisom, 15 min",
+              "Sesija: HMAC-potpisan HttpOnly, SameSite=Strict kolačić + registar na serveru (odjava ga odmah poništava), 15 min neaktivnosti / najviše 8 h",
+              "5 pogrešnih lozinki → zaključavanje 30 s … 15 min (pamti se i nakon restarta)",
               "CSRF zaštita (provjera Origin / Sec-Fetch-Site), odgovori bez keširanja",
               "Ključevi iz .env.local imaju prednost; vrijednosti se nikad ne prikazuju",
             ].map((t) => (
@@ -230,7 +193,7 @@ export function SecretsPanel() {
             <ul className="space-y-1">
               {m.audit.map((a, i) => (
                 <li key={i} className="flex items-center gap-2 text-muted">
-                  {a.action === "login_failed" ? <XCircle className="size-3.5 text-fail" /> : <CheckCircle2 className="size-3.5 text-pass" />}
+                  {a.action.startsWith("login_f") || a.action === "login_locked" ? <XCircle className="size-3.5 text-fail" /> : <CheckCircle2 className="size-3.5 text-pass" />}
                   <span className="tabular-nums text-subtle">{new Date(a.at).toLocaleString("hr-HR")}</span>
                   <span>{ACTION[a.action] ?? a.action}</span>
                   {a.name && <code className="text-[11px]">{a.name}</code>}

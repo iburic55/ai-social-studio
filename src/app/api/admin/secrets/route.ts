@@ -1,20 +1,33 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api";
-import { deleteSecret, getVaultSecret, hasAdminPassword, issueSession, listSecrets, SECRET_NAMES, SESSION_COOKIE, setSecret, setupAdminPassword, validateSecret, verifyAdminPassword, verifySession, type SecretName } from "@/lib/secrets/vault";
+import { changeAdminPassword, deleteSecret, loginLockedFor, revokeSession, sessionRemaining, getVaultSecret, hasAdminPassword, issueSession, listSecrets, SECRET_NAMES, SESSION_COOKIE, setSecret, setupAdminPassword, validateSecret, verifyAdminPassword, verifySession, type SecretName } from "@/lib/secrets/vault";
 import { AppError } from "@/lib/util/errors";
 
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "cache-control": "no-store, max-age=0", pragma: "no-cache", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" };
 
-function readCookie(req: Request, name: string) {
+/** All values of a cookie (a stale cookie from an older path may be sent alongside the current one). */
+function readCookies(req: Request, name: string) {
   const raw = req.headers.get("cookie") ?? "";
+  const out: string[] = [];
   for (const part of raw.split(/;\s*/)) {
     const i = part.indexOf("=");
-    if (i > 0 && part.slice(0, i) === name) return decodeURIComponent(part.slice(i + 1));
+    if (i > 0 && part.slice(0, i) === name) {
+      try {
+        out.push(decodeURIComponent(part.slice(i + 1)));
+      } catch {
+        /* malformed → ignore */
+      }
+    }
   }
-  return null;
+  return out;
+}
+/** The session token to use: the first one that verifies, else the first one present. */
+function readCookie(req: Request, name: string) {
+  const all = readCookies(req, name);
+  return all.find((t) => verifySession(t, false)) ?? all[0] ?? null;
 }
 
 /** CSRF: state-changing requests must come from this origin (SameSite=Strict cookie is the second layer). */
@@ -43,9 +56,11 @@ function json(data: unknown, init?: { status?: number; session?: { token: string
       httpOnly: true,
       sameSite: "strict",
       secure: Boolean(init.secure),
-      path: "/api/admin/secrets",
+      path: "/",
       maxAge: init.session === "clear" ? 0 : init.session.maxAge,
     });
+    // remove the cookie older versions scoped to the API path
+    res.headers.append("set-cookie", `${SESSION_COOKIE}=; Path=/api/admin/secrets; Max-Age=0; HttpOnly; SameSite=Strict`);
   }
   return res;
 }
@@ -54,7 +69,12 @@ const isHttps = (req: Request) => new URL(req.url).protocol === "https:" || req.
 
 export async function GET(req: Request) {
   try {
-    return json({ ...listSecrets(), session: verifySession(readCookie(req, SESSION_COOKIE)) });
+    const token = readCookie(req, SESSION_COOKIE);
+    const session = verifySession(token, false);
+    const meta = listSecrets();
+    // unauthenticated callers learn only whether a password exists — no paths, key status or audit trail
+    if (!session) return json({ adminConfigured: meta.adminConfigured, sealedOk: meta.sealedOk, session: false, lockedForMs: loginLockedFor(), secrets: [], audit: [] });
+    return json({ ...meta, session, remainingMs: sessionRemaining(token) });
   } catch (e) {
     return errorResponse(e);
   }
@@ -64,6 +84,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("setup"), password: z.string().max(256) }),
   z.object({ action: z.literal("login"), password: z.string().max(256) }),
   z.object({ action: z.literal("logout") }),
+  z.object({ action: z.literal("change_password"), current: z.string().max(256), next: z.string().max(256) }),
   z.object({ action: z.literal("set"), name: z.enum(SECRET_NAMES), value: z.string().max(600) }),
   z.object({ action: z.literal("delete"), name: z.enum(SECRET_NAMES) }),
   z.object({ action: z.literal("test"), name: z.enum(SECRET_NAMES) }),
@@ -107,12 +128,29 @@ export async function POST(req: Request) {
     }
     if (body.action === "login") {
       const r = verifyAdminPassword(body.password);
-      if (!r.ok) throw new AppError(r.retryInMs ? `Previše pokušaja. Pokušaj ponovno za ${Math.ceil(r.retryInMs / 1000)} s.` : "Pogrešna lozinka.", r.retryInMs ? 429 : 401);
+      if (!r.ok) {
+        if (r.retryInMs) throw new AppError(`Previše pogrešnih pokušaja — prijava je zaključana još ${Math.ceil(r.retryInMs / 1000)} s.`, 429, "locked", { retryInMs: r.retryInMs });
+        throw new AppError(`Pogrešna lozinka.${r.attemptsLeft != null && r.attemptsLeft <= 3 ? ` Još ${r.attemptsLeft} pokušaj${r.attemptsLeft === 1 ? "" : "a"} prije privremenog zaključavanja.` : ""}`, 401);
+      }
       return json({ ok: true }, { session: issueSession(), secure });
     }
-    if (body.action === "logout") return json({ ok: true }, { session: "clear", secure });
+    if (body.action === "logout") {
+      revokeSession(readCookie(req, SESSION_COOKIE));
+      return json({ ok: true }, { session: "clear", secure });
+    }
 
     if (!authed) throw new AppError("Sesija je istekla — ponovno upiši admin lozinku.", 401, "unauthorized");
+
+    if (body.action === "change_password") {
+      try {
+        changeAdminPassword(body.current, body.next);
+      } catch (e) {
+        const err = e as Error & { status?: number };
+        throw new AppError(err.message, err.status ?? 422);
+      }
+      // every other session was revoked; issue a fresh one for this browser
+      return json({ ok: true }, { session: issueSession(), secure });
+    }
 
     if (body.action === "set") {
       const v = validateSecret(body.name, body.value);

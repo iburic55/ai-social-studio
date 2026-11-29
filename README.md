@@ -83,6 +83,8 @@ Svaki rezultat u bazi nosi oznaku načina rada (`live`, `mock`, `demo`, `determi
 
 ## Admin: limiti, potrošnja i ključevi (`/admin`)
 
+**Cijela stranica `/admin` zaključana je admin lozinkom.** Pri prvom otvaranju postavljaš lozinku, a poslije je upisuješ na zaslonu za prijavu. Bez prijave server ne vraća ni potrošnju (`/api/admin/status` → 401) ni podatke o ključevima, putanje i zapis promjena. Prikazuje se samo je li lozinka postavljena. Na vrhu stranice su odbrojavanje sesije, **Promijeni lozinku** i **Odjava**.
+
 - **Potrošnja i limiti po provideru**: današnji pozivi, uspješnost, prosječno trajanje i čekanja na limit. Gdje provider to javlja, prikazuje se i preostali broj poziva (Groq x-ratelimit zaglavlja ili procjena dnevnog limita). Prsten odbrojava do sljedećeg besplatnog odgovora (Pollinations: 1 u 45 s).
 - **Status servisa uživo** (Pollinations tekst i slike, AI Horde s ETA reda čekanja), graf poziva u zadnja 24 h, zadnji pozivi (bez sadržaja promptova), pohrana i ograničenja aplikacije. Stranica se osvježava svakih 5 s.
 - Svaki AI poziv bilježi se u `data/usage.jsonl` (provider, model, trajanje, status, limit zaglavlja). Ključevi i promptovi se ne bilježe.
@@ -96,14 +98,18 @@ Ključevi se mogu upisati izravno u aplikaciju (Admin → *API ključevi · šif
 | Šifriranje u mirovanju | AES-256-GCM, nasumični 96-bitni IV po zapisu, 128-bitni auth tag. AAD veže šifrat uz naziv ključa, pa se izmijenjeni ili podmetnuti zapis odbija. |
 | Hijerarhija ključeva | 256-bitni master ključ iz `SECRETS_MASTER_KEY` (env) ili jednom generiran u `~/.ai-social-studio/master.key`, izvan projekta i izvan `data/`, s pravima samo za vlasnika. HKDF-SHA256 iz njega izvodi zasebne ključeve za šifriranje i potpis sesija. Key-check vrijednost otkriva promjenu master ključa. |
 | Samo upis | Vrijednost ključa nikad se ne vraća u preglednik, ne logira i ne izvozi. UI prikazuje samo „postavljen”, otisak (prvih 8 znakova SHA-256) i vrijeme. |
-| Pristup | Admin lozinka: scrypt N=2¹⁵, r=8, p=1, 16-bajtni salt, usporedba u konstantnom vremenu, politika jakosti. Nakon 5 pogrešnih pokušaja slijedi eksponencijalno zaključavanje (do 15 min). |
-| Sesija | HttpOnly, SameSite=Strict kolačić s HMAC-SHA256 potpisom, 15 min, ograničen na `/api/admin/secrets`. Secure flag uključuje se na HTTPS-u. |
+| Pristup | Admin lozinka: scrypt N=2¹⁵, r=8, p=1, 16-bajtni salt, usporedba u konstantnom vremenu. Politika jakosti: najmanje 12 znakova i 3 od 4 vrste znakova. Česte riječi (password, admin, 123456…) i ponavljanja se odbijaju. Nakon 5 pogrešnih pokušaja slijedi eksponencijalno zaključavanje od 30 s do 15 min. Brojač je spremljen u trezoru, pa ga restart servera ne poništava. Promjena lozinke traži trenutnu lozinku i odjavljuje sve ostale sesije. |
+| Sesija | HttpOnly, SameSite=Strict kolačić s HMAC-SHA256 potpisom i registar sesija na serveru. Odjava zato poništava sesiju odmah. Sesija istječe nakon 15 min neaktivnosti, a najkasnije nakon 8 h. Pozadinsko osvježavanje dashboarda ne produžuje sesiju. Restart servera odjavljuje sve. Secure flag uključuje se na HTTPS-u. |
 | CSRF / web | Provjera `Origin` i `Sec-Fetch-Site`, odgovori `no-store`, `nosniff`, `no-referrer`. Tijelo zahtjeva nikad se ne vraća u greškama. |
 | Validacija | Prihvaća se bilo koji format ključa (8–500 znakova, bez razmaka i kontrolnih znakova). Gumb „Testiraj” šalje najjeftiniji autentificirani poziv (popis modela, bez troška). |
 | Mreža | `npm run dev` i `npm start` vežu se samo na `127.0.0.1`. Za LAN postoji `npm run dev:lan`, ali tada obavezno koristi jaku admin lozinku. |
 | Prioritet | Ključ iz `.env.local` ima prednost pred trezorom. Trezor (`data/secrets.vault.json`) i master ključ su izvan gita. |
 
 Ograničenja: JavaScript ne može pouzdano obrisati string iz memorije, pa je dekriptirani ključ prisutan u memoriji poslužitelja dok se koristi. Za više korisnika i produkciju preporučuje se upravljani KMS (npr. AWS KMS, GCP KMS ili Azure Key Vault) umjesto lokalnog master ključa.
+
+## Tema: svijetla, tamna ili prema sustavu
+
+Prekidač je na dnu bočnog izbornika (na mobitelu u zaglavlju). Izbor se pamti u pregledniku i primjenjuje prije prvog iscrtavanja, pa nema bljeska pogrešne teme. Sve boje su CSS tokeni (`src/app/globals.css`, `[data-theme="light"]`). Pregled Instagram objave prati odabranu temu kao pravi Instagram.
 
 ## AI asistent (chatbot) i AI pomoć pri pisanju
 

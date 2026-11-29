@@ -53,7 +53,7 @@ export function AiAssist({ campaignId, field, text, onApply, compact = false }: 
       </div>
       <div className="mt-2 flex gap-1.5">
         <input value={custom} onChange={(e) => setCustom(e.target.value)} onKeyDown={(e) => e.key === "Enter" && custom.trim() && (e.preventDefault(), ask())} placeholder="Vlastita uputa, npr. „spomeni trening nogu”" className="h-8 flex-1 rounded-md border border-line-strong bg-ink px-2.5 text-[12.5px] outline-none focus:border-lime/50" />
-        <button type="button" disabled={!custom.trim() || Boolean(busy)} onClick={() => ask()} className="inline-flex h-8 items-center gap-1 rounded-md bg-lime px-2.5 text-[12px] font-medium text-ink disabled:opacity-40">
+        <button type="button" disabled={!custom.trim() || Boolean(busy)} onClick={() => ask()} className="inline-flex h-8 items-center gap-1 rounded-md bg-lime px-2.5 text-[12px] font-medium text-on-accent disabled:opacity-40">
           {busy === "custom" ? <Loader2 className="size-3 animate-spin" /> : <Wand2 className="size-3" />} Primijeni
         </button>
       </div>
@@ -63,7 +63,7 @@ export function AiAssist({ campaignId, field, text, onApply, compact = false }: 
           <div className="whitespace-pre-wrap text-[13px] leading-relaxed">{s.text}</div>
           <div className="mt-1.5 text-[11px] text-subtle">{s.note} · {s.provider} · {(s.ms / 1000).toFixed(1)} s</div>
           <div className="mt-2 flex gap-1.5">
-            <button type="button" onClick={() => { onApply(s.text); setS(null); toast("Prijedlog primijenjen — pregled se osvježava uživo, spremi verziju kad si zadovoljan."); }} className="inline-flex h-7 items-center gap-1 rounded-md bg-lime px-2.5 text-[12px] font-medium text-ink">
+            <button type="button" onClick={() => { onApply(s.text); setS(null); toast("Prijedlog primijenjen — pregled se osvježava uživo, spremi verziju kad si zadovoljan."); }} className="inline-flex h-7 items-center gap-1 rounded-md bg-lime px-2.5 text-[12px] font-medium text-on-accent">
               <Check className="size-3.5" /> Prihvati
             </button>
             <button type="button" onClick={() => setS(null)} className="inline-flex h-7 items-center gap-1 rounded-md border border-line-strong px-2.5 text-[12px] text-muted hover:text-fg">

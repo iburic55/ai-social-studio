@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/sidebar";
 import { Assistant } from "@/components/assistant";
 import { ToastProvider } from "@/components/ui";
 import { providerStatus } from "@/lib/util/env";
+import { THEME_INIT } from "@/lib/theme-init";
 
 const inter = localFont({
   src: [
@@ -33,7 +34,11 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const status = providerStatus();
   return (
-    <html lang="hr" className={`${inter.variable} ${grotesk.variable}`}>
+    // data-theme is set by THEME_INIT before paint, so the attribute legitimately differs from the SSR value
+    <html lang="hr" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${grotesk.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body className="min-h-screen">
         <ToastProvider>
           <div className="flex min-h-screen flex-col lg:flex-row">

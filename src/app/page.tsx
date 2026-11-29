@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, FlaskConical, Plus } from "lucide-react";
+import { ArrowRight, Boxes, CheckCircle2, Download, FlaskConical, GalleryVerticalEnd, Plus, Rocket, Sparkles, Store, Wand2 } from "lucide-react";
 import { requireContext } from "@/lib/context";
 import { STAGES } from "@/lib/domain/schemas";
-import { listCampaigns } from "@/lib/services/domain";
+import { listBrands, listCampaigns } from "@/lib/services/domain";
 import { loadCampaignBundle } from "@/lib/services/bundle";
 import { evaluateGate } from "@/lib/qa/gate";
 import { providerStatus } from "@/lib/util/env";
 import { DemoButton } from "@/components/demo-button";
 import { CampaignActions } from "@/components/entity-actions";
-import { PageHeader, StatusLabel } from "@/components/page";
+import { StatusLabel } from "@/components/page";
 
 export default async function Dashboard() {
   const ctx = await requireContext();
-  const campaigns = await listCampaigns(ctx);
+  const [campaigns, brands] = await Promise.all([listCampaigns(ctx), listBrands(ctx)]);
   const rows = await Promise.all(
     campaigns.map(async (c) => {
       const b = await loadCampaignBundle(ctx, c.id);
@@ -26,36 +26,105 @@ export default async function Dashboard() {
     }),
   );
   const status = providerStatus();
+  const posts = rows.reduce((n, r) => n + r.concepts, 0);
+  const withVisuals = rows.filter((r) => r.slides > 0).length;
+  const ready = rows.filter((r) => r.gate.canPublish).length;
+  const exported = rows.filter((r) => ["done", "approved"].includes(r.c.stages.export?.status ?? "")).length;
+  const latest = rows[0]?.c;
+  const steps = [
+    { icon: Store, title: "Brend", text: "AI istraži web i popuni profil", done: brands.length > 0, href: "/brands/new", cta: "Dodaj brend" },
+    { icon: Rocket, title: "Kampanja", text: "Cilj, proizvodi, formati", done: campaigns.length > 0, href: brands.length === 1 ? `/campaigns/new?brand=${brands[0].id}` : "/campaigns/new", cta: "Nova kampanja" },
+    { icon: Wand2, title: "Generiraj", text: "Autopilot: koncepti, tekst, vizuali, QA", done: withVisuals > 0, href: latest ? `/campaigns/${latest.id}?autopilot=1` : "/campaigns/new", cta: "Pokreni autopilot" },
+    { icon: Download, title: "Uredi i izvezi", text: "Studio uživo, odobrenje, ZIP paket", done: exported > 0 || ready > 0, href: latest ? `/campaigns/${latest.id}` : "/campaigns/new", cta: "Otvori radni prostor" },
+  ];
+  const nextIdx = steps.findIndex((x) => !x.done);
+  const primary = nextIdx === -1 ? { href: "/campaigns/new", cta: "Nova kampanja" } : steps[nextIdx];
+  const strip = (l: string) => l.replace(/ \(.*\)$/, "");
   return (
     <div className="ambient min-h-screen"><div className="mx-auto max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
-      <PageHeader
-        eyebrow="Workspace"
-        title="Kampanje"
-        subtitle="Od brand briefa do provjerenih Instagram objava. Svaka faza se sprema, može se ponoviti zasebno i ima jasan trag izvora."
-        actions={
-          <>
-            <DemoButton />
-            <Link href="/campaigns/new" className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg bg-lime px-4 text-sm font-medium text-ink hover:bg-[#d4fb55]">
-              <Plus className="size-4" /> Nova kampanja
-            </Link>
-          </>
-        }
-      />
-
-      <div className="mb-8 grid gap-3 sm:grid-cols-3">
-        {[
-          { k: "Tekstualni AI", v: `${status.text.label} · ${status.text.model}`, live: status.text.live },
-          { k: "Generiranje slika", v: status.image.misconfigured ? "IMAGE_PROVIDER=openai, ali nema ključa → proceduralno" : `${status.image.label} · ${status.image.model}`, live: status.image.live },
-          { k: "Podaci i storage", v: status.data.backend === "supabase" ? "Supabase (Postgres + Storage + Auth)" : "Lokalno (JSON + datoteke)", live: status.data.ready },
-        ].map((x) => (
-          <div key={x.k} className="rounded-xl border border-line bg-panel px-4 py-3.5">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-              {x.k}
-              <span className={`size-1.5 rounded-full ${x.live ? "bg-lime shadow-[0_0_8px_#c6f432]" : "bg-review"}`} />
+      {/* hero */}
+      <section className="rise relative mb-6 overflow-hidden rounded-3xl border border-line bg-panel/70 p-6 md:p-8">
+        <div className="grid-bg pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[11.5px] font-semibold text-lime">
+              <Sparkles className="size-3.5" /> AI content studio · besplatni AI
             </div>
-            <div className="mt-1.5 text-sm">{x.v}</div>
+            <h1 className="font-display text-[32px] font-bold leading-[1.05] tracking-tight md:text-[44px]">
+              Od Instagram brenda do <span className="text-gradient">tri gotove objave</span>
+            </h1>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">Svaka faza se sprema i može se ponoviti zasebno. Izvori su označeni kao provjereni ili pretpostavka, a QA provjerava objave prije izvoza.</p>
           </div>
+          <div className="flex flex-wrap gap-2">
+            <DemoButton />
+            <Link href={primary.href} className="focus-ring inline-flex h-11 items-center gap-2 rounded-xl bg-lime px-5 text-sm font-semibold text-on-accent shadow-[0_10px_30px_-12px_var(--color-lime)] hover:bg-lime-hover">
+              {primary.cta} <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* guided steps */}
+        <ol className="relative mt-7 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((x, i) => {
+            const current = i === nextIdx;
+            return (
+              <li key={x.title}>
+                <Link href={x.href} className={`card-hover group flex h-full gap-3 rounded-2xl border p-3.5 ${current ? "border-lime/50 bg-lime/[0.07]" : "border-line bg-panel"}`}>
+                  <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${x.done ? "bg-pass/15 text-pass" : current ? "pulse bg-lime text-on-accent" : "bg-raised text-subtle"}`}>
+                    {x.done ? <CheckCircle2 className="size-5" /> : <x.icon className="size-5" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">
+                      Korak {i + 1}
+                      {current && <span className="text-lime">· sljedeće</span>}
+                      {x.done && <span className="text-pass">· gotovo</span>}
+                    </span>
+                    <span className="block font-display text-[15px] font-semibold">{x.title}</span>
+                    <span className="block text-[12px] leading-snug text-muted">{x.text}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* KPIs */}
+      <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { k: "Brendovi", v: brands.length, icon: Boxes, tone: "text-info bg-info/12", href: "/brands" },
+          { k: "Kampanje", v: campaigns.length, icon: Rocket, tone: "text-lime bg-lime/12", href: "/#kampanje" },
+          { k: "Objave", v: posts, icon: GalleryVerticalEnd, tone: "text-pink bg-pink/12", href: "/posts" },
+          { k: "Spremno za objavu", v: ready, icon: CheckCircle2, tone: "text-pass bg-pass/12", href: "/posts" },
+        ].map((x) => (
+          <Link key={x.k} href={x.href} className="card-hover flex items-center gap-3 rounded-2xl border border-line bg-panel px-4 py-3.5">
+            <span className={`grid size-10 place-items-center rounded-xl ${x.tone}`}><x.icon className="size-5" /></span>
+            <span>
+              <span className="block font-display text-2xl font-bold leading-none tabular-nums">{x.v}</span>
+              <span className="mt-1 block text-[12px] text-muted">{x.k}</span>
+            </span>
+          </Link>
         ))}
+      </div>
+
+      <div id="kampanje" className="mb-4 flex scroll-mt-6 flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="font-display text-[22px] font-bold tracking-tight">Tvoje kampanje</h2>
+          <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11.5px]">
+            {[
+              { k: "Tekst", v: strip(status.text.label), live: status.text.live },
+              { k: "Slike", v: status.image.misconfigured ? "proceduralno" : strip(status.image.label), live: status.image.live },
+              { k: "Podaci", v: status.data.backend === "supabase" ? "Supabase" : "lokalno", live: status.data.ready },
+            ].map((x) => (
+              <span key={x.k} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-0.5 text-muted">
+                <span className={`size-1.5 rounded-full ${x.live ? "bg-lime shadow-[0_0_8px_var(--color-lime)]" : "bg-review"}`} /> {x.k}: {x.v}
+              </span>
+            ))}
+          </div>
+        </div>
+        <Link href="/campaigns/new" className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-panel px-3 text-[13px] hover:border-lime/50 hover:text-lime">
+          <Plus className="size-4" /> Nova kampanja
+        </Link>
       </div>
 
       {rows.length === 0 ? (
@@ -77,8 +146,8 @@ export default async function Dashboard() {
           {rows.map(({ c, gate, done, stale, failed, slides, concepts, covers }, idx) => {
             const readiness = gate.counts.total ? Math.round((gate.counts.PASS / gate.counts.total) * 100) : 0;
             return (
-              <Link key={c.id} href={`/campaigns/${c.id}`} className={`group overflow-hidden rounded-2xl border border-line bg-panel transition hover:-translate-y-0.5 hover:border-lime/40 hover:shadow-[0_20px_60px_-30px_rgba(198,244,50,0.35)] ${idx === 0 ? "md:col-span-2 xl:col-span-2" : ""}`}>
-                <div className="relative flex h-56 items-end gap-3 overflow-hidden bg-gradient-to-br from-lime/[0.10] via-ink to-ink px-5 pb-0 pt-6">
+              <Link key={c.id} href={`/campaigns/${c.id}`} className={`card-hover group overflow-hidden rounded-2xl border border-line bg-panel ${idx === 0 ? "md:col-span-2 xl:col-span-2" : ""}`}>
+                <div className="relative flex h-56 items-end gap-3 overflow-hidden bg-gradient-to-br from-lime/[0.14] via-raised/40 to-info/[0.08] px-5 pb-0 pt-6">
                   {covers.length ? (
                     covers.map((s, i) => (
                       // eslint-disable-next-line @next/next/no-img-element

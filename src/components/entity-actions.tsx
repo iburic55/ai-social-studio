@@ -10,7 +10,7 @@ function Overlay({ children, onBackdrop, danger }: { children: ReactNode; onBack
   if (typeof document === "undefined") return null;
   return createPortal(
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-ink/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-scrim/60 p-4 backdrop-blur-sm"
       onClick={(e) => e.stopPropagation()}
       onMouseDown={(e) => e.target === e.currentTarget && onBackdrop()}
       role="dialog"

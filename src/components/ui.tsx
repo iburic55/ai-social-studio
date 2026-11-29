@@ -14,8 +14,8 @@ export function Button({ variant = "secondary", size = "md", loading, icon, clas
       className={cx(
         "focus-ring inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap",
         size === "sm" ? "h-8 px-3 text-[13px]" : "h-10 px-4 text-sm",
-        variant === "primary" && "bg-lime text-ink hover:bg-[#d4fb55]",
-        variant === "secondary" && "border border-line-strong bg-raised text-fg hover:border-subtle hover:bg-[#1d211f]",
+        variant === "primary" && "bg-lime text-on-accent hover:bg-lime-hover",
+        variant === "secondary" && "border border-line-strong bg-raised text-fg hover:border-subtle hover:bg-hover",
         variant === "ghost" && "text-muted hover:bg-raised hover:text-fg",
         variant === "danger" && "border border-fail/30 bg-fail/10 text-fail hover:bg-fail/20",
         className,
@@ -141,7 +141,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed bottom-5 right-5 z-50 flex w-[min(420px,calc(100vw-2.5rem))] flex-col gap-2">
         {items.map((t) => (
-          <div key={t.id} className={cx("pointer-events-auto rounded-lg border px-4 py-3 text-sm shadow-2xl backdrop-blur", t.tone === "ok" ? "border-lime/30 bg-[#141a0b]/95 text-lime" : "border-fail/30 bg-[#1d0f0f]/95 text-fail")}>
+          <div key={t.id} className={cx("pointer-events-auto rounded-lg border px-4 py-3 text-sm shadow-2xl backdrop-blur", t.tone === "ok" ? "border-lime/30 bg-panel/95 text-lime" : "border-fail/30 bg-panel/95 text-fail")}>
             {t.text}
           </div>
         ))}

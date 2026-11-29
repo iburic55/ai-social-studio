@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the in-app theme switch, not only the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-ink: #070808;
   --color-base: #0b0c0c;
@@ -12,6 +15,12 @@
   --color-subtle: #5f6662;
   --color-lime: #c6f432;
   --color-lime-dim: #9fc523;
+  --color-lime-hover: #d4fb55;
+  --color-on-accent: #0b0c0c;
+  --color-hover: #1d211f;
+  --color-scrim: #070808;
+  --color-violet: #a78bfa;
+  --color-pink: #f472b6;
   --color-pass: #4ade80;
   --color-fail: #f87171;
   --color-review: #fbbf24;
@@ -21,8 +30,49 @@
   --radius-xl: 14px;
 }
 
-:root {
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --ambient-a: rgba(198, 244, 50, 0.09);
+  --ambient-b: rgba(125, 211, 252, 0.06);
+  --ambient-c: rgba(167, 139, 250, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+/* ───────── light theme: same tokens, light values ───────── */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #ffffff;
+  --color-base: #f3f4ef;
+  --color-panel: #ffffff;
+  --color-raised: #eef0e9;
+  --color-line: #e2e5dc;
+  --color-line-strong: #cfd4c8;
+  --color-fg: #111513;
+  --color-muted: #4f5752;
+  --color-subtle: #7a827c;
+  --color-lime: #4d7c0f;
+  --color-lime-dim: #3f6212;
+  --color-lime-hover: #3f6212;
+  --color-on-accent: #ffffff;
+  --color-hover: #e6e9e1;
+  --color-scrim: #0f1412;
+  --color-pass: #15803d;
+  --color-fail: #dc2626;
+  --color-review: #b45309;
+  --color-info: #0369a1;
+  --color-violet: #7c3aed;
+  --color-pink: #db2777;
+  --ambient-a: rgba(132, 204, 22, 0.16);
+  --ambient-b: rgba(14, 165, 233, 0.1);
+  --ambient-c: rgba(124, 58, 237, 0.07);
+  --grid-line: rgba(17, 21, 19, 0.05);
+  --shadow-card: 0 1px 2px rgba(17, 21, 19, 0.04), 0 4px 16px -8px rgba(17, 21, 19, 0.08);
+}
+[data-theme="light"] .bg-panel,
+[data-theme="light"] .glass {
+  box-shadow: var(--shadow-card);
 }
 html,
 body {
@@ -35,17 +85,21 @@ body {
 }
 ::selection {
   background: var(--color-lime);
-  color: #0b0c0c;
+  color: var(--color-on-accent);
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2e3330 transparent;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+html.theme-anim,
+html.theme-anim * {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
 }
 .focus-ring {
   @apply outline-none focus-visible:ring-2 focus-visible:ring-lime/70 focus-visible:ring-offset-2 focus-visible:ring-offset-base;
 }
 .grid-bg {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 @keyframes shimmer {
@@ -57,7 +111,7 @@ body {
   }
 }
 .skeleton {
-  background: linear-gradient(90deg, #151817 25%, #1d2120 50%, #151817 75%);
+  background: linear-gradient(90deg, var(--color-raised) 25%, var(--color-hover) 50%, var(--color-raised) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
 }
@@ -65,8 +119,9 @@ body {
 /* ───────── 2026 visual layer ───────── */
 .ambient {
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(198, 244, 50, 0.09), transparent 60%),
-    radial-gradient(50rem 30rem at -10% 10%, rgba(125, 211, 252, 0.06), transparent 60%),
+    radial-gradient(60rem 30rem at 85% -10%, var(--ambient-a), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 10%, var(--ambient-b), transparent 60%),
+    radial-gradient(40rem 26rem at 50% 110%, var(--ambient-c), transparent 60%),
     var(--color-base);
 }
 .glass {
@@ -127,4 +182,20 @@ body {
   .pulse {
     animation: pulse-ring 1.8s ease-out infinite;
   }
+}
+
+/* ───────── brand gradient text & cards ───────── */
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-lime), var(--color-info) 55%, var(--color-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.card-hover {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-lime) 40%, transparent);
+  box-shadow: 0 20px 50px -30px color-mix(in srgb, var(--color-lime) 45%, transparent);
 }

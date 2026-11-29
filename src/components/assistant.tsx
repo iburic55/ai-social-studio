@@ -41,8 +41,13 @@ export function Assistant() {
         setOpen((o) => !o);
       }
     };
+    const show = () => setOpen(true);
     window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
+    window.addEventListener("assistant:open", show);
+    return () => {
+      window.removeEventListener("keydown", h);
+      window.removeEventListener("assistant:open", show);
+    };
   }, []);
 
   const send = async (text: string) => {
@@ -93,14 +98,14 @@ export function Assistant() {
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-lime px-4 py-3 text-sm font-semibold text-ink shadow-[0_8px_30px_rgba(198,244,50,0.25)] transition hover:scale-[1.03]" title="AI asistent (Ctrl+J)">
+        <button onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-lime px-4 py-3 text-sm font-semibold text-on-accent shadow-[0_8px_30px_color-mix(in_srgb,var(--color-lime)_30%,transparent)] transition hover:scale-[1.03]" title="AI asistent (Ctrl+J)">
           <Bot className="size-5" /> AI asistent
         </button>
       )}
       {open && (
         <div className="fixed bottom-5 right-5 z-40 flex h-[min(640px,calc(100vh-40px))] w-[min(420px,calc(100vw-40px))] flex-col overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-2xl">
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-            <span className="grid size-8 place-items-center rounded-lg bg-lime text-ink"><Sparkles className="size-4" /></span>
+            <span className="grid size-8 place-items-center rounded-lg bg-lime text-on-accent"><Sparkles className="size-4" /></span>
             <div className="min-w-0 flex-1">
               <div className="font-display text-[15px] font-semibold">AI asistent</div>
               <div className="flex items-center gap-1 text-[11px] text-subtle"><ShieldCheck className="size-3" /> radnje izvršava tek nakon tvoje potvrde · Ctrl+J</div>
@@ -110,7 +115,7 @@ export function Assistant() {
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
             {msgs.map((m, mi) => (
               <div key={mi} className={cx("flex", m.role === "user" ? "justify-end" : "justify-start")}>
-                <div className={cx("max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed", m.role === "user" ? "bg-lime text-ink" : "bg-raised")}>
+                <div className={cx("max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed", m.role === "user" ? "bg-lime text-on-accent" : "bg-raised")}>
                   <div className="whitespace-pre-wrap">{m.content}</div>
                   {m.actions && m.actions.length > 0 && (
                     <div className="mt-2.5 space-y-1.5">
@@ -168,7 +173,7 @@ export function Assistant() {
               placeholder={campaignId ? "Npr. „regeneriraj pozadinu objave 2”" : "Što želiš napraviti?"}
               className="max-h-32 min-h-10 flex-1 resize-none rounded-xl border border-line-strong bg-ink px-3 py-2.5 text-[13.5px] outline-none focus:border-lime/50"
             />
-            <button type="submit" disabled={!input.trim() || busy} className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-ink disabled:opacity-40" aria-label="Pošalji">
+            <button type="submit" disabled={!input.trim() || busy} className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-on-accent disabled:opacity-40" aria-label="Pošalji">
               <ArrowUp className="size-5" />
             </button>
           </form>

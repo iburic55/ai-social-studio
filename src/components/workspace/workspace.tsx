@@ -183,7 +183,7 @@ function Inner() {
                 onClick={() => setActive((j.stages.find((k) => !isDone(data.stages.find((s) => s.key === k)!.state.status)) ?? (j.key === "create" ? "carousel" : j.stages[0])) as StageKey)}
                 className={cx("focus-ring group relative flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition", current ? "glow-border border-transparent bg-raised" : "border-line bg-panel/60 hover:border-line-strong")}
               >
-                <span className={cx("grid size-8 shrink-0 place-items-center rounded-lg", n === j.stages.length ? "bg-lime text-ink" : current ? "bg-lime/15 text-lime" : "bg-raised text-muted")}>
+                <span className={cx("grid size-8 shrink-0 place-items-center rounded-lg", n === j.stages.length ? "bg-lime text-on-accent" : current ? "bg-lime/15 text-lime" : "bg-raised text-muted")}>
                   {n === j.stages.length ? <CheckCircle2 className="size-4" /> : <j.icon className="size-4" />}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -205,7 +205,7 @@ function Inner() {
         <LiveProgress data={data} running={running} plan={plan} />
 
         <div className="rise flex flex-col gap-3 rounded-2xl border border-line bg-gradient-to-r from-lime/[0.07] via-panel to-panel p-4 md:flex-row md:items-center">
-          <span className="pulse grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-ink">
+          <span className="pulse grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-on-accent">
             <Sparkles className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -279,7 +279,7 @@ function CommandPalette({ onClose, onGo, onAutopilot }: { onClose: () => void; o
     setSel(0);
   }, [q]);
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/70 p-4 pt-[12vh] backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-scrim/60 p-4 pt-[12vh] backdrop-blur-sm" onClick={onClose}>
       <div className="rise glass w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2 border-b border-line px-4">
           <Search className="size-4 text-muted" />

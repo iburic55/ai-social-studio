@@ -107,7 +107,7 @@ export function PostsLibrary({ cards }: { cards: PostCard[] }) {
                 <div className="text-[12px] text-subtle">{c.brandName} · {c.campaignName}</div>
                 <p className="mt-2 line-clamp-4 whitespace-pre-line text-[13px] text-muted">{c.caption || "Caption još nije napisan."}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
-                  <Link href={`/campaigns/${c.campaignId}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-lime px-3 text-[12.5px] font-medium text-ink hover:bg-[#d4fb55]">
+                  <Link href={`/campaigns/${c.campaignId}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-lime px-3 text-[12.5px] font-medium text-on-accent hover:bg-lime-hover">
                     <ExternalLink className="size-3.5" /> Uredi
                   </Link>
                   <button

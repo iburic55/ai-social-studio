@@ -31,7 +31,7 @@ export default function BrandPage({ params }: { params: Promise<{ id: string }> 
         title={brand.name}
         subtitle={[brand.instagramHandle, brand.website].filter(Boolean).join(" · ")}
         actions={
-          <Link href={`/campaigns/new?brand=${brand.id}`} className="focus-ring inline-flex h-10 items-center rounded-lg bg-lime px-4 text-sm font-medium text-ink hover:bg-[#d4fb55]">
+          <Link href={`/campaigns/new?brand=${brand.id}`} className="focus-ring inline-flex h-10 items-center rounded-lg bg-lime px-4 text-sm font-medium text-on-accent hover:bg-lime-hover">
             Nova kampanja za brend
           </Link>
         }

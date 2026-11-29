@@ -165,6 +165,7 @@ export function AdminDashboard({ initial }: { initial: Data | null }) {
     setLoading(true);
     try {
       const r = await fetch(`/api/admin/status${force ? "?refresh=1" : ""}`, { cache: "no-store" });
+      if (r.status === 401) return window.location.reload();
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       setData(await r.json());
       setErr("");

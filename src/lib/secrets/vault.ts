@@ -32,6 +32,8 @@ type VaultFile = {
   admin: { salt: string; hash: string; params: { N: number; r: number; p: number }; createdAt: string } | null;
   secrets: Partial<Record<SecretName, Sealed>>;
   audit: { at: string; action: string; name?: string; fp?: string }[];
+  /** failed-login throttle, persisted so a restart does not reset the lock-out */
+  lock?: { count: number; until: number };
 };
 
 const dataDir = () => path.resolve(process.env.DATA_DIR || "./data");
@@ -167,7 +169,7 @@ export function hasAdminPassword() {
 export function setupAdminPassword(pw: string) {
   const v = load();
   if (v.admin) throw new Error("Admin lozinka je već postavljena.");
-  const err = passwordPolicy(pw);
+  const err = passwordStrengthIssue(pw);
   if (err) throw new Error(err);
   const salt = randomBytes(16);
   v.admin = { salt: salt.toString("base64"), hash: hashPassword(pw, salt).toString("base64"), params: SCRYPT, createdAt: new Date().toISOString() };
@@ -176,45 +178,133 @@ export function setupAdminPassword(pw: string) {
   save(v);
 }
 
-// throttling of failed logins (per process): 5 free attempts, then exponential lock-out up to 15 min
-const failures = { count: 0, lockedUntil: 0 };
-export function verifyAdminPassword(pw: string): { ok: boolean; retryInMs?: number } {
+const COMMON = ["password", "lozinka", "admin", "qwerty", "123456", "letmein", "welcome", "gymbeam", "iloveyou", "zaporka", "sifra", "šifra"];
+export function passwordStrengthIssue(pw: string): string | null {
+  const p = passwordPolicy(pw);
+  if (p) return p;
+  const low = pw.toLowerCase();
+  if (COMMON.some((w) => low.includes(w))) return "Lozinka sadrži često korištenu riječ (npr. password, admin, 123456) — odaberi drugu.";
+  if (/(.){3,}/.test(pw)) return "Lozinka ima previše ponovljenih znakova.";
+  return null;
+}
+
+// failed-login throttle: 5 free attempts, then exponential lock-out (30 s → 15 min), persisted in the vault file
+const lockDelay = (count: number) => (count >= 5 ? Math.min(15 * 60_000, 30_000 * 2 ** (count - 5)) : 0);
+export function loginLockedFor(): number {
+  try {
+    const l = load().lock;
+    return l && l.until > Date.now() ? l.until - Date.now() : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function verifyAdminPassword(pw: string): { ok: boolean; retryInMs?: number; attemptsLeft?: number } {
   const now = Date.now();
-  if (failures.lockedUntil > now) return { ok: false, retryInMs: failures.lockedUntil - now };
   const v = load();
+  if (v.lock && v.lock.until > now) return { ok: false, retryInMs: v.lock.until - now };
   if (!v.admin) return { ok: false };
   const expected = Buffer.from(v.admin.hash, "base64");
   const got = hashPassword(pw, Buffer.from(v.admin.salt, "base64"), v.admin.params);
   const ok = got.length === expected.length && timingSafeEqual(got, expected);
   if (ok) {
-    failures.count = 0;
+    v.lock = { count: 0, until: 0 };
+    v.audit.push({ at: new Date().toISOString(), action: "login_ok" });
+    v.audit = v.audit.slice(-200);
+    save(v);
     return { ok: true };
   }
-  failures.count++;
-  if (failures.count >= 5) failures.lockedUntil = now + Math.min(15 * 60_000, 30_000 * 2 ** (failures.count - 5));
-  v.audit.push({ at: new Date().toISOString(), action: "login_failed" });
+  const count = (v.lock?.count ?? 0) + 1;
+  const delay = lockDelay(count);
+  v.lock = { count, until: delay ? now + delay : 0 };
+  v.audit.push({ at: new Date().toISOString(), action: delay ? "login_locked" : "login_failed" });
+  v.audit = v.audit.slice(-200);
   save(v);
-  return { ok: false, retryInMs: failures.lockedUntil > now ? failures.lockedUntil - now : undefined };
+  return { ok: false, retryInMs: delay || undefined, attemptsLeft: delay ? 0 : 5 - count };
 }
 
+export function changeAdminPassword(current: string, next: string) {
+  const r = verifyAdminPassword(current);
+  if (!r.ok) throw Object.assign(new Error(r.retryInMs ? `Previše pokušaja. Pokušaj za ${Math.ceil(r.retryInMs / 1000)} s.` : "Trenutna lozinka nije točna."), { status: r.retryInMs ? 429 : 401 });
+  const err = passwordStrengthIssue(next);
+  if (err) throw Object.assign(new Error(err), { status: 422 });
+  if (next === current) throw Object.assign(new Error("Nova lozinka mora biti drukčija od trenutne."), { status: 422 });
+  const v = load();
+  const salt = randomBytes(16);
+  v.admin = { salt: salt.toString("base64"), hash: hashPassword(next, salt).toString("base64"), params: SCRYPT, createdAt: new Date().toISOString() };
+  v.audit.push({ at: new Date().toISOString(), action: "admin_password_changed" });
+  save(v);
+  revokeAllSessions();
+}
+
+/*
+ * Sessions: HMAC-signed token in an HttpOnly SameSite=Strict cookie AND a server-side registry,
+ * so logout / password change revoke immediately. Idle timeout 15 min, absolute lifetime 8 h.
+ * The registry lives on globalThis so route handlers and server components share it; a server
+ * restart logs everyone out (fail closed).
+ */
 export const SESSION_COOKIE = "ass_admin";
-const SESSION_TTL = 15 * 60_000;
+const IDLE_TTL = 15 * 60_000;
+const ABS_TTL = 8 * 60 * 60_000;
+type Reg = Map<string, { exp: number; lastSeen: number }>;
+const g = globalThis as unknown as { __assSessions?: Reg };
+const registry = (): Reg => (g.__assSessions ??= new Map());
 
 export function issueSession(): { token: string; maxAge: number } {
-  const payload = `${Date.now() + SESSION_TTL}.${randomBytes(16).toString("base64url")}`;
+  const exp = Date.now() + ABS_TTL;
+  const nonce = randomBytes(18).toString("base64url");
+  const payload = `${exp}.${nonce}`;
   const sig = createHmac("sha256", subKey("session")).update(payload).digest("base64url");
-  return { token: `${payload}.${sig}`, maxAge: SESSION_TTL / 1000 };
+  const reg = registry();
+  for (const [k, s] of reg) if (s.exp < Date.now() || Date.now() - s.lastSeen > IDLE_TTL) reg.delete(k);
+  reg.set(nonce, { exp, lastSeen: Date.now() });
+  return { token: `${payload}.${sig}`, maxAge: ABS_TTL / 1000 };
 }
 
-export function verifySession(token: string | undefined | null): boolean {
-  if (!token) return false;
+function parseSession(token: string | undefined | null): { exp: number; nonce: string } | null {
+  if (!token || token.length > 200) return null;
   const parts = token.split(".");
-  if (parts.length !== 3) return false;
+  if (parts.length !== 3) return null;
   const [exp, nonce, sig] = parts;
-  const expected = createHmac("sha256", subKey("session")).update(`${exp}.${nonce}`).digest();
+  let expected: Buffer;
+  try {
+    expected = createHmac("sha256", subKey("session")).update(`${exp}.${nonce}`).digest();
+  } catch {
+    return null;
+  }
   const got = Buffer.from(sig, "base64url");
-  if (got.length !== expected.length || !timingSafeEqual(got, expected)) return false;
-  return Number(exp) > Date.now();
+  if (got.length !== expected.length || !timingSafeEqual(got, expected)) return null;
+  return { exp: Number(exp), nonce };
+}
+
+/** Valid = correct signature, not expired, still registered and active in the last 15 min. Touching extends the idle window. */
+export function verifySession(token: string | undefined | null, touch = true): boolean {
+  const p = parseSession(token);
+  if (!p || !(p.exp > Date.now())) return false;
+  const s = registry().get(p.nonce);
+  if (!s) return false;
+  if (Date.now() - s.lastSeen > IDLE_TTL) {
+    registry().delete(p.nonce);
+    return false;
+  }
+  if (touch) s.lastSeen = Date.now();
+  return true;
+}
+
+/** Remaining idle time of a session in ms (0 = invalid). */
+export function sessionRemaining(token: string | undefined | null): number {
+  const p = parseSession(token);
+  const s = p && registry().get(p.nonce);
+  if (!p || !s) return 0;
+  return Math.max(0, Math.min(p.exp, s.lastSeen + IDLE_TTL) - Date.now());
+}
+
+export function revokeSession(token: string | undefined | null) {
+  const p = parseSession(token);
+  if (p) registry().delete(p.nonce);
+}
+export function revokeAllSessions() {
+  registry().clear();
 }
 
 /* ───────── secret management (call only after session check) ───────── */
@@ -257,5 +347,6 @@ export function listSecrets() {
       return { name, inVault: Boolean(s), inEnv: Boolean(process.env[name]), fp: s?.fp ?? null, updatedAt: s?.updatedAt ?? null, hint: FORMAT[name].hint };
     }),
     audit: v.audit.slice(-15).reverse(),
+    lockedForMs: v.lock && v.lock.until > Date.now() ? v.lock.until - Date.now() : 0,
   };
 }

@@ -241,7 +241,7 @@ export function AssetGrid({ assets, products, onChange }: { assets: AssetView[];
               // eslint-disable-next-line @next/next/no-img-element
               <img src={`/api/assets/${a.id}`} alt={a.fileName} className="max-h-full max-w-full object-contain" />
             ) : (
-              <span className="text-xs text-ink/60">{a.mimeType}</span>
+              <span className="text-xs text-black/60">{a.mimeType}</span>
             )}
           </div>
           <div className="space-y-1 p-2.5">
