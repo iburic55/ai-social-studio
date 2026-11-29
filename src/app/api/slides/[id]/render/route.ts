@@ -20,5 +20,8 @@ export const GET = route<{ id: string }>(async (ctx, req, { id }) => {
   const concept = b.concepts.find((c) => c.id === slide.conceptId);
   const fileName = `${(concept?.title ?? "slajd").replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase()}-${slide.format}-${slide.order + 1}.${fmt}`;
   if (download) await ctx.repo.insert("exports", { id: newId(), campaignId: slide.campaignId, kind: fmt === "jpg" ? "slide_jpg" : "slide_png", fileName, sizeBytes: data.length, createdBy: ctx.user.name || ctx.user.email, createdAt: nowIso() });
-  return fileResponse(data, fmt === "jpg" ? "image/jpeg" : "image/png", fileName, download);
+  const res = fileResponse(data, fmt === "jpg" ? "image/jpeg" : "image/png", fileName, download);
+  // versioned preview URLs (?v=<slide version>) can be cached by the browser for a while; downloads never
+  if (!download && url.searchParams.has("v")) res.headers.set("cache-control", "private, max-age=900");
+  return res;
 });

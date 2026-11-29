@@ -45,8 +45,8 @@ export function setFeatures(raw: unknown): Features {
 export async function loadFeatures(): Promise<Features> {
   if (serverEnv().dataBackend !== "supabase") return getFeatures();
   try {
-    const { supabaseServerClient } = await import("@/lib/context");
-    const { data } = await (await supabaseServerClient()).auth.getUser();
+    const { currentSupabaseUser } = await import("@/lib/context");
+    const { data } = await currentSupabaseUser();
     return merge(data.user?.user_metadata?.features as Partial<Features> | undefined);
   } catch {
     return { ...DEFAULT_FEATURES };

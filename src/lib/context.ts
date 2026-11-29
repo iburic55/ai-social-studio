@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { LocalJsonRepository } from "@/lib/db/local";
 import { SupabaseRepository } from "@/lib/db/supabase";
 import type { Repository } from "@/lib/db/types";
@@ -32,8 +33,7 @@ export async function getContext(): Promise<AppContext> {
   if (!env.supabaseUrl || !env.supabaseAnonKey) {
     throw new AppError("DATA_BACKEND=supabase, ali NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY nisu postavljeni", 500, "misconfigured");
   }
-  const client = await supabaseServerClient();
-  const { data, error } = await client.auth.getUser();
+  const { client, data, error } = await currentSupabaseUser();
   if (error || !data.user) throw new AppError("Prijava je potrebna", 401, "unauthorized");
   return {
     user: { id: data.user.id, email: data.user.email ?? "", name: (data.user.user_metadata?.name as string) ?? "" },
@@ -41,6 +41,16 @@ export async function getContext(): Promise<AppContext> {
     storage: new SupabaseFileStorage(client, env.supabaseBucket),
   };
 }
+
+/**
+ * One auth check per request: layout, page and feature loading share this result
+ * (React cache is per server render; in route handlers it simply runs once per call).
+ */
+export const currentSupabaseUser = cache(async () => {
+  const client = await supabaseServerClient();
+  const { data, error } = await client.auth.getUser();
+  return { client, data, error };
+});
 
 /** Cookie-bound Supabase client for server components and route handlers (RLS applies as the signed-in user). */
 export async function supabaseServerClient() {
