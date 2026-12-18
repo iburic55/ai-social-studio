@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Same font files as the server-side video renderer → preview matches the MP4. */
+@font-face { font-family: "Inter"; src: url("/fonts/Inter_400Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter_500Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter_600SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter_700Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("/fonts/EBGaramond_500Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("/fonts/EBGaramond_600SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "EB Garamond", ui-serif, Georgia, serif;
+
+  --color-ink: #16130f;
+  --color-ink-2: #211c17;
+  --color-ink-3: #2d2620;
+  --color-ivory: #f7f3ec;
+  --color-sand: #efe8dc;
+  --color-line: #e5dccd;
+  --color-line-dark: #3a322a;
+  --color-muted: #7d7266;
+  --color-gold: #b8915a;
+  --color-gold-2: #d2b07a;
+  --color-gold-soft: #f3ead9;
+  --color-success: #4f7a5a;
+  --color-danger: #a84a3c;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection { background: #e8d6b4; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply bg-white border border-line rounded-2xl; }
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.18em] text-muted font-medium; }
+  .h-display { @apply font-display font-medium tracking-tight; }
+  .scrollbar-thin { scrollbar-width: thin; }
+  .checker {
+    background-image: linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%);
+    background-size: 16px 16px; background-position: 0 0,0 8px,8px -8px,-8px 0;
+  }
+}
+
+@keyframes sf-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: sf-fade-up .35s ease both; }
+@keyframes sf-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%);
+  background-size: 800px 100%; animation: sf-shimmer 1.6s linear infinite;
+}

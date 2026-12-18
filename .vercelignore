@@ -6,3 +6,4 @@ deliverables/
 tests/
 scripts/_*
 *.log
+studioflow/

@@ -1,5 +1,7 @@
 # AI Social Studio 2.0
 
+> **StudioFlow AI** (alat za fotografske studije: fotografije → Reel MP4 + opis) nalazi se u mapi [`studioflow/`](studioflow/README.md) kao zasebna Next.js aplikacija.
+
 Web-aplikacija za produkciju Instagram sadržaja: od brand briefa, preko istraživanja brenda i proizvoda, strategije, AI copywritinga i generiranja vizuala, do automatske i ručne kontrole kvalitete i izvoza kampanje.
 
 > Demonstracijski klijent je **GymBeam Hrvatska** (@gymbeamhr). Demo sadržaj **nije odobren od GymBeama**. U aplikaciji, na svakom vizualu i u svakom izvozu jasno je označen kao demonstracijski.
