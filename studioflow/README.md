@@ -51,7 +51,8 @@ Za brzi pregled bez vlastitih fotografija: na praznoj Početnoj kliknite **Učit
 | Plan Reela: najbolji kadar kao uvod, trajanje prema stilu i duljini (Reel ≤ ~28 s, Story ≤ 14 s), prijelazi, uvodni i završni tekst, naslovnica | ✅ pravila, bez LLM-a |
 | Editor: pregled uživo, vremenska linija, redoslijed, uklanjanje i dodavanje, trajanje, tekstualni slojevi (pozicija, veličina, font, vrijeme), prijelazi, stil, format, logo, završni ekran, naslovnica, automatsko spremanje | ✅ |
 | **Stvarni MP4 export**: FFmpeg, H.264 + yuv420p + faststart (iPhone, Android, Instagram), 1080p ili 720p, 30 fps, u pozadini s prikazom napretka | ✅ |
-| Glazba: vlastita licencirana datoteka (MP3/M4A/WAV), pojačavanje na početku i stišavanje na kraju; bez nje izvoz je bez zvuka | ✅ |
+| **Pokretni video isječci u Reelu**: MP4/MOV ulazi u Reel kao pravi pokretni video (pregled uživo i export); u editoru se bira početak u snimci i trajanje (ne može prijeći kraj snimke), zvuk isječka se uključuje/isključuje po kadru | ✅ |
+| Glazba: vlastita licencirana datoteka (MP3/M4A/WAV), pojačavanje na početku i stišavanje na kraju; uz uključen zvuk video isječaka glazba se stišava ispod njega; bez glazbe i zvuka isječaka izvoz je bez zvuka | ✅ |
 | Carousel: PNG slajdovi (1080 px) u ZIP-u; naslovnica Reela kao JPG | ✅ |
 | AI opisi: OpenAI (vision, s 4 sličice), HR i EN, uređivanje i kopiranje; bez ključa jasno označen demo način s predlošcima | ✅ (OpenAI put nije testiran bez ključa) |
 | Brand Studio: naziv, slogan, web, Instagram, kontakt, ton komunikacije, logo (PNG/SVG/JPG/WebP), boje, fontovi, završni ekran; koristi se u svim exportima | ✅ |
@@ -63,7 +64,6 @@ Za brzi pregled bez vlastitih fotografija: na praznoj Početnoj kliknite **Učit
 
 ### Čeka implementaciju (jasno označeno i u aplikaciji)
 
-- **Pravi video isječci u Reelu**: MP4 se može učitati i pogledati, ali se u Reel zasad ugrađuje njegov reprezentativni kadar (oznaka „kadar” na vremenskoj liniji), ne pokretni video.
 - **HEIC (iPhone) fotografije**: zasad nisu podržane. Na iPhoneu: Postavke → Kamera → Formati → „Najkompatibilnije”, ili izvoz u JPG.
 - Biblioteka licencirane glazbe i usklađivanje rezova s ritmom.
 - AI analiza fotografija modelom (lica, zatvorene oči, emocija, duplikati); zasad samo oštrina i ekspozicija.
@@ -93,6 +93,8 @@ supabase/migrations/      SQL shema
 ```
 
 **Video rendering**: svaki kadar crta `lib/render/frame.ts` (Canvas 2D) preko `@napi-rs/canvas` i šalje ga kao sirove piksele u FFmpeg (`libx264`). Isti modul crta pregled u pregledniku, pa je ono što vidite u editoru ono što preuzimate. Render se pokreće u pozadinskom redu (jedan po jedan), a preglednik prati napredak. Za SaaS se `queue.ts` premješta u zaseban worker proces.
+
+**Video isječci**: pri uploadu se uz netaknuti original izrađuje kopija za pregled (`preview.mp4`, kraća stranica 720 px, H.264, 30 fps) i zapisuje ima li snimka zvuk. Editor tu kopiju reproducira u skrivenim `<video>` elementima sinkroniziranim s vremenskom linijom i crta je u isti Canvas. Export čita kadrove izravno iz originala: za svaki isječak FFmpeg dekodira samo odabrani dio (`-ss početak -t trajanje`) u veličini kadra i šalje sirove piksele rendereru, koji ih crta umjesto fotografije (bez Ken Burns pomaka — snimka se već kreće). Zvuk isječaka pomiče se na njihovo mjesto na vremenskoj liniji (`adelay`) i miješa s glazbom (`amix` + limiter); glazba je tada tiša (45 %).
 
 **Sigurnost**: API ključevi (OpenAI, Supabase service role) koriste se samo na serveru. Format uploada provjerava se po „magic bytes”, a ključevi datoteka po strogom uzorku (bez `..`). Ulazni podaci validiraju se Zod shemama.
 

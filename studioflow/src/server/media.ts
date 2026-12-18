@@ -103,11 +103,24 @@ export async function ingest(projectId: string, name: string, buf: Buffer, opts:
       const { stdout } = await runFfmpeg(["-ss", at, "-i", tmp, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "2", "pipe:1"], { timeoutMs: 60_000 });
       if (!stdout.length) throw new AppError(`"${name}": ne mogu izdvojiti kadar iz videa.`, 422);
       const d = await derivatives(stdout);
-      Object.assign(media, { width: d.width, height: d.height, score: d.score, durationSec: info.durationSec });
+      Object.assign(media, { width: d.width, height: d.height, score: d.score, durationSec: info.durationSec, hasAudio: info.hasAudio });
       await storage().put(`${dir}/work.jpg`, d.work, "image/jpeg");
       await storage().put(`${dir}/thumb.jpg`, d.thumb, "image/jpeg");
       media.keys.work = `${dir}/work.jpg`;
       media.keys.thumb = `${dir}/thumb.jpg`;
+      // light H.264 copy (short side 720 px) so every browser — incl. iPhone/Android — can preview it in the editor
+      const prev = path.join(os.tmpdir(), `sf-${id}-preview.mp4`);
+      try {
+        const r = await runFfmpeg(
+          ["-y", "-i", tmp, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)',fps=30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-pix_fmt", "yuv420p", ...(info.hasAudio ? ["-c:a", "aac", "-b:a", "96k"] : ["-an"]), "-movflags", "+faststart", prev],
+          { timeoutMs: 15 * 60_000 },
+        );
+        if (r.code !== 0) throw new AppError(`"${name}": video se ne može pretvoriti za pregled.`, 422);
+        await storage().put(`${dir}/preview.mp4`, await fs.readFile(prev), "video/mp4");
+        media.keys.preview = `${dir}/preview.mp4`;
+      } finally {
+        await fs.rm(prev, { force: true });
+      }
     } else {
       if (!info.hasAudio) throw new AppError(`"${name}" ne sadrži zvučni zapis.`, 422);
       media.durationSec = info.durationSec;
@@ -120,5 +133,5 @@ export async function ingest(projectId: string, name: string, buf: Buffer, opts:
 }
 
 export async function removeMediaFiles(m: Media) {
-  await storage().remove([m.keys.original, m.keys.work, m.keys.thumb].filter(Boolean) as string[]);
+  await storage().remove([m.keys.original, m.keys.work, m.keys.thumb, m.keys.preview].filter(Boolean) as string[]);
 }

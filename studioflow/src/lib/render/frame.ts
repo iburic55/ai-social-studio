@@ -5,13 +5,19 @@
  *
  * Keep this file free of DOM / Node APIs: only Canvas 2D calls.
  */
-import type { Brand, Content, Transition } from "../types";
+import type { Brand, Clip, Content, Transition } from "../types";
 
 export type Ctx = CanvasRenderingContext2D;
 export type Img = CanvasImageSource & { width: number; height: number };
 
 export interface Assets {
-  images: Map<string, Img>; // by mediaId (the derived "work" image)
+  images: Map<string, Img>; // by mediaId (the derived "work" image; for videos: a poster frame)
+  /**
+   * Moving video: current frame of a video clip at `sourceTime` (seconds in the source file).
+   * Browser: an <video> element; server: a canvas filled by an FFmpeg decoder.
+   * Returning null/undefined falls back to the poster image.
+   */
+  video?: (clip: Clip, sourceTime: number) => Img | null | undefined;
   logo?: Img | null;
   grain?: Img | null; // small noise tile, used as a pattern
 }
@@ -48,7 +54,7 @@ export function buildTimeline(content: Pick<Content, "clips" | "endScreen" | "ty
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
-function transitionFor(content: Content, boundary: number, segDur: number): { kind: Transition; dur: number } {
+export function transitionFor(content: Content, boundary: number, segDur: number): { kind: Transition; dur: number } {
   if (content.type === "beforeAfter") {
     return boundary % 2 === 0 ? { kind: "wipe", dur: Math.min(1.4, segDur * 0.6) } : { kind: "fade", dur: Math.min(0.6, segDur * 0.4) };
   }
@@ -56,6 +62,27 @@ function transitionFor(content: Content, boundary: number, segDur: number): { ki
   if (kind === "cut") return { kind, dur: 0 };
   const base = kind === "wipe" ? 0.8 : content.style === "dynamic" ? 0.35 : 0.6;
   return { kind, dur: Math.min(base, segDur * 0.45) };
+}
+
+/**
+ * Clips visible at time t (current, plus the incoming one during a transition) and the
+ * source time each shows. Mirrors drawFrame — used to pre-decode video frames on the server
+ * and to keep <video> elements in sync in the browser.
+ */
+export function activeClips(content: Content, t: number, tl: Timeline = buildTimeline(content)): { clip: Clip; sourceTime: number }[] {
+  const segs = tl.segments;
+  if (!segs.length || t >= tl.clipsEnd) return [];
+  let i = segs.findIndex((s) => t >= s.start && t < s.end);
+  if (i < 0) i = segs.length - 1;
+  const seg = segs[i];
+  const dur = seg.end - seg.start;
+  const out = [{ clip: content.clips[i], sourceTime: clipSourceTime(content.clips[i], (t - seg.start) / dur) }];
+  const next = segs[i + 1];
+  if (next) {
+    const tr = transitionFor(content, i, dur);
+    if (tr.dur > 0 && t > seg.end - tr.dur) out.push({ clip: content.clips[i + 1], sourceTime: clipSourceTime(content.clips[i + 1], 0) });
+  }
+  return out.filter((x) => x.clip);
 }
 
 const STYLE_MOTION: Record<Content["style"], number> = {
@@ -89,7 +116,25 @@ function photoRect(content: Content, w: number, h: number) {
   return { x: 0, y: 0, w, h };
 }
 
+/** Source-video time shown by a clip at local progress p (0..1). */
+export function clipSourceTime(clip: Clip, p: number) {
+  return (clip.trimStart ?? 0) + clamp01(p) * clip.duration;
+}
+
 function drawClip(ctx: Ctx, content: Content, assets: Assets, seg: Segment, local: number, w: number, h: number, still: boolean, extraScale = 1) {
+  const clip = content.clips[seg.index];
+  const frame = clip && assets.video ? assets.video(clip, clipSourceTime(clip, local)) : null;
+  if (frame && frame.width) {
+    // moving footage: no Ken Burns (the video already moves) — only transition scaling
+    const r = photoRect(content, w, h);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(r.x, r.y, r.w, r.h);
+    ctx.clip();
+    drawCover(ctx, frame, r.x, r.y, r.w, r.h, extraScale + 0.0001, 0, 0);
+    ctx.restore();
+    return;
+  }
   const img = assets.images.get(seg.mediaId);
   const r = photoRect(content, w, h);
   ctx.save();

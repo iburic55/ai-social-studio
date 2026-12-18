@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
-import type { Brand, Content } from "@/lib/types";
-import { buildTimeline, drawCoverImage, drawFrame, type Assets, type Img } from "@/lib/render/frame";
+import type { Brand, Clip, Content } from "@/lib/types";
+import { activeClips, buildTimeline, drawCoverImage, drawFrame, type Assets, type Img, type Timeline } from "@/lib/render/frame";
 import { formatDims } from "@/lib/catalog";
 import { mediaUrl } from "@/lib/client";
 import { fmtSec, cx } from "@/lib/util";
@@ -39,11 +39,48 @@ function grainTile() {
   return grain;
 }
 
-/** Loads the derived images + logo used by the shared renderer. */
-export function useAssets(mediaIds: string[], brand: Brand | null) {
+/**
+ * Loads what the shared renderer needs in the browser: derived images, logo, and one
+ * <video> element per moving video clip (light H.264 preview copy of the upload).
+ */
+export function useAssets(mediaIds: string[], brand: Brand | null, videoClips: Clip[] = []) {
   const [assets, setAssets] = useState<Assets>({ images: new Map(), logo: null, grain: null });
   const [ready, setReady] = useState(false);
+  const videosRef = useRef(new Map<string, HTMLVideoElement>());
   const key = mediaIds.join(",") + "|" + (brand?.logoKey ? brand.logoVersion : "none");
+  const vkey = videoClips.map((c) => c.id + ":" + c.mediaId).join(",");
+
+  // video elements: keyed by clip id (the same video can appear twice with different trims)
+  useEffect(() => {
+    const map = videosRef.current;
+    const wanted = new Map(videoClips.map((c) => [c.id, c.mediaId]));
+    for (const [cid, v] of map)
+      if (wanted.get(cid) !== v.dataset.media) {
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+        map.delete(cid);
+      }
+    for (const [cid, mid] of wanted) {
+      if (map.has(cid)) continue;
+      const v = document.createElement("video");
+      v.dataset.media = mid;
+      v.preload = "auto";
+      v.playsInline = true;
+      v.muted = true;
+      v.src = mediaUrl(mid, "preview");
+      map.set(cid, v);
+    }
+    setAssets((a) => ({ ...a, video: videoSource(map) }));
+  }, [vkey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(
+    () => () => {
+      for (const v of videosRef.current.values()) v.pause();
+    },
+    [],
+  );
+
   useEffect(() => {
     let alive = true;
     setReady(false);
@@ -62,7 +99,7 @@ export function useAssets(mediaIds: string[], brand: Brand | null) {
       if (brand?.logoKey) logo = (await loadImg(`/api/brand/logo?v=${brand.logoVersion ?? 0}`).catch(() => null)) as Img | null;
       await document.fonts?.ready;
       if (alive) {
-        setAssets({ images, logo, grain: grainTile() as unknown as Img });
+        setAssets((a) => ({ ...a, images, logo, grain: grainTile() as unknown as Img }));
         setReady(true);
       }
     })();
@@ -70,7 +107,37 @@ export function useAssets(mediaIds: string[], brand: Brand | null) {
       alive = false;
     };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { assets, ready };
+  return { assets, ready, videos: videosRef.current };
+}
+
+function videoSource(map: Map<string, HTMLVideoElement>) {
+  return (clip: Clip) => {
+    const v = map.get(clip.id);
+    if (!v || v.readyState < 2 || !v.videoWidth) return null; // not decoded yet → poster image
+    return Object.assign(v, { width: v.videoWidth, height: v.videoHeight }) as unknown as Img;
+  };
+}
+
+/** Keep each clip's <video> at the time the timeline expects (play while playing, seek while scrubbing). */
+function syncVideos(videos: Map<string, HTMLVideoElement>, content: Content, tl: Timeline, t: number, playing: boolean) {
+  const act = activeClips(content, t, tl);
+  const current = act[0]?.clip.id;
+  for (const [cid, v] of videos) {
+    const a = act.find((x) => x.clip.id === cid);
+    if (!a) {
+      if (!v.paused) v.pause();
+      continue;
+    }
+    v.muted = a.clip.audio === false;
+    const live = playing && cid === current; // the incoming clip of a transition waits on its first frame
+    if (live) {
+      if (Math.abs(v.currentTime - a.sourceTime) > 0.3) v.currentTime = a.sourceTime;
+      if (v.paused) void v.play().catch(() => undefined);
+    } else {
+      if (!v.paused) v.pause();
+      if (Math.abs(v.currentTime - a.sourceTime) > 0.04) v.currentTime = a.sourceTime;
+    }
+  }
 }
 
 export function Player({
@@ -79,6 +146,7 @@ export function Player({
   assets,
   ready,
   audioUrl,
+  videos,
   time,
   onTime,
   className,
@@ -88,6 +156,7 @@ export function Player({
   assets: Assets;
   ready: boolean;
   audioUrl?: string | null;
+  videos?: Map<string, HTMLVideoElement>;
   time: number;
   onTime: (t: number) => void;
   className?: string;
@@ -99,6 +168,16 @@ export function Player({
   const dims = useMemo(() => formatDims(content.format, 960), [content.format]);
   const timeRef = useRef(time);
   timeRef.current = time;
+  const [, setTick] = useState(0);
+
+  // redraw when a paused video finishes seeking / gets its first frame
+  useEffect(() => {
+    if (!videos) return;
+    const bump = () => setTick((n) => n + 1);
+    const list = [...videos.values()];
+    list.forEach((v) => (v.addEventListener("seeked", bump), v.addEventListener("loadeddata", bump)));
+    return () => list.forEach((v) => (v.removeEventListener("seeked", bump), v.removeEventListener("loadeddata", bump)));
+  }, [videos, videos?.size, assets]);
 
   // draw whenever anything changes (paused) — RAF loop while playing
   useEffect(() => {
@@ -106,6 +185,7 @@ export function Player({
     if (!c) return;
     const ctx = c.getContext("2d")!;
     if (!playing) {
+      if (videos) syncVideos(videos, content, tl, Math.min(time, tl.total - 0.001), false);
       drawFrame(ctx, dims.w, dims.h, content, brand, assets, Math.min(time, tl.total - 0.001), { timeline: tl });
       return;
     }
@@ -126,6 +206,7 @@ export function Player({
         onTime(0);
         return;
       }
+      if (videos) syncVideos(videos, content, tl, t, true);
       drawFrame(ctx, dims.w, dims.h, content, brand, assets, t, { timeline: tl });
       onTime(t);
       raf = requestAnimationFrame(loop);
@@ -134,6 +215,7 @@ export function Player({
     return () => {
       cancelAnimationFrame(raf);
       a?.pause();
+      if (videos) for (const v of videos.values()) v.pause();
     };
   }, [playing, content, brand, assets, dims, tl, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -141,8 +223,10 @@ export function Player({
     if (playing) return;
     const c = canvasRef.current;
     if (!c) return;
-    drawFrame(c.getContext("2d")!, dims.w, dims.h, content, brand, assets, Math.min(time, tl.total - 0.001), { timeline: tl });
-  }, [time]); // eslint-disable-line react-hooks/exhaustive-deps
+    const t = Math.min(time, tl.total - 0.001);
+    if (videos) syncVideos(videos, content, tl, t, false);
+    drawFrame(c.getContext("2d")!, dims.w, dims.h, content, brand, assets, t, { timeline: tl });
+  }); // every render: cheap, and catches video "seeked" redraws
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {

@@ -18,6 +18,10 @@ import {
   Trash2,
   Type,
   UploadCloud,
+  Scissors,
+  Video,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { Badge, Button, ErrorBox, Field, Modal, Segmented, Spinner, Toggle, inputCls, useToast } from "@/components/ui";
 import { CoverPreview, Player, useAssets } from "@/components/player";
@@ -68,7 +72,8 @@ function Editor({ id }: { id: string }) {
   const brand = brandRes?.brand ?? null;
   const mediaById = useMemo(() => new Map((data?.media ?? []).map((m) => [m.id, m])), [data]);
   const assetIds = useMemo(() => (content ? [...content.clips.map((c) => c.mediaId), ...(content.coverMediaId ? [content.coverMediaId] : [])] : []), [content]);
-  const { assets, ready } = useAssets(assetIds, brand);
+  const videoClips = useMemo(() => (content ? content.clips.filter((c) => mediaById.get(c.mediaId)?.kind === "video") : []), [content, mediaById]);
+  const { assets, ready, videos } = useAssets(assetIds, brand, videoClips);
   const tl = useMemo(() => (content ? buildTimeline(content) : null), [content]);
 
   // ---------- autosave ----------
@@ -135,6 +140,11 @@ function Editor({ id }: { id: string }) {
   const audio = data.media.filter((m) => m.kind === "audio");
   const selClip = content.clips.find((c) => c.id === sel) ?? null;
   const selIndex = selClip ? content.clips.indexOf(selClip) : -1;
+  const selMedia = selClip ? mediaById.get(selClip.mediaId) : undefined;
+  const selVideo = selMedia?.kind === "video";
+  const srcDur = selMedia?.durationSec ?? 0;
+  // a video clip can't run past the end of its footage
+  const selMax = selVideo ? Math.max(0.6, Math.min(12, Math.floor((srcDur - (selClip?.trimStart ?? 0)) * 10) / 10)) : 8;
 
   // ---------- clip ops ----------
   const setClips = (clips: Clip[]) => update({ clips });
@@ -144,7 +154,7 @@ function Editor({ id }: { id: string }) {
     setClips(clips);
   };
   const removeClip = (cid: string) => {
-    if (content.clips.length <= 1) return toast("Reel mora imati barem jednu fotografiju.", "err");
+    if (content.clips.length <= 1) return toast("Reel mora imati barem jedan kadar.", "err");
     setClips(content.clips.filter((c) => c.id !== cid));
     setSel(null);
   };
@@ -154,9 +164,19 @@ function Editor({ id }: { id: string }) {
     setSel(cid);
   };
   const addMedia = (ids: string[]) => {
-    setClips([...content.clips, ...ids.map((mid) => ({ id: uid("c_"), mediaId: mid, duration: content.clips.at(-1)?.duration ?? 2.5 }))]);
+    const base = content.clips.at(-1)?.duration ?? 2.5;
+    setClips([
+      ...content.clips,
+      ...ids.map((mid) => {
+        const m = mediaById.get(mid);
+        if (m?.kind !== "video") return { id: uid("c_"), mediaId: mid, duration: base };
+        const d = Math.round(Math.min(Math.max(0.6, (m.durationSec ?? 4) - 0.05), 4) * 10) / 10;
+        return { id: uid("c_"), mediaId: mid, duration: d, trimStart: 0, audio: m.hasAudio !== false };
+      }),
+    ]);
     setPickOpen(false);
   };
+  const patchClip = (cid: string, patch: Partial<Clip>) => setClips(content.clips.map((c) => (c.id === cid ? { ...c, ...patch } : c)));
 
   const onCaptions = (lang: Lang, c: CaptionSet) => update((x) => ({ captions: { ...x.captions, [lang]: c } }));
 
@@ -198,14 +218,14 @@ function Editor({ id }: { id: string }) {
         {/* stage */}
         <div className="flex flex-col min-w-0">
           <div className="flex-1 px-4 pt-5 pb-3 bg-[radial-gradient(ellipse_at_top,#efe8dc,transparent_70%)]">
-            <Player content={content} brand={brand} assets={assets} ready={ready} audioUrl={content.audioMediaId ? mediaUrl(content.audioMediaId, "original") : null} time={time} onTime={setTime} />
+            <Player content={content} brand={brand} assets={assets} ready={ready} audioUrl={content.audioMediaId ? mediaUrl(content.audioMediaId, "original") : null} videos={videos} time={time} onTime={setTime} />
           </div>
 
           {/* timeline */}
           <div className="border-t border-line bg-white px-3 sm:px-5 py-3">
             <div className="flex items-center justify-between mb-2">
               <div className="text-[12px] text-muted">
-                Vremenska linija · {content.clips.length} fotografija · povucite za promjenu redoslijeda
+                Vremenska linija · {content.clips.length} {content.clips.length === 1 ? "kadar" : content.clips.length < 5 ? "kadra" : "kadrova"} · povucite za promjenu redoslijeda
               </div>
               <Button size="sm" variant="ghost" icon={<Plus className="size-4" />} onClick={() => setPickOpen(true)}>
                 Dodaj
@@ -233,7 +253,11 @@ function Editor({ id }: { id: string }) {
                     <Thumb id={c.mediaId} className="w-full h-full" />
                     <span className="absolute top-1 left-1 text-[10px] bg-black/55 text-white rounded px-1">{i + 1}</span>
                     <span className="absolute bottom-1 right-1 text-[10px] bg-black/55 text-white rounded px-1 tabular-nums">{c.duration.toFixed(1)}s</span>
-                    {mediaById.get(c.mediaId)?.kind === "video" && <span className="absolute bottom-1 left-1 text-[9px] bg-black/55 text-white rounded px-1">kadar</span>}
+                    {mediaById.get(c.mediaId)?.kind === "video" && (
+                      <span className="absolute bottom-1 left-1 inline-flex items-center gap-0.5 text-[9px] bg-gold text-white rounded px-1">
+                        <Video className="size-2.5" /> video
+                      </span>
+                    )}
                   </div>
                 );
               })}
@@ -248,12 +272,51 @@ function Editor({ id }: { id: string }) {
             {selClip && (
               <div className="mt-2 rounded-xl bg-sand/60 p-3 flex flex-wrap items-center gap-3 animate-fade-up">
                 <Thumb id={selClip.mediaId} className="size-10 rounded-md" />
-                <div className="text-sm font-medium">Fotografija {selIndex + 1}</div>
-                <label className="flex items-center gap-2 text-sm flex-1 min-w-[200px]">
+                <div className="text-sm font-medium">
+                  {selVideo ? "Video" : "Fotografija"} {selIndex + 1}
+                </div>
+                <label className="flex items-center gap-2 text-sm flex-1 min-w-[200px]" title="Trajanje na vremenskoj liniji">
                   <Clock className="size-4 text-muted" />
-                  <input type="range" min={0.6} max={8} step={0.1} value={selClip.duration} onChange={(e) => setClips(content.clips.map((c) => (c.id === selClip.id ? { ...c, duration: Number(e.target.value) } : c)))} className="flex-1 accent-[#b8915a]" />
+                  <input
+                    type="range"
+                    min={0.6}
+                    max={selMax}
+                    step={0.1}
+                    value={Math.min(selClip.duration, selMax)}
+                    onChange={(e) => patchClip(selClip.id, { duration: Number(e.target.value) })}
+                    className="flex-1 accent-[#b8915a]"
+                  />
                   <span className="tabular-nums w-10 text-right">{selClip.duration.toFixed(1)}s</span>
                 </label>
+                {selVideo && (
+                  <div className="w-full flex flex-wrap items-center gap-3 order-last">
+                    <label className="flex items-center gap-2 text-sm flex-1 min-w-[220px]" title="Od koje sekunde snimke kreće isječak">
+                      <Scissors className="size-4 text-muted" />
+                      <span className="text-xs text-muted whitespace-nowrap">Početak</span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={Math.max(0, srcDur - 0.6)}
+                        step={0.1}
+                        value={selClip.trimStart ?? 0}
+                        onChange={(e) => {
+                          const trimStart = Number(e.target.value);
+                          patchClip(selClip.id, { trimStart, duration: Math.max(0.6, Math.min(selClip.duration, srcDur - trimStart)) });
+                          setTime((tl.segments[selIndex]?.start ?? 0) + 0.02);
+                        }}
+                        className="flex-1 accent-[#b8915a]"
+                      />
+                      <span className="tabular-nums text-xs text-muted whitespace-nowrap">
+                        {(selClip.trimStart ?? 0).toFixed(1)}–{((selClip.trimStart ?? 0) + selClip.duration).toFixed(1)} s / {srcDur.toFixed(1)} s
+                      </span>
+                    </label>
+                    {selMedia?.hasAudio !== false && (
+                      <Button size="sm" variant={selClip.audio === false ? "secondary" : "primary"} icon={selClip.audio === false ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />} onClick={() => patchClip(selClip.id, { audio: selClip.audio === false })}>
+                        {selClip.audio === false ? "Zvuk videa isključen" : "Zvuk videa uključen"}
+                      </Button>
+                    )}
+                  </div>
+                )}
                 <div className="flex gap-1">
                   <Button size="sm" variant="secondary" onClick={() => moveClip(selClip.id, selIndex - 1)} disabled={selIndex === 0} aria-label="Pomakni lijevo" icon={<ChevronLeft className="size-4" />} />
                   <Button size="sm" variant="secondary" onClick={() => moveClip(selClip.id, selIndex + 1)} disabled={selIndex === content.clips.length - 1} aria-label="Pomakni desno" icon={<ChevronRight className="size-4" />} />
@@ -306,10 +369,17 @@ function Editor({ id }: { id: string }) {
                 </div>
                 {content.type !== "carousel" && (
                   <div>
-                    <div className="text-[13px] font-medium mb-2">Trajanje svih fotografija</div>
+                    <div className="text-[13px] font-medium mb-2">Trajanje svih kadrova</div>
                     <div className="flex flex-wrap gap-2">
                       {[1.2, 1.8, 2.5, 3.2].map((d) => (
-                        <Button key={d} size="sm" variant="secondary" onClick={() => setClips(content.clips.map((c) => ({ ...c, duration: d })))}>
+                        <Button key={d} size="sm" variant="secondary" onClick={() =>
+                          setClips(
+                            content.clips.map((c) => {
+                              const m = mediaById.get(c.mediaId);
+                              return { ...c, duration: m?.kind === "video" ? Math.max(0.6, Math.min(d, (m.durationSec ?? d) - (c.trimStart ?? 0))) : d };
+                            }),
+                          )
+                        }>
                           {d}s
                         </Button>
                       ))}
@@ -430,16 +500,16 @@ function TextPanel({ content, update, time, tl }: { content: Content; update: (p
             <div className="grid grid-cols-2 gap-2 text-xs">
               <label className="flex items-center gap-2">
                 Od
-                <input type="number" min={0} max={tl.total} step={0.1} value={l.start} onChange={(e) => setLayer(l.id, { start: Math.max(0, Number(e.target.value)) })} className={inputCls + " !h-8 !text-sm"} />
+                <input type="number" min={0} max={tl.total} step={0.1} value={Math.round(l.start * 10) / 10} onChange={(e) => setLayer(l.id, { start: Math.max(0, Number(e.target.value)) })} className={inputCls + " !h-8 !text-sm"} />
               </label>
               <label className="flex items-center gap-2">
                 Do
-                <input type="number" min={0} max={tl.total} step={0.1} value={l.end} onChange={(e) => setLayer(l.id, { end: Math.max(0, Number(e.target.value)) })} className={inputCls + " !h-8 !text-sm"} />
+                <input type="number" min={0} max={tl.total} step={0.1} value={Math.round(l.end * 10) / 10} onChange={(e) => setLayer(l.id, { end: Math.max(0, Number(e.target.value)) })} className={inputCls + " !h-8 !text-sm"} />
               </label>
             </div>
             {seg && (
               <button className="text-xs text-gold font-medium" onClick={() => setLayer(l.id, { start: Math.round(seg.start * 10) / 10, end: Math.round(seg.end * 10) / 10 })}>
-                Prikaži na trenutnoj fotografiji ({seg.index + 1})
+                Prikaži na trenutnom kadru ({seg.index + 1})
               </button>
             )}
           </div>
@@ -473,7 +543,7 @@ function MusicPanel({ content, audio, projectId, update, onUploaded }: { content
   };
   return (
     <div className="space-y-3">
-      <p className="text-[12.5px] text-muted leading-relaxed">Koristite samo glazbu za koju imate licencu (npr. kupljenu u glazbenoj biblioteci). Glazba se u MP4 dodaje s blagim pojačavanjem na početku i stišavanjem na kraju.</p>
+      <p className="text-[12.5px] text-muted leading-relaxed">Koristite samo glazbu za koju imate licencu (npr. kupljenu u glazbenoj biblioteci). Glazba se u MP4 dodaje s blagim pojačavanjem na početku i stišavanjem na kraju. Ako video isječci imaju uključen vlastiti zvuk, glazba se automatski stišava ispod njih.</p>
       <button onClick={() => update({ audioMediaId: null })} className={cx("w-full flex items-center gap-3 rounded-xl border-2 p-3 text-left text-sm", !content.audioMediaId ? "border-ink" : "border-line")}>
         <span className="size-8 rounded-lg bg-sand grid place-items-center">—</span>
         Bez glazbe (izvoz bez zvuka)
@@ -505,7 +575,7 @@ function PickMedia({ open, onClose, media, onAdd }: { open: boolean; onClose: ()
     <Modal
       open={open}
       onClose={onClose}
-      title="Dodaj fotografije"
+      title="Dodaj fotografije ili video"
       wide
       footer={
         <>

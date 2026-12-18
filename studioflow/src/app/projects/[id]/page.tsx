@@ -354,7 +354,7 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
         <div className="flex items-end justify-between mb-3">
           <div>
             <h2 className="h-display text-[26px]">Glazba za Reels</h2>
-            <p className="text-xs text-muted">Učitajte samo glazbu za koju imate licencu (MP3, M4A, WAV). Bez glazbe video se izvozi bez zvuka.</p>
+            <p className="text-xs text-muted">Učitajte samo glazbu za koju imate licencu (MP3, M4A, WAV). Bez glazbe video se izvozi bez zvuka (osim zvuka iz video isječaka, ako ga uključite).</p>
           </div>
           <Button size="sm" variant="secondary" icon={<Music className="size-4" />} onClick={() => fileRef.current?.click()}>
             Dodaj glazbu
@@ -486,7 +486,7 @@ function Lightbox({ media, index, total, selected, onClose, onNav, onToggle, onF
       </div>
       <div className="flex-1 relative grid place-items-center min-h-0 px-2 sm:px-16">
         {media.kind === "video" && playVideo ? (
-          <video src={mediaUrl(media.id, "original")} controls autoPlay playsInline className="max-h-full max-w-full rounded" />
+          <video src={mediaUrl(media.id, "preview")} controls autoPlay playsInline className="max-h-full max-w-full rounded" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={mediaUrl(media.id, "work")} alt={media.name} className="max-h-full max-w-full object-contain rounded" />

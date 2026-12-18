@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
-import { buildTimeline, drawFrame, END_SCREEN_SEC } from "@/lib/render/frame";
+import { activeClips, buildTimeline, clipSourceTime, drawFrame, END_SCREEN_SEC } from "@/lib/render/frame";
 import { scoreGrey } from "@/lib/analysis";
 import { formatDims, DEFAULT_BRAND } from "@/lib/catalog";
 import { detect } from "@/server/media";
@@ -111,5 +111,48 @@ describe("shared frame renderer (server canvas)", () => {
     }
     const px = ctx.getImageData(54, 96, 1, 1).data;
     expect(px[3]).toBe(255);
+  });
+});
+
+describe("video clips", () => {
+  const vid = (i: number, durationSec: number, hasAudio = true): Media => ({
+    ...media(i),
+    kind: "video",
+    name: `${i}.mp4`,
+    mime: "video/mp4",
+    durationSec,
+    hasAudio,
+    keys: { original: "o", thumb: "t", preview: "p" },
+  });
+
+  it("plans video clips within the footage, with trim and audio flags", () => {
+    const c = planContent({ project, media: [media(1), vid(2, 8), vid(3, 2, false), media(4)], type: "reel", style: "elegant", format: "9:16", brand: { ...DEFAULT_BRAND } });
+    for (const clip of c.clips) {
+      const m = [vid(2, 8), vid(3, 2, false)].find((v) => v.id === clip.mediaId);
+      if (!m) continue;
+      expect((clip.trimStart ?? 0) + clip.duration).toBeLessThanOrEqual(m.durationSec! + 1e-9);
+      expect(clip.audio).toBe(m.hasAudio);
+    }
+  });
+
+  it("maps timeline time to source time, including the incoming clip in a transition", () => {
+    const content = {
+      type: "reel",
+      style: "elegant",
+      transition: "fade",
+      endScreen: true,
+      clips: [
+        { id: "a", mediaId: "m1", duration: 3, trimStart: 1 },
+        { id: "b", mediaId: "m2", duration: 2, trimStart: 4 },
+      ],
+    } as Content;
+    const tl = buildTimeline(content);
+    expect(clipSourceTime(content.clips[0], 0.5)).toBeCloseTo(2.5);
+    expect(activeClips(content, 1.5, tl)).toEqual([{ clip: content.clips[0], sourceTime: 2.5 }]);
+    const mid = activeClips(content, 2.9, tl);
+    expect(mid.map((x) => x.clip.id)).toEqual(["a", "b"]);
+    expect(mid[1].sourceTime).toBe(4);
+    expect(activeClips(content, 4, tl)[0].sourceTime).toBeCloseTo(5);
+    expect(activeClips(content, tl.clipsEnd + 0.5, tl)).toEqual([]);
   });
 });

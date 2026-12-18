@@ -15,6 +15,7 @@ const post = (path, body) => api(path, { method: "POST", headers: { "content-typ
 const { project } = await post("/api/projects", { name: "Smoke test " + new Date().toISOString(), category: "family" });
 console.log("project", project.id);
 let ids = [];
+let audioId = null;
 if (files.length) {
   for (const f of files) {
     const fd = new FormData();
@@ -22,6 +23,7 @@ if (files.length) {
     const { media } = await api(`/api/projects/${project.id}/media`, { method: "POST", body: fd });
     console.log(" uploaded", media.name, media.kind, `${media.width}x${media.height}`, "score", media.score?.total);
     if (media.kind !== "audio") ids.push(media.id);
+    else audioId ??= media.id;
   }
 } else {
   const { projects } = await post("/api/demo", { which: "family" });
@@ -31,6 +33,10 @@ if (files.length) {
 }
 const { content } = await post("/api/contents", { projectId: project.id, mediaIds: ids, type: "reel", style: process.env.STYLE ?? "elegant", format: process.env.FORMAT ?? "9:16" });
 console.log("content", content.id, content.clips.length, "clips", content.textLayers.map((t) => t.text));
+if (audioId) {
+  await api(`/api/contents/${content.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ audioMediaId: audioId }) });
+  console.log("music", audioId);
+}
 const { caption } = await post(`/api/contents/${content.id}/captions`, { lang: "hr" });
 console.log("caption", caption.source, caption.title, caption.hashtags.length, "hashtags");
 const t0 = Date.now();

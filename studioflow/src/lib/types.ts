@@ -27,7 +27,8 @@ export interface Media {
   favorite: boolean;
   demo?: boolean;
   score?: PhotoScore;
-  keys: { original: string; work?: string; thumb?: string };
+  keys: { original: string; work?: string; thumb?: string; preview?: string };
+  hasAudio?: boolean;
   createdAt: number;
 }
 
@@ -45,7 +46,11 @@ export interface Project {
 export interface Clip {
   id: string;
   mediaId: string;
-  duration: number; // seconds
+  duration: number; // seconds on the timeline
+  /** Video clips only: where in the source video this clip starts (seconds). */
+  trimStart?: number;
+  /** Video clips only: include the clip's own sound (mixed with the music). */
+  audio?: boolean;
 }
 
 export interface TextLayer {

@@ -52,7 +52,7 @@ export function useApi<T>(path: string | null) {
   return { data, setData, error, loading, reload };
 }
 
-export const mediaUrl = (id: string, v: "thumb" | "work" | "original" = "thumb") => `/api/media/${id}/file?v=${v}`;
+export const mediaUrl = (id: string, v: "thumb" | "work" | "preview" | "original" = "thumb") => `/api/media/${id}/file?v=${v}`;
 
 export function downloadUrl(url: string) {
   const a = document.createElement("a");

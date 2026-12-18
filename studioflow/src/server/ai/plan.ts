@@ -51,7 +51,15 @@ export function planContent(input: {
   if (media.length * duration > cap) duration = Math.max(1, cap / media.length);
   if (type === "beforeAfter") duration = Math.max(duration, 2.4);
 
-  const clips = media.map((m) => ({ id: uid("c_"), mediaId: m.id, duration: Math.round(duration * 10) / 10 }));
+  // video clips: play a natural stretch of the footage (≥ 3 s, ≤ 6 s, never past its end)
+  const clipFor = (m: Media) => {
+    if (m.kind !== "video") return { id: uid("c_"), mediaId: m.id, duration: Math.round(duration * 10) / 10 };
+    const src = Math.max(0.6, (m.durationSec ?? duration) - 0.05);
+    const d = Math.min(src, Math.max(duration, type === "story" ? 2.5 : 3.5), 6);
+    const trimStart = src - d > 1.2 ? 0.4 : 0; // skip the usual shaky first moment when there is room
+    return { id: uid("c_"), mediaId: m.id, duration: Math.round(d * 10) / 10, trimStart, audio: m.hasAudio !== false };
+  };
+  const clips = media.map(clipFor);
   const content: Content = {
     id: uid("ct_"),
     projectId: project.id,

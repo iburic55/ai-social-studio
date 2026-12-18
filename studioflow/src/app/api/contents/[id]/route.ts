@@ -26,7 +26,7 @@ const Patch = z.object({
   style: z.enum(["elegant", "cinematic", "emotional", "modern", "minimal", "dynamic", "trendy"]).optional(),
   format: z.enum(["9:16", "4:5", "1:1", "16:9"]).optional(),
   type: z.enum(["reel", "story", "carousel", "promo", "beforeAfter"]).optional(),
-  clips: z.array(z.object({ id: z.string(), mediaId: z.string(), duration: z.number().min(0.4).max(12) })).max(60).optional(),
+  clips: z.array(z.object({ id: z.string(), mediaId: z.string(), duration: z.number().min(0.4).max(12), trimStart: z.number().min(0).max(36000).optional(), audio: z.boolean().optional() })).max(60).optional(),
   transition: z.enum(["fade", "slide", "zoom", "wipe", "cut"]).optional(),
   textLayers: z
     .array(z.object({ id: z.string(), text: z.string().max(200), start: z.number().min(0).max(600), end: z.number().min(0).max(600), position: z.enum(["top", "center", "bottom"]), size: z.enum(["sm", "md", "lg"]), font: z.enum(["serif", "sans"]) }))
